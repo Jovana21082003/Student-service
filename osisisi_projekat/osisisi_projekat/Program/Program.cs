@@ -9,7 +9,7 @@ namespace osisisi_projekat.Program
 
     class Program
     {
-        static void Main(string[] args) { }
-
+        static void Main(string[] args) {   }
+           
     }
 }
