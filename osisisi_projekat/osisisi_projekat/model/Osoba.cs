@@ -11,7 +11,7 @@ namespace osisisi_projekat.Model
         protected string _ime;
         public string Ime
         {
-            get { return _ime; }
+            get { return _ime;  }
             set { _ime = value; }
         }
 
