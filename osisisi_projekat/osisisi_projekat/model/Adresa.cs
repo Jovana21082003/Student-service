@@ -11,7 +11,7 @@ namespace osisisi_projekat.Model
         protected string _ulica;
         public string Ulica
         {
-            get { return _ulica; }
+            get { return _ulica;   }
             set { _ulica = value; }
         }
 
