@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace osisisi_projekat.Model
 {
-    internal class Predmet
+     class Predmet
     {
     }
 }
