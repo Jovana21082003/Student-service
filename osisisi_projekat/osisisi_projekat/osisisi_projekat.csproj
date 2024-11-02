@@ -38,6 +38,7 @@
   <ItemGroup>
     <Compile Include="Model\Adresa.cs" />
     <Compile Include="Model\Osoba.cs" />
+    <Compile Include="Model\Profesor.cs" />
     <Compile Include="Program\Program.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
