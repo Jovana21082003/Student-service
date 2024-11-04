@@ -9,7 +9,17 @@ namespace osisisi_projekat.Model
 {
     class Profesor : Osoba {
 
-        private string _brLicne;
+        private String _profesorID;
+
+        public String ProfesorID {
+
+            get { return _profesorID; }
+            set { _profesorID = value; }
+
+        }
+
+
+        private String _brLicne;
 
         public string BrLicne { 
         
@@ -33,7 +43,7 @@ namespace osisisi_projekat.Model
             set {_godineStaza = value;}
         }
 
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, String broj, String grad, String drzava, String brLicne, String zvanje, int godStaza) {
+        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, String broj, String grad, String drzava, String pID, String brLicne, String zvanje, int godStaza) {
 
             _ime = ime;
             _prezime = prz;
@@ -41,6 +51,7 @@ namespace osisisi_projekat.Model
             _kontaktTelefon = kontTelefon;
             _email = email;
             _adresa = new Adresa(ulica, broj, grad, drzava);
+            _profesorID = pID;
             _brLicne = brLicne;
             _zvanje = zvanje;  
             _godineStaza= godStaza;
