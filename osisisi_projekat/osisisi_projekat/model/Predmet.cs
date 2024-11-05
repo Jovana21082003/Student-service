@@ -55,8 +55,8 @@ namespace osisisi_projekat.Model
             set { _brESPB = value; }
 
         }
-        private List<String> _spisakPolozenih;
-        private List<String> _spisakNepolozenih;
+        private List<Student> _spisakPolozenih;
+        private List<Student> _spisakNepolozenih;
 
         public Predmet(String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE) {
         
@@ -67,8 +67,8 @@ namespace osisisi_projekat.Model
             _godinaStudiranja = gs;
             _brESPB = brE;
             
-            _spisakNepolozenih = new List<String>();
-            _spisakPolozenih = new List<String>();
+            _spisakNepolozenih = new List<Student>();
+            _spisakPolozenih = new List<Student>();
         
         
         }
