@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace osisisi_projekat.Storage.Serialization
+
+namespace osisisi_projekat.Serialization
 {
+
     class Serializer<T> where T : ISerializable, new()
     {
         private const char Delimiter = '|';
@@ -38,4 +39,5 @@ namespace osisisi_projekat.Storage.Serialization
             return objects;
         }
     }
+
 }

@@ -36,13 +36,27 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DAO\PrdemetDAO.cs" />
+    <Compile Include="DAO\ProfesorDAO.cs" />
+    <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="Model\Adresa.cs" />
     <Compile Include="Model\Indeks.cs" />
+    <Compile Include="Model\Katedra.cs" />
+    <Compile Include="Model\OcenaNaIspitu.cs" />
     <Compile Include="Model\Osoba.cs" />
     <Compile Include="Model\Predmet.cs" />
     <Compile Include="Model\Profesor.cs" />
     <Compile Include="Model\Student.cs" />
     <Compile Include="Program\Program.cs" />
+    <Compile Include="Storage\Serialization\Serializable.cs" />
+    <Compile Include="Storage\Serialization\Serializer.cs" />
+    <Compile Include="Storage\Storage.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Data\Predmet.txt" />
+    <Content Include="Data\Profesor.txt" />
+    <Content Include="Data\Student.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

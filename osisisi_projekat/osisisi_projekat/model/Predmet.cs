@@ -2,9 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-
+using osisisi_projekat.Serialization;
 namespace osisisi_projekat.Model
 {
     public enum GodinaStudiranja
@@ -12,14 +13,18 @@ namespace osisisi_projekat.Model
         PRVA = 1,
         DRUGA = 2,
         TRECA = 3,
-        CETVRTA = 4 }
+        CETVRTA = 4
+    }
     public enum Semestar { LETNJI, ZIMSKI }
-     class Predmet
+
+   public class Predmet : ISerializable
     {
+        public int Id { get; set; }
 
         private String _predmetID;
-        public String PredmetID {
-            get {  return _predmetID; } 
+        public String PredmetID
+        {
+            get { return _predmetID; }
             set { _predmetID = value; }
         }
         private String _nazivPredmeta;
@@ -35,6 +40,8 @@ namespace osisisi_projekat.Model
             get { return _semestar; }
             set { _semestar = value; }
         }
+
+        //PROVERITI OVO ZA PROFERSORA, da li ovo ili objekat 
         private string _profesor;
         public String Profesor
         {
@@ -50,7 +57,8 @@ namespace osisisi_projekat.Model
             set { _godinaStudiranja = value; }
         }
         private int _brESPB;
-        public int BrESPB {
+        public int BrESPB
+        {
             get { return _brESPB; }
             set { _brESPB = value; }
 
@@ -58,19 +66,54 @@ namespace osisisi_projekat.Model
         private List<Student> _spisakPolozenih;
         private List<Student> _spisakNepolozenih;
 
-        public Predmet(String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE) {
-        
+        public Predmet(String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE)
+        {
+
             _predmetID = predmetID;
             _nazivPredmeta = naziv;
             _semestar = s;
             _profesor = p;
             _godinaStudiranja = gs;
             _brESPB = brE;
-            
+
             _spisakNepolozenih = new List<Student>();
             _spisakPolozenih = new List<Student>();
-        
-        
+
+
+        }
+        public Predmet(int id, String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE)
+        {
+            Id = id;
+            _predmetID = predmetID;
+            _nazivPredmeta = naziv;
+            _semestar = s;
+            _profesor = p;
+            _godinaStudiranja = gs;
+            _brESPB = brE;
+
+            _spisakNepolozenih = new List<Student>();
+            _spisakPolozenih = new List<Student>();
+
+
+        }
+
+        public Predmet()
+        {
+
+        }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
+
+        };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+
         }
 
 
