@@ -47,7 +47,8 @@ namespace osisisi_projekat.Model
             _index = new Indeks(smer, brojUpisa, godUpisa);
             _trenutnaGod = god;
             _statusStudiranja = s;
-            _prosek = prosek;   
+            _prosek = prosek;  
+      
 
         }
 
