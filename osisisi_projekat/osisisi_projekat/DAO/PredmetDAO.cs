@@ -1,0 +1,73 @@
+﻿using osisisi_projekat.Model;
+using osisisi_projekat.Storage;
+using System.Collections.Generic;
+using System.Linq;
+
+
+    namespace osisisi_projekat.DAO
+    {
+        public class PredmetDAO
+
+        {
+        private readonly List<Predmet> _predmeti;
+        private readonly Storage<Predmet> _storage;
+
+        public PredmetDAO() {
+            _storage = new Storage<Predmet>("Predmet.txt");
+            _predmeti = _storage.Load();
+        }
+        private int GenerateId()
+        {
+            if (_predmeti.Count == 0) return 0;
+            return _predmeti[_predmeti.Count-1].Id + 1;
+        }
+
+        public Predmet AddPredmet(Predmet p)
+        {
+            p.Id = GenerateId();
+            _predmeti.Add(p);
+            _storage.Save(_predmeti);
+            return p;
+        }
+
+        private Predmet GetPredmetById(int id)
+        {
+            return _predmeti.Find(v => v.Id == id);
+        }
+        public Predmet RemovePredmet(int id)
+        {
+            Predmet p = GetPredmetById(id);
+            if (p == null) return null;
+
+            _predmeti.Remove(p);
+            _storage.Save(_predmeti);
+            return p;
+        }
+
+        public Predmet UpdatePredmet(Predmet p)
+        {
+            Predmet oldPredmet = GetPredmetById(p.Id);
+            if (oldPredmet is null) return null;
+
+            oldPredmet.Id=p.Id;
+            oldPredmet.PredmetID=p.PredmetID;
+            oldPredmet.NazivPredmeta = p.NazivPredmeta;
+            oldPredmet.Semestar1 = p.Semestar1;
+            oldPredmet.Profesor = p.Profesor;
+            oldPredmet.GodStud = p.GodStud;
+            oldPredmet.BrESPB = p.BrESPB;
+            _storage.Save(_predmeti);
+            return oldPredmet;
+        }
+
+        public List<Predmet> GetAllPredmeti()
+        {
+            return _predmeti;
+        }
+
+       
+
+
+    }
+
+}
