@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace osisisi_projekat.DAO
 {
-    internal class ProfesorDAO
+    public class ProfesorDAO
     {
     }
 }
