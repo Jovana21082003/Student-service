@@ -31,7 +31,6 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("2: Dodati predmet");
             System.Console.WriteLine("3: Izmeniti predmet");
             System.Console.WriteLine("4: Ukloniti predmet");
-            System.Console.WriteLine("5: Prikazati predmete");
             System.Console.WriteLine("0: Zatvoriti prozor");
         }
 
