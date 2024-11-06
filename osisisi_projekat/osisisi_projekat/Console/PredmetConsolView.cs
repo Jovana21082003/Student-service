@@ -147,14 +147,14 @@ namespace osisisi_projekat.Console
         private void UklonitiPredmet()
         {
             int id = InputId();
-            Predmet removedVehicle = _predmetiDao.RemovePredmet(id);
-            if (removedVehicle is null)
+            Predmet removedPredmet = _predmetiDao.RemovePredmet(id);
+            if (removedPredmet is null)
             {
-                System.Console.WriteLine("Vehicle not found");
+                System.Console.WriteLine("Predmet nije pronadjen");
                 return;
             }
 
-            System.Console.WriteLine("Vehicle removed");
+            System.Console.WriteLine("Predmet je uklonjen");
         }
 
     }
