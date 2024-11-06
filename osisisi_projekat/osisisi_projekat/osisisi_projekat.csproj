@@ -36,7 +36,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DAO\PrdemetDAO.cs" />
+    <Compile Include="DAO\PredmetDAO.cs" />
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="Model\Adresa.cs" />
@@ -51,6 +51,8 @@
     <Compile Include="Storage\Serialization\Serializable.cs" />
     <Compile Include="Storage\Serialization\Serializer.cs" />
     <Compile Include="Storage\Storage.cs" />
+    <Compile Include="Console\ClonsoleViewUtils.cs" />
+    <Compile Include="Console\PredmetConsolView.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
