@@ -1,5 +1,6 @@
 ﻿using osisisi_projekat.Model;
 using osisisi_projekat.Serialization;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -14,7 +15,7 @@ namespace osisisi_projekat.Storage
      */
     public class Storage<T> where T : ISerializable, new()
     {
-        private readonly string _fileName = @"../../../Data/{0}";
+        private readonly string _fileName = Path.Combine(Directory.GetCurrentDirectory(), "Data");
         private readonly Serializer<T> _serializer = new Serializer<T>();
 
         public Storage(string fileName)

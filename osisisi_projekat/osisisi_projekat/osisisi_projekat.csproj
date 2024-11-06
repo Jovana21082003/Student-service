@@ -36,8 +36,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Console\ClonsoleViewUtils.cs" />
-    <Compile Include="Console\PredmetConsolView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="DAO\PredmetDAO.cs" />
     <Compile Include="DAO\ProfesorDAO.cs" />
@@ -54,6 +52,8 @@
     <Compile Include="Storage\Serialization\Serializable.cs" />
     <Compile Include="Storage\Serialization\Serializer.cs" />
     <Compile Include="Storage\Storage.cs" />
+    <Compile Include="Console\ClonsoleViewUtils.cs" />
+    <Compile Include="Console\PredmetConsolView.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Data\predmet.txt" />
