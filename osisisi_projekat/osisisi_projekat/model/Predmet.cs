@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.Remoting.Messaging;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
@@ -102,10 +103,47 @@ namespace osisisi_projekat.Model
 
         }
 
+        public override string ToString()
+        {
+            string _recenica = "Id je: "+Id+" Predmet ID je: "+_predmetID+" Naziv predmeta je: "+_nazivPredmeta+" Profesor je: "+_profesor+
+                " Broj ESPB poena je: "+_brESPB.ToString() + " Semestar je: ";
+            if (_semestar.ToString() == "LETNJI")
+            {
+                _recenica += "Letnji";
+            }
+            else _recenica += "Zimski";
+
+            _recenica += " Godina je ";
+
+            if (_godinaStudiranja.ToString() == "PRVA")
+            {
+                _recenica += " prva";
+            } else if( _godinaStudiranja.ToString() == "DRUGA")
+            {
+                _recenica += " druga";
+            }
+            else if (_godinaStudiranja.ToString() == "TRECA")
+            {
+                _recenica += " treca";
+            }_recenica += " cetvrta";
+            _recenica += " Studenti koji su polozili predmet su: ";
+            _recenica += " STudenti koji su pali predmet su: ";
+
+            return _recenica;
+        }
         public string[] ToCSV()
         {
             string[] csvValues =
             {
+                Id.ToString(),
+                _predmetID,
+                _nazivPredmeta,
+                _semestar.ToString(),
+                _profesor,
+                _godinaStudiranja.ToString(),
+                _brESPB.ToString()
+
+
 
         };
             return csvValues;
@@ -113,6 +151,13 @@ namespace osisisi_projekat.Model
 
         public void FromCSV(string[] values)
         {
+            Id = int.Parse(values[0]);
+            _predmetID = values[1];
+            _nazivPredmeta = values[2];
+            _semestar = (Semestar) int.Parse(values[3]);
+            _profesor=values[4];
+            _godinaStudiranja = (GodinaStudiranja)int.Parse(values[5]);
+            _brESPB= int.Parse(values[6]);
 
         }
 
