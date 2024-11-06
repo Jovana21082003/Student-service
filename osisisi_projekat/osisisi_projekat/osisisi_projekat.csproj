@@ -36,7 +36,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DAO\PrdemetDAO.cs" />
+    <Compile Include="Console\ClonsoleViewUtils.cs" />
+    <Compile Include="Console\PredmetConsolView.cs" />
+    <Compile Include="Console\ProfesorConsoleView.cs" />
+    <Compile Include="DAO\PredmetDAO.cs" />
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="Model\Adresa.cs" />
@@ -52,11 +55,8 @@
     <Compile Include="Storage\Serialization\Serializer.cs" />
     <Compile Include="Storage\Storage.cs" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
-    <Content Include="Data\Predmet.txt" />
-    <Content Include="Data\Profesor.txt" />
-    <Content Include="Data\Student.txt" />
+    <Content Include="Data\predmet.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
