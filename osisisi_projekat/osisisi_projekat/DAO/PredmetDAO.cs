@@ -1,6 +1,7 @@
 ﻿using osisisi_projekat.Model;
 using osisisi_projekat.Storage;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 
@@ -13,7 +14,8 @@ using System.Linq;
         private readonly Storage<Predmet> _storage;
 
         public PredmetDAO() {
-            _storage = new Storage<Predmet>("Predmet.txt");
+           
+            _storage = new Storage<Predmet>("C:\\Users\\Jovana Vlaskalic\\Desktop\\PRIJEKAT_OISISI\\osisisi_projekat\\Data\\predmet.txt");
             _predmeti = _storage.Load();
         }
         private int GenerateId()
