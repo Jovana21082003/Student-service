@@ -48,7 +48,15 @@ namespace osisisi_projekat.Model
         protected Adresa _adresa;
 
 
+        public Adresa getAdresaStanovanja()
+        {
+            return _adresa;
+        }
 
+        public void setAdresa(Adresa a)
+        {
+            _adresa = a;
+        }
 
         public void setAdresaStanovanja(String u, String b, String g, String d) {
 
