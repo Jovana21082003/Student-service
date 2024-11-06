@@ -39,6 +39,15 @@ namespace osisisi_projekat.Model
         }
         private List<Predmet> _spisakPredmeta;
 
+        public void setSpisakPredmeta(List<Predmet>p)
+        {
+            _spisakPredmeta = p;
+        }
+
+        public List<Predmet> getSpisakPredmeta()
+        {
+            return _spisakPredmeta;
+        }
         public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, String broj, String grad, String drzava, String pID, String brLicne, String zvanje, int godStaza) {
 
             _ime = ime;
@@ -110,6 +119,7 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
+            // Da li treba ovde da se navodi adresa 
             _brLicne = values[6];
             _zvanje = values[7];
             _godineStaza = int.Parse(values[8]);
