@@ -15,7 +15,7 @@ using System.Linq;
 
         public PredmetDAO() {
             //File.Create("predmet.txt");
-            _storage = new Storage<Predmet>("osisisi_projekat\\osisisi_projekat\\bin\\Debug\\Predmet.txt");
+            _storage = new Storage<Predmet>("Predmet.txt");
             _predmeti = _storage.Load();
         }
         private int GenerateId()
