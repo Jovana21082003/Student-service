@@ -139,9 +139,9 @@ namespace osisisi_projekat.Console
         private int InputId()
         {
             System.Console.WriteLine("Enter vehicle id: ");
-            // return ConsoleViewUtils.SafeInputInt();
-            //TREBA UVESTI PROVERU
-            return 0;
+            return ClonsoleViewUtils.SafeInputInt();
+            
+            
         }
 
         private void UklonitiPredmet()
