@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using osisisi_projekat.Console;
+using osisisi_projekat.DAO;
 
 namespace osisisi_projekat.Program
 {
 
     class Program
     {
-        static void Main(string[] args) {   }
-           
+        static void Main(string[] args)
+        {
+            PredmetDAO predmeti = new PredmetDAO();
+            PredmetConsolView view = new PredmetConsolView(predmeti);
+            view.RunMenu();
+        }
     }
 }
