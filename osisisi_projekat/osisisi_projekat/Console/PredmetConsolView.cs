@@ -116,8 +116,7 @@ namespace osisisi_projekat.Console
             else _godina = (GodinaStudiranja)3;
 
             System.Console.WriteLine("Unos broja ESPB poena");
-            int broj = 10;
-            //UVESTI OGRANICENJA ZA BROJ
+            int broj = ClonsoleViewUtils.SafeInputInt();
 
             return new Predmet(sifra,name, semestar1, profesor, _godina, broj);
         }
