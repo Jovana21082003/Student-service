@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
 {
@@ -28,6 +29,8 @@ namespace osisisi_projekat.Model
             get { return _godUpisa; }
             set { _godUpisa = value; }
         }
+
+        public Indeks() { }
 
         public Indeks (string smer, string brojUpisa, string godUpisa)
         {
