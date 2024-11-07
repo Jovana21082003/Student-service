@@ -17,9 +17,13 @@ namespace osisisi_projekat.Program
             //PredmetConsolView view = new PredmetConsolView(predmeti);
            // view.RunMenu();
 
-            ProfesorDAO profesori = new ProfesorDAO();
-            ProfesorConsoleView view1 = new ProfesorConsoleView(profesori);
-            view1.RunMenu();
+            //ProfesorDAO profesori = new ProfesorDAO();
+            //ProfesorConsoleView view1 = new ProfesorConsoleView(profesori);
+            //view1.RunMenu();
+
+            StudentDao studenti = new StudentDao();   
+            StudentConsoleView view = new StudentConsoleView(studenti);
+            view.RunMenu(); 
         }
     }
 }
