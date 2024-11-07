@@ -39,6 +39,7 @@
     <Compile Include="Console\AdresaConsoleView.cs" />
     <Compile Include="Console\IndeksConsoleView.cs" />
     <Compile Include="Console\KatedraConsoleView.cs" />
+    <Compile Include="Console\OcenaConsoleView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="Console\StudentConsoleView.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />

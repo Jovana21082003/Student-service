@@ -65,6 +65,13 @@ namespace osisisi_projekat.Model
 
         public OcenaNaIspitu() { }
 
+        public override string ToString()
+        {
+            String poruka = "Ocene: " + "\n ID:" + Id + "\nStudent:" + _studentId + "\n Predmet: "+  _predmetId + "\n Ocena:"+ _ocena + "\nDatum: "+ _datumIspita;
+            return poruka;
+        }
+
+
         public string[] ToCSV()
         {
             string[] csvValues =

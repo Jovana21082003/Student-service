@@ -31,10 +31,15 @@ namespace osisisi_projekat.Program
 
             IndeksDAO indeksi = new IndeksDAO();
             IndeksConsoleView view = new IndeksConsoleView(indeksi);
-            view.RunMenu(); */
+            view.RunMenu(); 
 
             KatedraDAO katedre = new KatedraDAO();
             KatedraConsoleView view = new KatedraConsoleView(katedre);
+            view.RunMenu();
+            */
+
+            OcenaDAO ocene= new OcenaDAO();
+            OcenaConsoleView view = new OcenaConsoleView(ocene);
             view.RunMenu();
         }
     }
