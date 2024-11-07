@@ -122,7 +122,21 @@ namespace osisisi_projekat.Console
             return input;
         }
 
-        
+        public static int SafeGradeInput() // da ocena bude izmedju 6 i 10
+        {
+            int grade;
+
+            string input = System.Console.ReadLine() ?? string.Empty;
+
+            
+            while (!int.TryParse(input, out grade) || grade < 6 || grade > 10)
+            {
+                System.Console.WriteLine("Unos nije validan. Molimo Vas da unesete ocenu između 6 i 10.");
+                input = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return grade;
+        }
 
 
 

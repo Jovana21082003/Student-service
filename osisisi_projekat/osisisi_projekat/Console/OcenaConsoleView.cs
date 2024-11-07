@@ -88,7 +88,7 @@ namespace osisisi_projekat.Console
             string predmet = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesi ocenu");
-            int ocena = ClonsoleViewUtils.SafeInputInt();
+            int ocena = ClonsoleViewUtils.SafeGradeInput();
 
             System.Console.WriteLine("Unesi datum ispita");
             DateTime datum = ClonsoleViewUtils.SafeDateTime();
