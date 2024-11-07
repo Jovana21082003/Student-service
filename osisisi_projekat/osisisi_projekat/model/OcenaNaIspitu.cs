@@ -2,12 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
+using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
 {
-    public class OcenaNaIspitu
+    public class OcenaNaIspitu : ISerializable
     {
+
+        public int Id { get; set; }
+
         private string _studentId;
         public string StudentId
         {
@@ -49,7 +54,43 @@ namespace osisisi_projekat.Model
             _datumIspita = datum;
         }
 
+        public OcenaNaIspitu(int id,string student, string predmet, int ocena, DateTime datum)
+        {
+            Id = id;
+            _studentId = student;
+            _predmetId = predmet;
+            _ocena = ocena;
+            _datumIspita = datum;
+        }
 
+        public OcenaNaIspitu() { }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
+
+                Id.ToString(),
+                _studentId,
+                _predmetId,
+                _ocena.ToString(),
+                _datumIspita.ToString()
+
+            };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+
+            Id = int.Parse(values[0]);
+            StudentId = values[1];
+            PredmetId = values[2];
+            Ocena = int.Parse(values[3]);
+            DatumIspita = DateTime.Parse(values[4]);
+
+
+        }
 
     }
 }

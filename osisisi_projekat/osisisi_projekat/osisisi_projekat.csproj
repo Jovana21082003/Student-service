@@ -43,6 +43,7 @@
     <Compile Include="Console\StudentConsoleView.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />
     <Compile Include="DAO\KatedraDAO.cs" />
+    <Compile Include="DAO\OcenaDAO.cs" />
     <Compile Include="DAO\PredmetDAO.cs" />
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
