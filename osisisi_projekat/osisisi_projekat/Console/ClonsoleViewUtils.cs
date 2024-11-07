@@ -23,5 +23,21 @@ namespace osisisi_projekat.Console
 
             return input;
         }
+
+        public static DateTime SafeDateTime()
+        {
+            DateTime datum;
+
+            string rawInput = System.Console.ReadLine() ?? string.Empty;
+
+            while(!DateTime.TryParse(rawInput, out datum))
+            {
+                System.Console.WriteLine("Nje dobro unet datum: ");
+                rawInput = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return datum;
+
+        }
     }
 }

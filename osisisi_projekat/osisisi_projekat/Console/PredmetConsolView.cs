@@ -61,8 +61,7 @@ namespace osisisi_projekat.Console
         private void IzlistatiPredmeti(List<Predmet>predmeti)
         {
             System.Console.WriteLine("Predmeti: ");
-            string header = $"ID {"",6} | Naziv {"",21} | Semestar {"",21} | Profesor {"",21}| Godina Studiranja {"",21} | ESPB poeni {"",26}";
-            System.Console.WriteLine(header);
+           
             foreach (Predmet v in predmeti)
             {
                 System.Console.WriteLine(v);
@@ -137,7 +136,7 @@ namespace osisisi_projekat.Console
 
         private int InputId()
         {
-            System.Console.WriteLine("Enter vehicle id: ");
+            System.Console.WriteLine("Unesite id predmeta koji zelite da obrisete: ");
             return ClonsoleViewUtils.SafeInputInt();
             
             

@@ -14,7 +14,7 @@ using System.Linq;
         private readonly Storage<Predmet> _storage;
 
         public PredmetDAO() {
-            //File.Create("predmet.txt");
+            
             _storage = new Storage<Predmet>("Predmet.txt");
             _predmeti = _storage.Load();
         }

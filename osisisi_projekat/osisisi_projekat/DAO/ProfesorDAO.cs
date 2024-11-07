@@ -16,7 +16,7 @@ namespace osisisi_projekat.DAO
         public ProfesorDAO()
         {
             
-            _storage = new Storage<Profesor>("Profesor.txt");
+            _storage = new Storage<Profesor>("Profesori.txt");
             _profesori = _storage.Load();
         }
 

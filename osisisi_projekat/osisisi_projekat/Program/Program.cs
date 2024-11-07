@@ -13,9 +13,13 @@ namespace osisisi_projekat.Program
     {
         static void Main(string[] args)
         {
-            PredmetDAO predmeti = new PredmetDAO();
-            PredmetConsolView view = new PredmetConsolView(predmeti);
-            view.RunMenu();
+            //PredmetDAO predmeti = new PredmetDAO();
+            //PredmetConsolView view = new PredmetConsolView(predmeti);
+           // view.RunMenu();
+
+            ProfesorDAO profesori = new ProfesorDAO();
+            ProfesorConsoleView view1 = new ProfesorConsoleView(profesori);
+            view1.RunMenu();
         }
     }
 }

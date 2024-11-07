@@ -48,10 +48,10 @@ namespace osisisi_projekat.Console
                     DodatiProfesora();
                     break;
                 case "3":
-                   // IzmenitiProfesora();
+                   IzmenitiProfesora();
                     break;
                 case "4":
-                   // UklonitiProfesora();
+                   UklonitiProfesora();
                     break;
             }
         }
@@ -64,8 +64,7 @@ namespace osisisi_projekat.Console
         private void IzlistatiProfesore(List<Profesor> profesori)
         {
             System.Console.WriteLine("Profesori: ");
-            string header = $"ID {"",6} | Ime {"",21} | Prezime {"",21} | Profesor {"",21}| Datum Rodjenja {"",21} | Kontakt telefon {"",26}| Email {"",26}| Broj Licne {"",26} | Zvanje {"",26}| Godine Staza {"",26}";
-            System.Console.WriteLine(header);
+           
             foreach (Profesor v in profesori)
             {
                 System.Console.WriteLine(v);
@@ -84,12 +83,12 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos imena profesora");
             string ime = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Unos imena profesora");
+            System.Console.WriteLine("Unos prezimena profesora");
             string prezime = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos datuma rodjenja");
-            string datum = System.Console.ReadLine() ?? string.Empty;
-            DateTime datumR = DateTime.Parse(datum);
+            DateTime datumR = ClonsoleViewUtils.SafeDateTime(); 
+           
 
             System.Console.WriteLine("Unos kontakt telefona");
             string telefon = System.Console.ReadLine() ?? string.Empty;
@@ -109,7 +108,43 @@ namespace osisisi_projekat.Console
 
 
 
-            return new Profesor();
+          return new Profesor(ime, prezime, datumR, telefon, email, licna, zvanje, godine);
         }
+
+        private void IzmenitiProfesora()
+        {
+            int id = InputId();
+            Profesor p = UnosProfesora();
+            p.Id = id;
+            Profesor updatedProfesor = _profesoriDao.UpdateProfesor(p);
+            if (updatedProfesor == null)
+            {
+                System.Console.WriteLine("Nije pronadjen zahtevani profesor");
+                return;
+            }
+
+            System.Console.WriteLine("Profesor je izmenjen");
+        }
+        private int InputId()
+        {
+            System.Console.WriteLine("Unesite id profesora koji zelite da obrisete: ");
+            return ClonsoleViewUtils.SafeInputInt();
+
+
+        }
+
+        private void UklonitiProfesora()
+        {
+            int id = InputId();
+            Profesor removedProfesor = _profesoriDao.RemoveProfesor(id);
+            if (removedProfesor is null)
+            {
+                System.Console.WriteLine("Profesor nije pronadjen");
+                return;
+            }
+
+            System.Console.WriteLine("Profesor je uklonjen");
+        }
+
     }
 }

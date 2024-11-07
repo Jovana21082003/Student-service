@@ -154,9 +154,9 @@ namespace osisisi_projekat.Model
             Id = int.Parse(values[0]);
             _predmetID = values[1];
             _nazivPredmeta = values[2];
-            _semestar = (Semestar) int.Parse(values[3]);
+            _semestar = (Semestar) Enum.Parse(typeof(Semestar),values[3]);
             _profesor=values[4];
-            _godinaStudiranja = (GodinaStudiranja)int.Parse(values[5]);
+            _godinaStudiranja = (GodinaStudiranja)Enum.Parse(typeof(GodinaStudiranja), values[5]);
             _brESPB= int.Parse(values[6]);
 
         }
