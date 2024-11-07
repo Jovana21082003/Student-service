@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using osisisi_projekat.Model;
 namespace osisisi_projekat.Console
 {
     static class ClonsoleViewUtils
@@ -39,5 +39,71 @@ namespace osisisi_projekat.Console
             return datum;
 
         }
+
+        public static Semestar SafeSemestar()
+        {
+            Semestar s;
+
+            string rawInput = System.Console.ReadLine() ?? string.Empty;
+
+            while (!Enum.TryParse(rawInput, out s))
+            {
+                System.Console.WriteLine("Nje dobro unet semestar. Molimo Vas da unesete semestar (LETNJI ili ZIMSKI): ");
+                rawInput = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return s;
+
+        }
+
+        public static GodinaStudiranja SafeGodina()
+        {
+            GodinaStudiranja g;
+
+            string rawInput = System.Console.ReadLine() ?? string.Empty;
+
+            while (!Enum.TryParse(rawInput, out g))
+            {
+                System.Console.WriteLine("Nje dobro uneta godina. Molimo Vas da unesete godina (PRVA ili DRUGA ili TRECA ili CETVRTA): ");
+                rawInput = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return g;
+
+        }
+
+        public static Status SafeStatus() {
+
+            Status s;
+
+            string rawInput = System.Console.ReadLine() ?? string.Empty;
+
+            while (!Enum.TryParse(rawInput, out s))
+            {
+                System.Console.WriteLine("Nje dobro unet status studiranja. Molimo Vas da unesete nacin finansiranja (BUDZET ili SAMOFINANSIRANJE): ");
+                rawInput = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return s;
+
+
+        }
+
+        public static double SafeInputDouble()
+        {
+            double input;
+
+            string rawInput = System.Console.ReadLine() ?? string.Empty;
+
+            while (!double.TryParse(rawInput, out input))
+            {
+                System.Console.WriteLine("Uneti broj nije validan. Molimo pokušajte ponovo:");
+
+                rawInput = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return input;
+        }
+
     }
 }

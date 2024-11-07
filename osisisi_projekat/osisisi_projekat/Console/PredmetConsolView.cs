@@ -85,9 +85,9 @@ namespace osisisi_projekat.Console
 
             System.Console.WriteLine("Unos semestra studiranja ");
             //Treba da natera korisnika da unese ili letnji ili zimski semestar
-            string semestar = System.Console.ReadLine();
+            Semestar semestar = ClonsoleViewUtils.SafeSemestar();
             Semestar semestar1;
-            if (semestar == "LETNJI")
+            if (semestar.ToString() == "LETNJI")
             {
                 semestar1 = (Semestar)0;
             }
@@ -97,17 +97,17 @@ namespace osisisi_projekat.Console
             string profesor = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos godine studiranja");
-            string godina = System.Console.ReadLine() ?? string.Empty;
+            GodinaStudiranja godina = ClonsoleViewUtils.SafeGodina();
             GodinaStudiranja _godina = 0;
-            if (godina == "PRVA")
+            if (godina.ToString() == "PRVA")
             {
                 _godina = (GodinaStudiranja) 0;
             }
-            else if (godina == "DRUGA")
+            else if (godina.ToString() == "DRUGA")
             {
                 _godina = (GodinaStudiranja)1;
             }
-            else if (godina == "TRECA")
+            else if (godina.ToString() == "TRECA")
             {
                 _godina = (GodinaStudiranja)2;
             }
@@ -136,7 +136,7 @@ namespace osisisi_projekat.Console
 
         private int InputId()
         {
-            System.Console.WriteLine("Unesite id predmeta koji zelite da obrisete: ");
+            System.Console.WriteLine("Unesite id zeljenog predmeta: ");
             return ClonsoleViewUtils.SafeInputInt();
             
             

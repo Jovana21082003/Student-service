@@ -102,7 +102,7 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos zvanja profesora");
             string zvanje = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Unos goina staza profesora");
+            System.Console.WriteLine("Unos godina staza profesora");
             int godine = ClonsoleViewUtils.SafeInputInt();
 
 
@@ -127,7 +127,7 @@ namespace osisisi_projekat.Console
         }
         private int InputId()
         {
-            System.Console.WriteLine("Unesite id profesora koji zelite da obrisete: ");
+            System.Console.WriteLine("Unesite id profesora zeljenog profesora: ");
             return ClonsoleViewUtils.SafeInputInt();
 
 

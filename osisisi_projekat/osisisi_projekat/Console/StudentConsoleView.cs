@@ -18,6 +18,158 @@ namespace osisisi_projekat.Console
             _studentiDao = studentiDao;
         }
 
-       
+        public void RunMenu()
+        {
+            while (true)
+            {
+                ShowMenu();
+                string userInput = System.Console.ReadLine() ?? "0";
+                if (userInput == "0") break;
+                HandleMenuInput(userInput);
+            }
+        }
+
+        private void ShowMenu()
+        {
+
+
+            System.Console.WriteLine("\nPrikazati opciju: ");
+            System.Console.WriteLine("1: Prikazati sve studente");
+            System.Console.WriteLine("2: Dodati studenta");
+            System.Console.WriteLine("3: Izmeniti studenta");
+            System.Console.WriteLine("4: Ukloniti studenta");
+            System.Console.WriteLine("0: Zatvoriti prozor");
+
+        }
+        private void HandleMenuInput(string input)
+        {
+            switch (input)
+            {
+                case "1":
+                    PrikazatiStudenta();
+                    break;
+                case "2":
+                    DodatiStudenta();
+                    break;
+                case "3":
+                    IzmenitiStudenta();
+                    break;
+                case "4":
+                    UklonitiStudenta();
+                    break;
+            }
+        }
+
+        private void PrikazatiStudenta()
+        {
+
+            IzlistatiStudente(_studentiDao.GetAllStudenti());
+
+        }
+
+        private void IzlistatiStudente(List<Student> studenti)
+        {
+
+            System.Console.WriteLine("Studenti: ");
+
+            foreach (Student s in studenti)
+            {
+                System.Console.WriteLine(s);
+            }
+
+        }
+
+        private void DodatiStudenta()
+        {
+            Student s = UnosStudenta();
+            _studentiDao.AddStudent(s);
+            System.Console.WriteLine("Student je dodat");
+        }
+
+        private Student UnosStudenta()
+        {
+
+            System.Console.WriteLine("Unesite ime studenta ");
+            string ime = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite prezime studenta ");
+            string prezime = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite datum rodjenja");
+            DateTime dat = ClonsoleViewUtils.SafeDateTime();
+
+            System.Console.WriteLine("Unesite adresu");
+            string adresa = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite kontakt telefona");
+            string telefon = System.Console.ReadLine() ?? string.Empty;
+
+
+            System.Console.WriteLine("Unesite email");
+            string email = System.Console.ReadLine() ?? string.Empty;
+
+
+            System.Console.WriteLine("Unesite broj indeksa");
+            string index = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite status finansiranja");
+            Status status = ClonsoleViewUtils.SafeStatus();
+            Status _statusStudiranja = 0;
+            if (status.ToString() == "BUDZET")
+            {
+                _statusStudiranja = (Status)0;
+            }
+            else _statusStudiranja = (Status)1;
+
+            System.Console.WriteLine("Unos godine studiranja");
+            int godina = ClonsoleViewUtils.SafeInputInt();
+
+
+
+            System.Console.WriteLine("Unesite prosek ");
+            double prosek = ClonsoleViewUtils.SafeInputDouble();
+
+            return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja, prosek);
+
+        }
+
+        private void IzmenitiStudenta()
+        {
+            int id = InputId();
+            Student s = UnosStudenta();
+            s.Id = id;
+            Student updatedStudent = _studentiDao.UpdateStudent(s);
+            if (updatedStudent == null)
+            {
+                System.Console.WriteLine("Nije pronadjen zahtevani student");
+                return;
+            }
+
+            System.Console.WriteLine("Student je izmenjen");
+        }
+        private int InputId()
+        {
+            System.Console.WriteLine("Unesite id studenta:");
+            return ClonsoleViewUtils.SafeInputInt();
+
+
+        }
+
+        private void UklonitiStudenta()
+        {
+            int id = InputId();
+            Student removedStudent = _studentiDao.RemoveStudent(id);
+            if (removedStudent is null)
+            {
+                System.Console.WriteLine("Student nije pronadjen");
+                return;
+            }
+
+            System.Console.WriteLine("Student je uklonjen");
+        }
+
+
+
+
     }
 }

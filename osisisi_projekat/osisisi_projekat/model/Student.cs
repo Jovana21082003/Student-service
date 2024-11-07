@@ -8,7 +8,7 @@ using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
 {
-    public enum Status { B, S}
+    public enum Status {BUDZET, SAMOFINANSIRANJE}
     public class Student : Osoba, ISerializable
     {
         public int Id { get; set; }
@@ -74,10 +74,10 @@ namespace osisisi_projekat.Model
             return _spisakNepolozenih;
         }
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, String br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, int br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
         {
             _ime = ime;
-            _prezime = Prezime;
+            _prezime = prez;
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
@@ -92,15 +92,15 @@ namespace osisisi_projekat.Model
 
         }
 
-         public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica,  string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+         public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String adresa,  String index, int god, Status s, double prosek)
         {
             _ime = ime;
-            _prezime = Prezime;
+            _prezime = prez;
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
             _adresa = new Adresa();
-            _index = new Indeks(smer, brojUpisa, godUpisa);
+            _index = new Indeks();
             _trenutnaGod = god;
             _statusStudiranja = s;
             _prosek = prosek;
@@ -110,11 +110,11 @@ namespace osisisi_projekat.Model
 
         }
 
-        public Student(int id,String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, String br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+        public Student(int id,String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, int br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
         {
             Id = id;
             _ime = ime;
-            _prezime = Prezime;
+            _prezime = prez;
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
@@ -140,7 +140,10 @@ namespace osisisi_projekat.Model
                  _prezime,
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
-                 _email
+                 _email,
+                 _statusStudiranja.ToString(),
+                 _trenutnaGod.ToString(),
+                 _prosek.ToString()
                  
 
 
@@ -157,7 +160,11 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            
+            _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
+            _trenutnaGod = int.Parse(values[7]);
+            _prosek = double.Parse(values[8]);
+
+
 
 
         }

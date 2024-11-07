@@ -36,11 +36,13 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Console\AdresaConsoleView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="Console\StudentConsoleView.cs" />
     <Compile Include="DAO\PredmetDAO.cs" />
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
+    <Compile Include="DAO\AdresaDAO.cs" />
     <Compile Include="Model\Adresa.cs" />
     <Compile Include="Model\Indeks.cs" />
     <Compile Include="Model\Katedra.cs" />
