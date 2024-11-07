@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
 {
-    public class Adresa
+    public class Adresa : ISerializable
     {
+        public int Id { get; set; }
+
         protected string _ulica;
         public string Ulica
         {
@@ -49,10 +52,43 @@ namespace osisisi_projekat.Model
             _drzava = d;
         }
 
+        public Adresa(int id,string u, string b, string g, string d)
+        {
+            Id = id;
+            _ulica = u;
+            _broj = b;
+            _grad = g;
+            _drzava = d;
+        }
         public override string ToString()
         {
             String poruka = "Adresa: " + _ulica + " " + _broj + "," + _grad + "," + _drzava;
             return poruka;
         }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
+                 Id.ToString(),
+                 _ulica,
+                 _broj,
+                 _grad,
+                 _drzava
+             };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+            Id = int.Parse(values[0]);
+            _ulica = values[1];
+            _broj = values[2];
+            _grad = values[3];
+            _drzava = values[4];
+
+
+        }
+
     }
 }

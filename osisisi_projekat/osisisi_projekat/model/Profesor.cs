@@ -113,7 +113,6 @@ namespace osisisi_projekat.Model
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
                  _email,
-                // _adresa.ToString(),
                  _brLicne,
                  _zvanje,
                  _godineStaza.ToString()
@@ -129,18 +128,9 @@ namespace osisisi_projekat.Model
             Id = int.Parse(values[0]);
             _ime = values[1];
             _prezime = values[2];
-            if (DateTime.TryParse(values[3], out DateTime datumRodjenja))
-            {
-                _datumRodjenja = datumRodjenja;
-            }
-            else
-            {
-                System.Console.WriteLine($"Nevalidan datum rođenja: {values[3]}");
-                _datumRodjenja = DateTime.MinValue; // Postavite podrazumevanu vrednost ako je datum nevalidan
-            }
+            _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            // Da li treba ovde da se navodi adresa 
             _brLicne = values[6];
             _zvanje = values[7];
             _godineStaza = int.Parse(values[8]);
