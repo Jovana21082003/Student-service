@@ -36,7 +36,7 @@ namespace osisisi_projekat.DAO
 
         private Student GetStudentById(int id)
         {
-            return _studenti.Find(v => v.Id == id);
+            return _studenti.Find(s => s.Id == id);
         }
 
         public Student RemoveStudent(int id)

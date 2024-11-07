@@ -133,8 +133,8 @@ namespace osisisi_projekat.Model
 
         public override string ToString()
         {
-            String poruka_stud = "Student: \n" + "Id je: " + Id + " Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
-                   "\nTrenutna godina studiranja" + _trenutnaGod.ToString() + "\n Prosek" + _prosek.ToString() + "\n Nacin finansiranja: ";
+            String poruka_stud = "Student: \n" + "Id je: " + Id + "\n Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
+                  "\nTrenutna godina studiranja" + _trenutnaGod.ToString() + "\n Prosek" + _prosek.ToString() + "\n Nacin finansiranja: ";
 
             if (_statusStudiranja.ToString() == "BUDZET")
             {

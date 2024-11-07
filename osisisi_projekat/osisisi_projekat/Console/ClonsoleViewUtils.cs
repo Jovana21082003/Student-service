@@ -105,5 +105,27 @@ namespace osisisi_projekat.Console
             return input;
         }
 
+        public static string SafeTwoLetterInput() //provera za indekse mora 2 slova npr RA
+        {
+            string input;
+
+            
+            input = System.Console.ReadLine() ?? string.Empty;
+
+            // Provera da li unos ima tačno 2 slova
+            while (input.Length != 2 || !input.All(char.IsLetter))
+            {
+                System.Console.WriteLine("Unos nije validan. Molimo Vas da unesete tačno dva slova.");
+                input = System.Console.ReadLine() ?? string.Empty;
+            }
+
+            return input;
+        }
+
+        
+
+
+
+
     }
 }

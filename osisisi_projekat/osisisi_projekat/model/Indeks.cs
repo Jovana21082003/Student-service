@@ -7,8 +7,10 @@ using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
 {
-    public class Indeks
+    public class Indeks : ISerializable
     {
+        public int Id { get; set; }
+
         protected string _smer;
         public string Smer
         {
@@ -41,8 +43,35 @@ namespace osisisi_projekat.Model
         }
         public override string ToString()
         {
-            String poruka = "Indeks: " + _smer  + _brojUpisa + "/"  + _godUpisa;
+            String poruka = "Indeks: " + "\n ID:"+ Id + "\n"+ _smer  + _brojUpisa + "/"  + _godUpisa;
             return poruka;
         }
-    }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
+
+                Id.ToString(),
+                _smer,
+                _brojUpisa,
+                _godUpisa
+
+
+            };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+
+            Id = int.Parse(values[0]);
+            Smer = values[1];
+            GodUpisa = values[2];
+
+
+        }
+
+
+        }
 }
