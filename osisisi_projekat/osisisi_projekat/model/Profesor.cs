@@ -48,7 +48,7 @@ namespace osisisi_projekat.Model
         {
             return _spisakPredmeta;
         }
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, String broj, String grad, String drzava, String pID, String brLicne, String zvanje, int godStaza) {
+        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, int broj, String grad, String drzava, String pID, String brLicne, String zvanje, int godStaza) {
 
             _ime = ime;
             _prezime = prz;
@@ -76,7 +76,7 @@ namespace osisisi_projekat.Model
             _spisakPredmeta = new List<Predmet>();
         }
 
-        public Profesor(int id, String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, String broj, String grad, String drzava, String brLicne, String zvanje, int godStaza)
+        public Profesor(int id, String ime, String prz, DateTime datR, String kontTelefon, String email, String ulica, int broj, String grad, String drzava, String brLicne, String zvanje, int godStaza)
         {
             Id = id;
             _ime = ime;
@@ -97,7 +97,7 @@ namespace osisisi_projekat.Model
 
         public override string ToString()
         {
-            String poruka_prof = "Profesor: " + _ime + " "  + _prezime +  "datum rodjenja: "+_datumRodjenja.ToString()+"Kontakt telefon "+_kontaktTelefon+" Email"+_email +" zvanje: " + _zvanje + ", godine staza"+ _godineStaza  + "Broj licne karte je:"+_brLicne ;
+            String poruka_prof = "Profesor: \n" + "id je: " + Id + " ime: "+ _ime + "\n prezime: "  + _prezime +  " \n datum rodjenja: "+_datumRodjenja.ToString()+"\n kontakt telefon: "+_kontaktTelefon+"\n email: "+_email +"\n zvanje: " + _zvanje + "\n godine staza: "+ _godineStaza  + "\n broj licne karte je: "+_brLicne ;
             poruka_prof += "Lista predmeta koju predaje je: "; 
 
             return poruka_prof;

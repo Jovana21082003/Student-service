@@ -11,10 +11,10 @@ namespace osisisi_projekat.Model
 {
     public enum GodinaStudiranja
     {
-        PRVA = 1,
-        DRUGA = 2,
-        TRECA = 3,
-        CETVRTA = 4
+        PRVA = 0,
+        DRUGA = 1,
+        TRECA = 2,
+        CETVRTA = 3
     }
     public enum Semestar { LETNJI, ZIMSKI }
 
@@ -105,15 +105,15 @@ namespace osisisi_projekat.Model
 
         public override string ToString()
         {
-            string _recenica = "Id je: "+Id+" Predmet ID je: "+_predmetID+" Naziv predmeta je: "+_nazivPredmeta+" Profesor je: "+_profesor+
-                " Broj ESPB poena je: "+_brESPB.ToString() + " Semestar je: ";
+            string _recenica ="Predmet je: "+" \n id je: "+Id+"\n predmet ID je: "+_predmetID+"\n naziv predmeta je: "+_nazivPredmeta+"\n profesor je: "+_profesor+
+                "\n broj ESPB poena je: "+_brESPB.ToString() + "\n semestar je: ";
             if (_semestar.ToString() == "LETNJI")
             {
                 _recenica += "Letnji";
             }
             else _recenica += "Zimski";
 
-            _recenica += " Godina je ";
+            _recenica += "\n Godina je: ";
 
             if (_godinaStudiranja.ToString() == "PRVA")
             {
@@ -125,9 +125,9 @@ namespace osisisi_projekat.Model
             else if (_godinaStudiranja.ToString() == "TRECA")
             {
                 _recenica += " treca";
-            }_recenica += " cetvrta";
-            _recenica += " Studenti koji su polozili predmet su: ";
-            _recenica += " STudenti koji su pali predmet su: ";
+            }else _recenica += " cetvrta";
+            _recenica += "\n studenti koji su polozili predmet su: ";
+            _recenica += "\n studenti koji su pali predmet su: ";
 
             return _recenica;
         }

@@ -36,7 +36,7 @@ namespace osisisi_projekat.Model
             set { _prosek = value; }
         }
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, String br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, int br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
         {
             _ime = ime;
             _prezime = Prezime;
