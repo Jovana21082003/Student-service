@@ -113,10 +113,10 @@ namespace osisisi_projekat.Model
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
                  _email,
-                 _brLicne,
+                _brLicne,
                  _zvanje,
                  _godineStaza.ToString()
-
+                
 
 
         };
@@ -131,10 +131,10 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            _brLicne = values[6];
+          _brLicne = values[6];
             _zvanje = values[7];
             _godineStaza = int.Parse(values[8]);
-
+          
 
         }
 

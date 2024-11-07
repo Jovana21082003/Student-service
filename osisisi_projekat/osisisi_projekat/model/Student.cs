@@ -131,6 +131,16 @@ namespace osisisi_projekat.Model
 
         public Student() { }
 
+        public override string ToString()
+        {
+            String poruka_stud = "Profesor: \n" + "id je: " + Id + " ime: " + _ime + "\n prezime: " + _prezime + " \n datum rodjenja: " + _datumRodjenja.ToString() + "\n kontakt telefon: " + _kontaktTelefon + "\n email: " + _email;
+            
+
+            return poruka_stud;
+        }
+
+
+
         public string[] ToCSV()
         {
             string[] csvValues =
@@ -140,12 +150,12 @@ namespace osisisi_projekat.Model
                  _prezime,
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
-                 _email,
+                 _email/*
                  _statusStudiranja.ToString(),
                  _trenutnaGod.ToString(),
                  _prosek.ToString()
                  
-
+                 */
 
 
         };
@@ -160,10 +170,10 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
+           /* _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
             _trenutnaGod = int.Parse(values[7]);
             _prosek = double.Parse(values[8]);
-
+           */
 
 
 
