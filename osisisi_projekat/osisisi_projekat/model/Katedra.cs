@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using osisisi_projekat.Serialization;
 
@@ -55,17 +56,45 @@ namespace osisisi_projekat.Model
 
         }
 
+        public Katedra(int id,string sifraKatedre, string nazivKatedre, string sefKatedre)
+        {
+            Id = id;
+            _sifraKatedre = sifraKatedre;
+            _nazivKatedre = nazivKatedre;
+            _sefKatedre = sefKatedre;
+            _profesoriNaKatedri = new List<Profesor>();
+
+        }
+
         public Katedra() { }
+
+        public override string ToString()
+        {
+            String poruka = "Katedra: " + "\n ID:" + Id + "\n" + "Sifra katedre:"+ _sifraKatedre + "\n Naziv:" + _nazivKatedre + "\n Sef katedre: " + _sefKatedre;
+            return poruka;
+        }
         public string[] ToCSV()
         {
             string[] csvValues =
             {
+                Id.ToString(),
+                _sifraKatedre,
+                _nazivKatedre,
+                _sefKatedre
 
             };
             return csvValues;
         }
 
         public void FromCSV(string[] values)
-        { }
+        {
+            Id = int.Parse(values[0]);
+            _sifraKatedre = values[1];
+            _nazivKatedre = values[2];
+            _sefKatedre = values[3];
+
+
+
+        }
         }
 }
