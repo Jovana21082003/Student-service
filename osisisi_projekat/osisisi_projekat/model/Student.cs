@@ -133,8 +133,18 @@ namespace osisisi_projekat.Model
 
         public override string ToString()
         {
-            String poruka_stud = "Profesor: \n" + "id je: " + Id + " ime: " + _ime + "\n prezime: " + _prezime + " \n datum rodjenja: " + _datumRodjenja.ToString() + "\n kontakt telefon: " + _kontaktTelefon + "\n email: " + _email;
-            
+            String poruka_stud = "Student: \n" + "Id je: " + Id + " Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
+                   "\nTrenutna godina studiranja" + _trenutnaGod.ToString() + "\n Prosek" + _prosek.ToString() + "\n Nacin finansiranja: ";
+
+            if (_statusStudiranja.ToString() == "BUDZET")
+            {
+                poruka_stud += "Na budzetu";
+            }
+            else poruka_stud += "Na samofinansiranju";
+
+           
+
+
 
             return poruka_stud;
         }
@@ -150,12 +160,12 @@ namespace osisisi_projekat.Model
                  _prezime,
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
-                 _email/*
-                 _statusStudiranja.ToString(),
-                 _trenutnaGod.ToString(),
-                 _prosek.ToString()
+                 _email,
+               // _statusStudiranja.ToString(),
+                // _trenutnaGod.ToString(),
+                 //_prosek.ToString()
                  
-                 */
+                 
 
 
         };
@@ -164,16 +174,17 @@ namespace osisisi_projekat.Model
 
         public void FromCSV(string[] values)
         {
+            
             Id = int.Parse(values[0]);
             _ime = values[1];
             _prezime = values[2];
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-           /* _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
-            _trenutnaGod = int.Parse(values[7]);
-            _prosek = double.Parse(values[8]);
-           */
+           // _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
+            //_trenutnaGod = int.Parse(values[7]);
+            //_prosek = double.Parse(values[8]);
+           
 
 
 
