@@ -1,1 +1,1 @@
-0|123|Oisisi|ZIMSKI|Zeljko Vukovic|TRECA|8
+0|1234|Matematicka analiza 1|ZIMSKI|Nebojsa Ralevic|PRVA|9

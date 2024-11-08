@@ -84,10 +84,10 @@ namespace osisisi_projekat.Console
             string smer = ClonsoleViewUtils.SafeTwoLetterInput();
 
             System.Console.WriteLine("Unesite broja indeksa");
-            string brInd= System.Console.ReadLine() ?? string.Empty;
+            string brInd= ClonsoleViewUtils.SafeIntString();
 
             System.Console.WriteLine("Unesite godinu upisa");
-            string godina = System.Console.ReadLine() ?? string.Empty;
+            string godina = ClonsoleViewUtils.SafeIntString();
 
 
            

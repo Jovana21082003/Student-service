@@ -1,1 +1,1 @@
-0|Mihaela|Osmajic|06.04.2000. 00:00:00|064576321|ela.osmaja@uns.ac.rs|Radoja Rakica 22 Backo Dobro Polje |01234|Saradnik u nastavi|2
+0|Srdjan|Popov|23.08.1988. 00:00:00|056789123|srki.popov@uns.ac.rs|Bulevar Jovana Ducica 21|123456|Redovni profesor|12

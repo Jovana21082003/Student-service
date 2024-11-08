@@ -81,10 +81,10 @@ namespace osisisi_projekat.Console
             string name = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos sifre predmeta");
-            string sifra = System.Console.ReadLine() ?? string.Empty;
+            string sifra = ClonsoleViewUtils.SafeIntString();
 
             System.Console.WriteLine("Unos semestra studiranja ");
-            //Treba da natera korisnika da unese ili letnji ili zimski semestar
+            
             Semestar semestar = ClonsoleViewUtils.SafeSemestar();
             Semestar semestar1;
             if (semestar.ToString() == "LETNJI")

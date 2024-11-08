@@ -102,7 +102,7 @@ namespace osisisi_projekat.Console
             string adresa = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite kontakt telefona");
-            string telefon = System.Console.ReadLine() ?? string.Empty;
+            string telefon = ClonsoleViewUtils.SafeIntString();
 
 
             System.Console.WriteLine("Unesite email");

@@ -138,6 +138,24 @@ namespace osisisi_projekat.Console
             return grade;
         }
 
+        public static string SafeIntString() // da se u licnoj karti nalze samo brojevi
+        {
+
+            string input = System.Console.ReadLine() ?? string.Empty;
+            bool _sviBrojevi =input.All(char.IsDigit);
+
+
+            while (!_sviBrojevi)
+            {
+                System.Console.WriteLine("Unos nije validan. Molimo Vas da unesete pravilan unos, samo brojevi mogu da se nalaze u unosu");
+                input = System.Console.ReadLine() ?? string.Empty;
+                _sviBrojevi = input.All(char.IsDigit); // Ažuriramo proveru
+
+            }
+
+            return input;
+        }
+
 
 
 

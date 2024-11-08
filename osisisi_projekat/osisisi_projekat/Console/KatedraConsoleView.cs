@@ -81,7 +81,7 @@ namespace osisisi_projekat.Console
         private Katedra UnosKatedre()
         {
             System.Console.WriteLine("Unesi sifru:");
-            string sifra = System.Console.ReadLine() ?? string.Empty;
+            string sifra = ClonsoleViewUtils.SafeIntString();
 
             System.Console.WriteLine("Unesi naziv");
             string naziv = System.Console.ReadLine() ?? string.Empty;

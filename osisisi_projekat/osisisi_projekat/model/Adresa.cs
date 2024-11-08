@@ -62,7 +62,7 @@ namespace osisisi_projekat.Model
         }
         public override string ToString()
         {
-            String poruka = "Adresa je: \n" + " id je: " + Id + " ulica je: "+ _ulica + "\n " +" broj je: "+ _broj.ToString() + "\n" + " grad je: "+ _grad + "\n drzava je: " + _drzava;
+            String poruka = "Adresa je: \n" + " id je: " + Id + " ulica je: "+ _ulica + "\n " +"broj je: "+ _broj.ToString() + "\n" + " grad je: "+ _grad + "\n drzava je: " + _drzava;
             return poruka;
         }
 

@@ -91,7 +91,7 @@ namespace osisisi_projekat.Console
            
 
             System.Console.WriteLine("Unos kontakt telefona");
-            string telefon = System.Console.ReadLine() ?? string.Empty;
+            string telefon = ClonsoleViewUtils.SafeIntString();
 
             System.Console.WriteLine("Unos email-a profesora");
             string email = System.Console.ReadLine() ?? string.Empty;
@@ -100,7 +100,7 @@ namespace osisisi_projekat.Console
             string adresa = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos Licne karte profesora");
-            string licna = System.Console.ReadLine() ?? string.Empty;
+            string licna = ClonsoleViewUtils.SafeIntString();
 
             System.Console.WriteLine("Unos zvanja profesora");
             string zvanje = System.Console.ReadLine() ?? string.Empty;

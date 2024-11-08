@@ -67,7 +67,8 @@ namespace osisisi_projekat.Model
 
             Id = int.Parse(values[0]);
             Smer = values[1];
-            GodUpisa = values[2];
+            BrojUpisa = values[2];
+            GodUpisa = values[3];
 
 
         }
