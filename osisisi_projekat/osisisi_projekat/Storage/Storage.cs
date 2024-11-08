@@ -23,7 +23,7 @@ namespace osisisi_projekat.Storage
 
             _fileName = Path.Combine(_fileName, fileName);
 
-            System.Console.WriteLine(_fileName);
+           // System.Console.WriteLine(_fileName);
 
         }
         public List<T> Load()

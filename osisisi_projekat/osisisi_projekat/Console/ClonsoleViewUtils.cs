@@ -138,7 +138,7 @@ namespace osisisi_projekat.Console
             return grade;
         }
 
-        public static string SafeIntString() // da se u licnoj karti nalze samo brojevi
+        public static string SafeIntString() // da se u licnoj karti i u broju telefona nalze samo brojevi
         {
 
             string input = System.Console.ReadLine() ?? string.Empty;

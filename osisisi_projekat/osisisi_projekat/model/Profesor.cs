@@ -143,7 +143,7 @@ namespace osisisi_projekat.Model
             _kontaktTelefon = values[4];
             _email = values[5];
             _adresaProf = values[6];
-          _brLicne = values[7];
+            _brLicne = values[7];
             _zvanje = values[8];
             _godineStaza = int.Parse(values[9]);
           

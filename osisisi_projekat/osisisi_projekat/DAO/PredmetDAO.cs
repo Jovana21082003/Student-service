@@ -67,9 +67,6 @@ using System.Linq;
             return _predmeti;
         }
 
-       
-
-
-    }
+     }
 
 }
