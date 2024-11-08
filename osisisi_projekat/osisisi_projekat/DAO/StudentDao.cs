@@ -65,9 +65,9 @@ namespace osisisi_projekat.DAO
             oldStudent.DatumRodjenja = s.DatumRodjenja;
             oldStudent.KontaktTelefon = s.KontaktTelefon;
             oldStudent.Email = s.Email;
-            oldStudent.setIndeks(s.getIndeks());
+            oldStudent.IndeksStud = s.IndeksStud;
             oldStudent.TrenutnaGod = s.TrenutnaGod;
-            oldStudent.setAdresa(s.getAdresaStanovanja());
+            oldStudent.AdresaStud = s.AdresaStud;
             oldStudent.StatusStudiranja = s.StatusStudiranja;
             oldStudent.Prosek = s.Prosek;
             oldStudent.setSpisakPolozenihOcena(s.getSpisakPolozenihOcena());

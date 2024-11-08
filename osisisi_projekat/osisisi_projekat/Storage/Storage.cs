@@ -15,12 +15,16 @@ namespace osisisi_projekat.Storage
      */
     public class Storage<T> where T : ISerializable, new()
     {
-        private readonly string _fileName = Path.Combine(Directory.GetCurrentDirectory(), "Data");
+        public readonly string _fileName = Path.Combine("..", "..",  "Data");
         private readonly Serializer<T> _serializer = new Serializer<T>();
 
         public Storage(string fileName)
         {
-            _fileName = string.Format(_fileName, fileName);
+
+            _fileName = Path.Combine(_fileName, fileName);
+
+            System.Console.WriteLine(_fileName);
+
         }
         public List<T> Load()
         {
@@ -29,10 +33,12 @@ namespace osisisi_projekat.Storage
             if (!File.Exists(_fileName))
             {
                 FileStream fs = File.Create(_fileName);
+                
                 fs.Close();
             }
 
             IEnumerable<string> lines = File.ReadLines(_fileName);
+            
             List<T> objects = _serializer.FromCSV(lines);
 
             return objects;

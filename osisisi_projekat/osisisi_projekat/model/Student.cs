@@ -13,20 +13,23 @@ namespace osisisi_projekat.Model
     {
         public int Id { get; set; }
 
+        private string _adresaStudent;
 
-        protected Indeks _index;
-        public void setIndeks(string s, string b, string g)
-        {
-            _index = new Indeks(s, b, g);
+        public string AdresaStud {
+
+             get { return _adresaStudent; }
+            set { _adresaStudent = value; }
+
         }
 
-        public void setIndeks(Indeks index)
-        {
-            _index = index;
-        }
+        private string _indeks;
 
-        public Indeks getIndeks() { 
-            return _index;
+        public string IndeksStud
+        {
+
+            get { return _indeks; }
+            set { _indeks = value; }
+
         }
 
         private int _trenutnaGod;
@@ -74,15 +77,17 @@ namespace osisisi_projekat.Model
             return _spisakNepolozenih;
         }
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, int br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+        
+
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl,  String  adresa , String indeks, int god, Status s, double prosek)
         {
             _ime = ime;
             _prezime = prez;
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
-            _adresa = new Adresa(ulica, br, grad, drzava);
-            _index = new Indeks(smer, brojUpisa, godUpisa);
+            _adresaStudent = adresa;
+            _indeks = indeks ;
             _trenutnaGod = god;
             _statusStudiranja = s;
             _prosek = prosek;
@@ -92,25 +97,9 @@ namespace osisisi_projekat.Model
 
         }
 
-         public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, String adresa,  String index, int god, Status s, double prosek)
-        {
-            _ime = ime;
-            _prezime = prez;
-            _datumRodjenja = dr;
-            _kontaktTelefon = kontakt;
-            _email = imejl;
-            _adresa = new Adresa();
-            _index = new Indeks();
-            _trenutnaGod = god;
-            _statusStudiranja = s;
-            _prosek = prosek;
+        
 
-            _spisakNepolozenih = new List<OcenaNaIspitu>();
-            _spisakPolozenih = new List<OcenaNaIspitu>();
-
-        }
-
-        public Student(int id,String ime, String prez, DateTime dr, string kontakt, String imejl, String ulica, int br, String grad, String drzava, string smer, string brojUpisa, string godUpisa, int god, Status s, double prosek)
+        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, String adresa, String indeks, int god, Status s, double prosek)
         {
             Id = id;
             _ime = ime;
@@ -118,8 +107,8 @@ namespace osisisi_projekat.Model
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
-            _adresa = new Adresa(ulica, br, grad, drzava);
-            _index = new Indeks(smer, brojUpisa, godUpisa);
+            _adresaStudent =  adresa;
+            _indeks = indeks;
             _trenutnaGod = god;
             _statusStudiranja = s;
             _prosek = prosek;
@@ -134,7 +123,7 @@ namespace osisisi_projekat.Model
         public override string ToString()
         {
             String poruka_stud = "Student: \n" + "Id je: " + Id + "\n Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
-                  "\nTrenutna godina studiranja" + _trenutnaGod.ToString() + "\n Prosek" + _prosek.ToString() + "\n Nacin finansiranja: ";
+               "\n Adresa: " + _adresaStudent + "\n Indeks: " + _indeks +   "\n Trenutna godina studiranja :" + _trenutnaGod.ToString() + "\n Prosek: " + _prosek.ToString() + "\n Nacin finansiranja: ";
 
             if (_statusStudiranja.ToString() == "BUDZET")
             {
@@ -161,9 +150,11 @@ namespace osisisi_projekat.Model
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
                  _email,
-               // _statusStudiranja.ToString(),
-                // _trenutnaGod.ToString(),
-                 //_prosek.ToString()
+                 _adresaStudent,
+                 _indeks,
+                _statusStudiranja.ToString(),
+                 _trenutnaGod.ToString(),
+                 _prosek.ToString()
                  
                  
 
@@ -181,9 +172,11 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-           // _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[6]);
-            //_trenutnaGod = int.Parse(values[7]);
-            //_prosek = double.Parse(values[8]);
+            _adresaStudent = values[6]; 
+            _indeks = values[7];    
+            _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[8]);
+            _trenutnaGod = int.Parse(values[9]);
+            _prosek = double.Parse(values[10]);
            
 
 

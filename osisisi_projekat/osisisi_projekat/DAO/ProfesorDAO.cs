@@ -66,7 +66,7 @@ namespace osisisi_projekat.DAO
             oldProfesor.Email = p.Email;
             oldProfesor.BrLicne = p.BrLicne;
             oldProfesor.Zvanje = p.Zvanje;
-            oldProfesor.setAdresa(p.getAdresaStanovanja());
+            oldProfesor.AdresaProf = p.AdresaProf;
             oldProfesor.GodineStaza = p.GodineStaza;
             oldProfesor.setSpisakPredmeta(p.getSpisakPredmeta());
             _storage.Save(_profesori);

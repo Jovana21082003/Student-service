@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace osisisi_projekat.DAO
         public OcenaDAO()
         {
 
+            
             _storage = new Storage<OcenaNaIspitu>("Ocene.txt");
             _ocene = _storage.Load();
         }

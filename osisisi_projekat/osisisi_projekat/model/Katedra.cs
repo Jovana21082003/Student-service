@@ -70,7 +70,7 @@ namespace osisisi_projekat.Model
 
         public override string ToString()
         {
-            String poruka = "Katedra: " + "\n ID:" + Id + "\n" + "Sifra katedre:"+ _sifraKatedre + "\n Naziv:" + _nazivKatedre + "\n Sef katedre: " + _sefKatedre;
+            String poruka = "Katedra: " + "\n ID:" + Id + "\n" + "Sifra katedre:"+ _sifraKatedre + "\n Naziv:" + _nazivKatedre + "\n Sef katedre: " + _sefKatedre + "\n Spisak profesora: " ;
             return poruka;
         }
         public string[] ToCSV()

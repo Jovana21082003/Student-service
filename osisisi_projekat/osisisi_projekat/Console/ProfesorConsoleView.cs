@@ -96,6 +96,9 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos email-a profesora");
             string email = System.Console.ReadLine() ?? string.Empty;
 
+            System.Console.WriteLine("Unesite adresu");
+            string adresa = System.Console.ReadLine() ?? string.Empty;
+
             System.Console.WriteLine("Unos Licne karte profesora");
             string licna = System.Console.ReadLine() ?? string.Empty;
 
@@ -108,7 +111,7 @@ namespace osisisi_projekat.Console
 
 
 
-          return new Profesor(ime, prezime, datumR, telefon, email, licna, zvanje, godine);
+          return new Profesor(ime, prezime, datumR, telefon, email, adresa, licna, zvanje, godine);
         }
 
         private void IzmenitiProfesora()
