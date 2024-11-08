@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7BA1BA9E-1AAE-4D3F-84CE-9DE639BEF59E}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>osisisi_projekat</RootNamespace>
+    <AssemblyName>osisisi_projekat</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Console\AdresaConsoleView.cs" />
+    <Compile Include="Console\IndeksConsoleView.cs" />
+    <Compile Include="Console\KatedraConsoleView.cs" />
+    <Compile Include="Console\OcenaConsoleView.cs" />
+    <Compile Include="Console\ProfesorConsoleView.cs" />
+    <Compile Include="Console\StudentConsoleView.cs" />
+    <Compile Include="DAO\IndeksDAO.cs" />
+    <Compile Include="DAO\KatedraDAO.cs" />
+    <Compile Include="DAO\OcenaDAO.cs" />
+    <Compile Include="DAO\PredmetDAO.cs" />
+    <Compile Include="DAO\ProfesorDAO.cs" />
+    <Compile Include="DAO\StudentDao.cs" />
+    <Compile Include="DAO\AdresaDAO.cs" />
+    <Compile Include="Model\Adresa.cs" />
+    <Compile Include="Model\Indeks.cs" />
+    <Compile Include="Model\Katedra.cs" />
+    <Compile Include="Model\OcenaNaIspitu.cs" />
+    <Compile Include="Model\Osoba.cs" />
+    <Compile Include="Model\Predmet.cs" />
+    <Compile Include="Model\Profesor.cs" />
+    <Compile Include="Model\Student.cs" />
+    <Compile Include="Program\Program.cs" />
+    <Compile Include="Storage\Serialization\Serializable.cs" />
+    <Compile Include="Storage\Serialization\Serializer.cs" />
+    <Compile Include="Storage\Storage.cs" />
+    <Compile Include="Console\ClonsoleViewUtils.cs" />
+    <Compile Include="Console\PredmetConsolView.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\predmet.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

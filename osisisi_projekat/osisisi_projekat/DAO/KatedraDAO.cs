@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using osisisi_projekat.Model;
+using osisisi_projekat.Storage;
+
+namespace osisisi_projekat.DAO
+{
+    public class KatedraDAO
+    {
+        private readonly List<Katedra> _katedre;
+        private readonly Storage<Katedra> _storage;
+
+        public KatedraDAO()
+        {
+
+            _storage = new Storage<Katedra>("Katedra.txt");
+            _katedre = _storage.Load();
+        }
+
+        private int GenerateId()
+        {
+            if (_katedre.Count == 0) return 0;
+            return _katedre[_katedre.Count - 1].Id + 1;
+        }
+
+        public Katedra AddKatedra(Katedra k)
+        {
+            k.Id = GenerateId();
+            _katedre.Add(k);
+            _storage.Save(_katedre);
+            return k;
+        }
+
+        private Katedra GetKatedraById(int id)
+        {
+            return _katedre.Find(k => k.Id == id);
+        }
+        public Katedra RemoveKatedra(int id)
+        {
+            Katedra k = GetKatedraById(id);
+            if (k == null) return null;
+
+            _katedre.Remove(k);
+            _storage.Save(_katedre);
+            return k;
+        }
+
+        public Katedra UpdateKatedra(Katedra k)
+        {
+            Katedra oldKatedra = GetKatedraById(k.Id);
+            if (oldKatedra is null) return null;
+
+            oldKatedra.Id = k.Id;
+            oldKatedra.SifraKatedre = k.SifraKatedre;
+            oldKatedra.NazivKatedre = k.NazivKatedre;
+            oldKatedra.SefKatedre = k.SefKatedre;
+            oldKatedra.setSpisakProfesora(k.getSpisakProfesora());
+            _storage.Save(_katedre);
+            return oldKatedra;
+        }
+
+        public List<Katedra> GetAllKatedre()
+        {
+            return _katedre;
+        }
+
+    }
+}
