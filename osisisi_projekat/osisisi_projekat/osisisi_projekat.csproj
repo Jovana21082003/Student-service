@@ -42,6 +42,9 @@
     <Compile Include="Console\OcenaConsoleView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="Console\StudentConsoleView.cs" />
+    <Compile Include="Controller\KatedraController.cs" />
+    <Compile Include="Controller\OcenaController.cs" />
+    <Compile Include="Controller\PredmetController.cs" />
     <Compile Include="Controller\ProfesorController.cs" />
     <Compile Include="Controller\StudentController.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />
