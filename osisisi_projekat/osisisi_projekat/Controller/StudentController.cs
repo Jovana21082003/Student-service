@@ -19,7 +19,7 @@ namespace osisisi_projekat.Controller
             _studenti = new StudentDao();
         }
 
-        public List<Student> GetAllStudents()
+        public List<Student> GetAllStudenti()
         {
             return _studenti.GetAllStudenti();
         }
