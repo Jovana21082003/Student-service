@@ -42,6 +42,7 @@
     <Compile Include="Console\OcenaConsoleView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="Console\StudentConsoleView.cs" />
+    <Compile Include="Controller\StudentController.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />
     <Compile Include="DAO\KatedraDAO.cs" />
     <Compile Include="DAO\OcenaDAO.cs" />
@@ -57,6 +58,8 @@
     <Compile Include="Model\Predmet.cs" />
     <Compile Include="Model\Profesor.cs" />
     <Compile Include="Model\Student.cs" />
+    <Compile Include="Observer\IObserver.cs" />
+    <Compile Include="Observer\Subject.cs" />
     <Compile Include="Program\Program.cs" />
     <Compile Include="Storage\Serialization\Serializable.cs" />
     <Compile Include="Storage\Serialization\Serializer.cs" />
