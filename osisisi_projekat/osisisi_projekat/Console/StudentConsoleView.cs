@@ -140,13 +140,9 @@ namespace osisisi_projekat.Console
             int godina = ClonsoleViewUtils.SafeInputInt();
 
 
-
-            System.Console.WriteLine("Unesite prosek ");
-            double prosek = ClonsoleViewUtils.SafeInputDouble();
-
             Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             Indeks index = new Indeks(smer, brojUpisa, godinaUpisa);
-            return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja, prosek);
+            return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja);
 
         }
 

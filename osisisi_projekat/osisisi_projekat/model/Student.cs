@@ -58,21 +58,21 @@ namespace osisisi_projekat.Model
         }
 
 
-        private List<OcenaNaIspitu> _spisakNepolozenih;
+        private List<Predmet> _spisakNepolozenih;
 
-        public void setSpisakNepolozenihOcena(List<OcenaNaIspitu> o)
+        public void setSpisakNepolozenihOcena(List<Predmet> o)
         {
             _spisakNepolozenih = o;
         }
 
-        public List<OcenaNaIspitu> getSpisakNepolozenihOcena()
+        public List<Predmet> getSpisakNepolozenihOcena()
         {
             return _spisakNepolozenih;
         }
 
         
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl,  Adresa  adresa , Indeks indeks, int god, Status s, double prosek)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl,  Adresa  adresa , Indeks indeks, int god, Status s)
         {
             _ime = ime;
             _prezime = prez;
@@ -83,16 +83,23 @@ namespace osisisi_projekat.Model
             _indeks = indeks ;
             _trenutnaGod = god;
             _statusStudiranja = s;
-            _prosek = prosek;
-            _spisakNepolozenih = new List<OcenaNaIspitu>();
+            _spisakNepolozenih = new List<Predmet>();
             _spisakPolozenih = new List<OcenaNaIspitu>();
+
+            double suma = 0;
+
+            foreach (OcenaNaIspitu o in _spisakPolozenih)
+            {
+                suma += suma + o.Ocena; 
+            }
+            _prosek = suma/_spisakPolozenih.Count;
       
 
         }
 
         
 
-        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, Adresa adresa, Indeks indeks, int god, Status s, double prosek)
+        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, Adresa adresa, Indeks indeks, int god, Status s)
         {
             Id = id;
             _ime = ime;
@@ -104,10 +111,16 @@ namespace osisisi_projekat.Model
             _indeks = indeks;
             _trenutnaGod = god;
             _statusStudiranja = s;
-            _prosek = prosek;
-
-            _spisakNepolozenih = new List<OcenaNaIspitu>();
+            _spisakNepolozenih = new List<Predmet>();
             _spisakPolozenih = new List<OcenaNaIspitu>();
+
+            double suma = 0; 
+
+            foreach (OcenaNaIspitu o in _spisakPolozenih)
+            {
+                suma += suma + o.Ocena;
+            }
+            _prosek = suma / _spisakPolozenih.Count;
 
         }
 

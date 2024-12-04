@@ -13,6 +13,8 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
+       // private string id_katedra;
+
 
         private String _brLicne;
 
