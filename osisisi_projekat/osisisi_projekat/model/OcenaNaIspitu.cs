@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
@@ -14,6 +15,7 @@ namespace osisisi_projekat.Model
         public int Id { get; set; }
 
         private string _studentId;
+
         public string StudentId
         {
             get { return _studentId; }

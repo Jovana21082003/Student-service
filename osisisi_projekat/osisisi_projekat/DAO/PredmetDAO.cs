@@ -1,4 +1,5 @@
 ﻿using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +13,9 @@ using System.Linq;
         {
         private readonly List<Predmet> _predmeti;
         private readonly Storage<Predmet> _storage;
+
+        public Subject PredmetSubject;
+
 
         public PredmetDAO() {
             
