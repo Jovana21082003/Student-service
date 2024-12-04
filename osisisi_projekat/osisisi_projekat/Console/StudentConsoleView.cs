@@ -98,8 +98,17 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unesite datum rodjenja");
             DateTime dat = ClonsoleViewUtils.SafeDateTime();
 
-            System.Console.WriteLine("Unesite adresu");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite ulicu");
+            string ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj");
+            int broj = ClonsoleViewUtils.SafeInputInt();
+
+            System.Console.WriteLine("Unesite grad");
+            string grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite drzavu");
+            string drzava = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite kontakt telefona");
             string telefon = ClonsoleViewUtils.SafeIntString();
@@ -109,8 +118,14 @@ namespace osisisi_projekat.Console
             string email = System.Console.ReadLine() ?? string.Empty;
 
 
-            System.Console.WriteLine("Unesite broj indeksa");
-            string index = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite smer studiranja");
+            string smer = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj upisa");
+            string brojUpisa = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite godina upisa");
+            string godinaUpisa = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite status finansiranja");
             Status status = ClonsoleViewUtils.SafeStatus();
@@ -129,6 +144,8 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unesite prosek ");
             double prosek = ClonsoleViewUtils.SafeInputDouble();
 
+            Adresa adresa = new Adresa(ulica, broj, grad, drzava);
+            Indeks index = new Indeks(smer, brojUpisa, godinaUpisa);
             return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja, prosek);
 
         }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 
 
@@ -16,6 +17,7 @@ namespace osisisi_projekat.DAO
         private readonly List<OcenaNaIspitu> _ocene;
         private readonly Storage<OcenaNaIspitu> _storage;
 
+        public Subject OcenaSubject;
 
         public OcenaDAO()
         {

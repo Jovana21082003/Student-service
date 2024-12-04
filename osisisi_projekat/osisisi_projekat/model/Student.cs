@@ -13,23 +13,16 @@ namespace osisisi_projekat.Model
     {
         public int Id { get; set; }
 
-        private string _adresaStudent;
+        private Indeks _indeks;
 
-        public string AdresaStud {
-
-             get { return _adresaStudent; }
-            set { _adresaStudent = value; }
-
+        public Indeks getIndeks()
+        {
+            return _indeks;
         }
 
-        private string _indeks;
-
-        public string IndeksStud
+        public void setIndeks(Indeks i)
         {
-
-            get { return _indeks; }
-            set { _indeks = value; }
-
+            _indeks = i;
         }
 
         private int _trenutnaGod;
@@ -79,14 +72,14 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl,  String  adresa , String indeks, int god, Status s, double prosek)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl,  Adresa  adresa , Indeks indeks, int god, Status s, double prosek)
         {
             _ime = ime;
             _prezime = prez;
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
-            _adresaStudent = adresa;
+            _adresa = adresa;
             _indeks = indeks ;
             _trenutnaGod = god;
             _statusStudiranja = s;
@@ -99,7 +92,7 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, String adresa, String indeks, int god, Status s, double prosek)
+        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, Adresa adresa, Indeks indeks, int god, Status s, double prosek)
         {
             Id = id;
             _ime = ime;
@@ -107,7 +100,7 @@ namespace osisisi_projekat.Model
             _datumRodjenja = dr;
             _kontaktTelefon = kontakt;
             _email = imejl;
-            _adresaStudent =  adresa;
+            _adresa =  adresa;
             _indeks = indeks;
             _trenutnaGod = god;
             _statusStudiranja = s;
@@ -123,7 +116,7 @@ namespace osisisi_projekat.Model
         public override string ToString()
         {
             String poruka_stud = "Student: \n" + "Id je: " + Id + "\n Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
-               "\n Adresa: " + _adresaStudent + "\n Indeks: " + _indeks +   "\n Trenutna godina studiranja :" + _trenutnaGod.ToString() + "\n Prosek: " + _prosek.ToString() + "\n Nacin finansiranja: ";
+               "\n Adresa: " + _adresa.ToString() + "\n Indeks: " + _indeks.ToString() +   "\n Trenutna godina studiranja :" + _trenutnaGod.ToString() + "\n Prosek: " + _prosek.ToString() + "\n Nacin finansiranja: ";
 
             if (_statusStudiranja.ToString() == "BUDZET")
             {
@@ -150,8 +143,8 @@ namespace osisisi_projekat.Model
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
                  _email,
-                 _adresaStudent,
-                 _indeks,
+                 _adresa.CSVpom(),
+                 _indeks.CSVpom(),
                 _statusStudiranja.ToString(),
                  _trenutnaGod.ToString(),
                  _prosek.ToString()
@@ -172,11 +165,11 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            _adresaStudent = values[6]; 
-            _indeks = values[7];    
-            _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[8]);
-            _trenutnaGod = int.Parse(values[9]);
-            _prosek = double.Parse(values[10]);
+            _adresa = new Adresa(values[6], int.Parse(values[7]), values[8], values[9]); 
+            _indeks = new Indeks(values[10], values[11], values[12]);    
+            _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[13]);
+            _trenutnaGod = int.Parse(values[14]);
+            _prosek = double.Parse(values[15]);
            
 
 

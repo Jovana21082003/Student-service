@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 
 namespace osisisi_projekat.DAO
@@ -12,6 +13,9 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Student> _studenti;
         private readonly Storage<Student> _storage;
+
+        public Subject StudentSubject;
+
 
         public StudentDao(){
 
@@ -65,9 +69,9 @@ namespace osisisi_projekat.DAO
             oldStudent.DatumRodjenja = s.DatumRodjenja;
             oldStudent.KontaktTelefon = s.KontaktTelefon;
             oldStudent.Email = s.Email;
-            oldStudent.IndeksStud = s.IndeksStud;
+            oldStudent.setIndeks(s.getIndeks());
             oldStudent.TrenutnaGod = s.TrenutnaGod;
-            oldStudent.AdresaStud = s.AdresaStud;
+            oldStudent.setAdresa(s.getAdresaStanovanja()); ;
             oldStudent.StatusStudiranja = s.StatusStudiranja;
             oldStudent.Prosek = s.Prosek;
             oldStudent.setSpisakPolozenihOcena(s.getSpisakPolozenihOcena());
