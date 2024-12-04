@@ -1,4 +1,5 @@
 ﻿using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,8 @@ namespace osisisi_projekat.DAO
             private readonly List<Adresa> _adrese;
             private readonly Storage<Adresa> _storage;
 
+            public Subject AdresaSubject;
+            
             public AdresaDAO()
             {
 
