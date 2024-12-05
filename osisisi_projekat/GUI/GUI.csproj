@@ -53,6 +53,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -110,6 +111,14 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="icons8-edit-50.ico" />
+    <ProjectReference Include="..\osisisi_projekat\osisisi_projekat.csproj">
+      <Project>{7ba1ba9e-1aae-4d3f-84ce-9de639bef59e}</Project>
+      <Name>osisisi_projekat</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DTO\" />
+    <Folder Include="View\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -14,6 +14,39 @@
             <MenuItem Header="Edit">
             </MenuItem>
             <MenuItem Header="Help">
+                <MenuItem Header="New">
+                    <MenuItem Header="Studenti" Click="NewStudent_Click" />
+                    <MenuItem Header="Predmeti" Click="NewPredmet_Click" />
+                    <MenuItem Header="Profesori" Click="NewProfesor_Click" />
+                    <MenuItem Header="Katedre" Click="NewKatedra_Click" />
+                </MenuItem>
+                <MenuItem Header="Save" Click="Save_Click"></MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem Header="Studenti" Click="OpenStudentiTab_Click" />
+                    <MenuItem Header="Predmeti" Click="OpenPredmetiTab_Click" />
+                    <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
+                    <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
+                </MenuItem>
+                <MenuItem Header="Close" Click="Close_Click"></MenuItem>
+                </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit">
+                    <MenuItem Header="Studenti" Click="EditStudent_Click" />
+                    <MenuItem Header="Predmeti" Click="EditPredmet_Click" />
+                    <MenuItem Header="Profesori" Click="EditProfesor_Click" />
+                    <MenuItem Header="Katedre" Click="EditKatedra_Click" />
+                </MenuItem>
+                <MenuItem Header="Delete">
+                    <MenuItem Header="Studenti" Click="DeleteStudent_Click" />
+                    <MenuItem Header="Predmeti" Click="DeletePredmet_Click" />
+                    <MenuItem Header="Profesori" Click="DeleteProfesor_Click" />
+                    <MenuItem Header="Katedre" Click="DeleteKatedra_Click" />
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" Click="About_Click" />
+            
+>>>>>>> d87992d6ecfac6031de18cd748ef45153a42e465
             </MenuItem>
         </Menu>
 
@@ -52,9 +85,9 @@
 
         <!-- DataGrid below TabControl -->
         <DataGrid Height="350"
-                  AutoGenerateColumns="False"
-                  x:Name="VehiclesDataGrid"
-                  SelectionMode="Single" IsReadOnly="True" Width="794">
+        AutoGenerateColumns="False"
+        x:Name="VehiclesDataGrid"
+        SelectionMode="Single" IsReadOnly="True" Width="794">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Student" Binding="{Binding Student}"/>
                 <DataGridTextColumn Header="Profesor" Binding="{Binding Profesor}"/>
