@@ -9,7 +9,9 @@
     <DockPanel>
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="File">
-               
+                <MenuItem Header="Add" Click="Add_Click"></MenuItem>
+                <MenuItem Header="Save" Click="Save_Click"></MenuItem>
+                <MenuItem Header="Open" Click="Open_Click"></MenuItem>
             </MenuItem>
             <MenuItem Header="Edit">
 
