@@ -7,30 +7,70 @@
         mc:Ignorable="d"
         Title="Studentska sluzba" Height="450" Width="800">
     <DockPanel>
+        <!-- Menu at the top -->
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="File">
-               
             </MenuItem>
             <MenuItem Header="Edit">
-
             </MenuItem>
             <MenuItem Header="Help">
-
             </MenuItem>
         </Menu>
 
-        <TabControl>
-            <TabItem Header="Ikonica1"/>
-            <DataGrid Height="350"
-                          AutoGenerateColumns="False"
-                          x:Name="VehiclesDataGrid"
-                          SelectionMode="Single" IsReadOnly="True" Width="794">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="Student" Binding="{Binding Student}"/>
-                    <DataGridTextColumn Header="Profesor" Binding="{Binding Profesor}"/>
-                </DataGrid.Columns>
-            </DataGrid>
+        <!-- TabControl with three tab items -->
+        <TabControl DockPanel.Dock="Top">
+            <!-- Tab Item 1 (Add) -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="icons8-add-50.ico" Width="20" Height="20"/>
+                        <TextBlock Text="Add" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+
+            <!-- Tab Item 2 (Edit) -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="icons8-edit-50.ico" Width="20" Height="20"/>
+                        <TextBlock Text="Edit" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+
+            <!-- Tab Item 3 (Delete) -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="icons8-delete-50.ico" Width="20" Height="20"/>
+                        <TextBlock Text="Delete" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
         </TabControl>
+
+        <!-- DataGrid below TabControl -->
+        <DataGrid Height="350"
+                  AutoGenerateColumns="False"
+                  x:Name="VehiclesDataGrid"
+                  SelectionMode="Single" IsReadOnly="True" Width="794">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Student" Binding="{Binding Student}"/>
+                <DataGridTextColumn Header="Profesor" Binding="{Binding Profesor}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- StatusBar at the bottom of the DockPanel -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Current Status: Ready" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Name="lblDateTime" Text="00:00 AM" />
+            </StatusBarItem>
+        </StatusBar>
 
     </DockPanel>
 </Window>
