@@ -96,6 +96,22 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="icons8-edit-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons8-add-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons8-delete-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons8-delete-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons8-add-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons8-edit-50.ico" />
     <ProjectReference Include="..\osisisi_projekat\osisisi_projekat.csproj">
       <Project>{7ba1ba9e-1aae-4d3f-84ce-9de639bef59e}</Project>
       <Name>osisisi_projekat</Name>
