@@ -32,39 +32,105 @@ namespace GUI
         {
             InitializeComponent();
         }
-        //dodavanje - File
-        private void Add_Click(object sender, RoutedEventArgs e)
+        // File NEW
+        private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
-           
+            
         }
 
+        private void NewPredmet_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void NewProfesor_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        
+        private void NewKatedra_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        //FILE SAVE
         private void Save_Click(object sender, RoutedEventArgs e)
         {
 
         }
+        //FILE OPEN
+        private void OpenStudentiTab_Click(object sender, RoutedEventArgs e)
+        {
 
-        private void Open_Click(object sender, RoutedEventArgs e)
+        }
+        private void OpenPredmetiTab_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void OpenProfesoriTab_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+       
+        private void OpenKatedreTab_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        //FILE CLOSE
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        //EDIT EDIT
+        private void EditStudent_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void EditPredmet_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void EditProfesor_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void EditKatedra_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        //EDIT DELETE
+        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        //HELP ABOUT
+        private void About_Click(object sender, RoutedEventArgs e)
         {
 
         }
 
 
-
-        //Nedostaje Save i Open 
-
-        //izmena - Edit
-        public void Update()
-        {
-           
-        }
-
-
-        //Brisanje - Edit
-        private void Delete_Click(object sender, RoutedEventArgs e)
-        {
-           
-        }
-
-        //nedostaje About kod Help
     }
 }
