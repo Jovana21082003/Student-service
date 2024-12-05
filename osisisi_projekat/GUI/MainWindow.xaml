@@ -6,7 +6,31 @@
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
         Title="Studentska sluzba" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+               
+            </MenuItem>
+            <MenuItem Header="Edit">
+
+            </MenuItem>
+            <MenuItem Header="Help">
+
+            </MenuItem>
+        </Menu>
+
+        <TabControl>
+            <TabItem Header="Ikonica1"/>
+            <DataGrid Height="350"
+                          AutoGenerateColumns="False"
+                          x:Name="VehiclesDataGrid"
+                          SelectionMode="Single" IsReadOnly="True" Width="794">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Student" Binding="{Binding Student}"/>
+                    <DataGridTextColumn Header="Profesor" Binding="{Binding Profesor}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabControl>
+
+    </DockPanel>
 </Window>
