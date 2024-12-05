@@ -14,13 +14,6 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-        private Student _student;
-
-        public void setStudent(Student s)
-        {
-            _student = s;
-        }
-
         private string _studentId;
         public string StudentId
         {
