@@ -26,8 +26,8 @@ namespace osisisi_projekat.Program
             view2.RunMenu();
 
               StudentDao studenti = new StudentDao();   
-            //  StudentConsoleView view3 = new StudentConsoleView(studenti);
-            //  view3.RunMenu();
+              StudentConsoleView view3 = new StudentConsoleView(studenti);
+              view3.RunMenu();
 
             IndeksDAO indeksi = new IndeksDAO();
             IndeksConsoleView view4 = new IndeksConsoleView(indeksi);
