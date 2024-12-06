@@ -5,7 +5,8 @@
        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
        xmlns:local="clr-namespace:GUI"
        mc:Ignorable="d"
-       Title="Studentska sluzba" Height="450" Width="800">
+       Title="Studentska sluzba" 
+       WindowStartupLocation="Manual">
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom">
             <TextBlock Text="Studentska sluzba"/>
@@ -100,7 +101,7 @@
                 <MenuItem.Header>
 
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Width="450" Margin="20,0,20,0"/>
+                        <TextBlock Width="730" Margin="20,0,20,0"/>
                         <TextBox Width="150" Height="20" VerticalAlignment="Center" ToolTip="Search" />
                         <Image Source="/Ikone/search_4398568.ico" Width="20" Height="20"/>
                     </StackPanel>

@@ -31,6 +31,17 @@ namespace GUI
         public MainWindow()
         {
             InitializeComponent();
+            // Dobavljanje dimenzija ekrana
+            var screenWidth = SystemParameters.PrimaryScreenWidth;
+            var screenHeight = SystemParameters.PrimaryScreenHeight;
+
+            // Postavljanje dimenzija prozora na 3/4 širine i visine ekrana
+            this.Width = screenWidth * 0.75;
+            this.Height = screenHeight * 0.75;
+
+            // Centriranje prozora na ekran
+            this.Left = (screenWidth - this.Width) / 2;
+            this.Top = (screenHeight - this.Height) / 2;
         }
 
 
