@@ -63,7 +63,7 @@
                     </StackPanel>
 
                 </TabItem.Header>
-
+                    
             </TabItem>
              <Menu>
      <Menu>
@@ -95,11 +95,32 @@
             <TabItem>
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete"/>
+                        
+                            <Image Source="icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete"/>
                         <TextBlock  VerticalAlignment="Center"/>
+                         
                     </StackPanel>
                 </TabItem.Header>
             </TabItem>
+
+            <TabItem>
+                <TabItem.Header>
+                    
+                    <DockPanel LastChildFill="True">
+
+                        <Image Source="search_4398568.ico" Width="20" Height="20" VerticalAlignment="Center" 
+DockPanel.Dock="Right" Margin="10,0,0,0" /> 
+                        
+                        <TextBlock Width="380" Margin="20,0,20,0"/>
+                        <TextBox Width="200" Margin="10,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" 
+                         HorizontalAlignment="Right" />
+
+                    
+                    </DockPanel>
+                    
+                </TabItem.Header>
+            </TabItem>
+
         </TabControl>
 
 
@@ -111,13 +132,5 @@
             <MenuItem Header="Predmet">
             </MenuItem>
         </Menu>
-
-
-       
-        <!-- StatusBar at the bottom of the DockPanel -->
-    
-
-            
-
     </DockPanel>
 </Window>

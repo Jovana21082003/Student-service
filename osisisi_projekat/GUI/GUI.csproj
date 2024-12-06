@@ -96,15 +96,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="icons8-edit-50.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="icons8-add-50.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="icons8-delete-50.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="icons8-delete-50.ico" />
   </ItemGroup>
   <ItemGroup>
@@ -119,6 +110,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="View\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="search_4398568.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
