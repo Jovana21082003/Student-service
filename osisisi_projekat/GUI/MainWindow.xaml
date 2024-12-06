@@ -12,11 +12,8 @@
         </StatusBar>
         <!-- Menu at the top -->
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="File">
-            </MenuItem>
-            <MenuItem Header="Edit">
-            </MenuItem>
-            <MenuItem Header="Help">
+            
+                <MenuItem Header="File">
                 <MenuItem Header="New">
                     <MenuItem Header="Studenti" Click="NewStudent_Click" />
                     <MenuItem Header="Predmeti" Click="NewPredmet_Click" />
@@ -120,6 +117,13 @@
         <!-- StatusBar at the bottom of the DockPanel -->
     
 
+                <TextBlock Text="Current Status: Ready" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Name="lblDateTime" Text="00:00 AM" />
+            </StatusBarItem>
+        </StatusBar>
 
     </DockPanel>
 </Window>

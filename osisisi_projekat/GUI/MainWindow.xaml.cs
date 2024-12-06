@@ -18,7 +18,7 @@ using osisisi_projekat.Model;
 using osisisi_projekat.Controller;
 using osisisi_projekat.DAO;
 using osisisi_projekat.Observer;
-//using GUI.DTO;
+using GUI.DTO;
 //using GUI.View;
 
 namespace GUI
