@@ -138,26 +138,7 @@ namespace GUI
 
         }
 
-        private void Ikona_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-        //ADD ikonica 
-        private void AddStudent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-       
-
-        private void AddPredmet_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void AddProfesor_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        
 
     }
 }

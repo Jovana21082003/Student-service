@@ -64,9 +64,9 @@
                 </MenuItem.Header>
 
                 
-                <MenuItem Header="Add Student" Click="AddStudent_Click" />
-                <MenuItem Header="Add Professor" Click="AddProfesor_Click" />
-                <MenuItem Header="Add Subject" Click="AddPredmet_Click" />
+                <MenuItem Header="Add Student" Click="NewStudent_Click" />
+                <MenuItem Header="Add Professor" Click="NewProfesor_Click" />
+                <MenuItem Header="Add Subject" Click="NewPredmet_Click" />
             </MenuItem>
 
             <MenuItem>
