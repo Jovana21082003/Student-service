@@ -65,7 +65,28 @@ namespace osisisi_projekat.Model
 
         }
         private List<Student> _spisakPolozenih;
+        public void setSpisakPolozili(List<Student> s)
+        {
+            _spisakPolozenih = s;
+        }
+
+        public List<Student> getSpisakPolozili()
+        {
+            return _spisakPolozenih;
+        }
+
         private List<Student> _spisakNepolozenih;
+
+        public void setSpisakPali(List<Student> s)
+        {
+            _spisakNepolozenih = s;
+        }
+
+        public List<Student> getSpisakPali()
+        {
+            return _spisakNepolozenih;
+        }
+
 
         public Predmet(String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE)
         {
