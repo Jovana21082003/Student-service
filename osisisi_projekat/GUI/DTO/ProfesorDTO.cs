@@ -182,6 +182,7 @@ namespace GUI.DTO
 
         public ProfesorDTO(Profesor p)
         {
+            Id = p.Id;
             ime = p.Ime;
             prezime = p.Prezime;
             adresaStanovanja = p.getAdresaStanovanja();

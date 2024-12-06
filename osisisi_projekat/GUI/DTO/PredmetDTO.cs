@@ -75,7 +75,7 @@ namespace GUI.DTO
             }
             set
             {
-                if (value != nazivPredmeta)
+                if (value != nastavnik)
                 {
                     nastavnik = value;
                     OnPropertyChanged("Nastavnik");
@@ -141,6 +141,20 @@ namespace GUI.DTO
 
         public PredmetDTO()
         {
+
+        }
+
+        public PredmetDTO(Predmet p)
+        {
+            Id = p.Id;
+            predmetID = p.PredmetID;
+            nazivPredmeta = p.NazivPredmeta;
+            nastavnik = p.Profesor;
+            semestar = p.Semestar1;
+            brEspb = p.BrESPB;
+            godinaStudiranja = p.GodStud;
+            setSpisakPali(p.getSpisakPali());
+            setSpisakPolozili(p.getSpisakPolozili());
 
         }
 
