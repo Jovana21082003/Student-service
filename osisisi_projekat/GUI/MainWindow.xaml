@@ -59,11 +59,12 @@
                 
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="icons8-add-50.ico" Width="20" Height="20" ToolTip="Add" />
+                        <Image Source="/Ikone/icons8-add-50.ico" Width="20" Height="20" ToolTip="Add" />
                     </StackPanel>
                 </MenuItem.Header>
 
                 
+
                 <MenuItem Header="Add Student" Click="NewStudent_Click" />
                 <MenuItem Header="Add Professor" Click="NewProfesor_Click" />
                 <MenuItem Header="Add Subject" Click="NewPredmet_Click" />
@@ -72,7 +73,7 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="icons8-edit-50.ico" Width="20" Height="20" ToolTip="Edit" />
+                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="20" ToolTip="Edit" />
                     </StackPanel>
                 </MenuItem.Header>
 
@@ -85,7 +86,7 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete" />
+                        <Image Source="/Ikone/icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete" />
                     </StackPanel>
                 </MenuItem.Header>
 
@@ -101,7 +102,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Width="450" Margin="20,0,20,0"/>
                         <TextBox Width="150" Height="20" VerticalAlignment="Center" ToolTip="Search" />
-                        <Image Source="search_4398568.ico" Width="20" Height="20"/>
+                        <Image Source="/Ikone/search_4398568.ico" Width="20" Height="20"/>
                     </StackPanel>
                     
                     
