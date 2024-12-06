@@ -117,13 +117,7 @@
         <!-- StatusBar at the bottom of the DockPanel -->
     
 
-                <TextBlock Text="Current Status: Ready" />
-            </StatusBarItem>
-            <Separator />
-            <StatusBarItem HorizontalAlignment="Right">
-                <TextBlock Name="lblDateTime" Text="00:00 AM" />
-            </StatusBarItem>
-        </StatusBar>
+            
 
     </DockPanel>
 </Window>
