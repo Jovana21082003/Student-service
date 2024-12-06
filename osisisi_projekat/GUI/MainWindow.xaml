@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         Title="Studentska sluzba" Height="450" Width="800">
     <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock Text="Studentska sluzba"/>
+        </StatusBar>
         <!-- Menu at the top -->
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="File">
@@ -28,7 +31,7 @@
                     <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
                 </MenuItem>
                 <MenuItem Header="Close" Click="Close_Click"></MenuItem>
-                </MenuItem>
+            </MenuItem>
             <MenuItem Header="Edit">
                 <MenuItem Header="Edit">
                     <MenuItem Header="Studenti" Click="EditStudent_Click" />
@@ -45,8 +48,8 @@
             </MenuItem>
             <MenuItem Header="Help">
                 <MenuItem Header="About" Click="About_Click" />
-            
->>>>>>> d87992d6ecfac6031de18cd748ef45153a42e465
+
+               
             </MenuItem>
         </Menu>
 
@@ -56,20 +59,39 @@
             <TabItem>
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal">
+                        <!-- Wrap the Image in a Button to make it clickable -->
                         <Image Source="icons8-add-50.ico" Width="20" Height="20"/>
-                        <TextBlock Text="Add" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </TabItem.Header>
-            </TabItem>
+                        <TextBlock Text="" VerticalAlignment="Center"/>
 
+                    </StackPanel>
+
+                </TabItem.Header>
+
+            </TabItem>
+             <Menu>
+     <Menu>
+         <MenuItem Header="Add student" Click="AddStudent_Click"/>
+         <MenuItem Header="Add professor" Click="AddProfesor_Click"/>
+         <MenuItem Header="Add subject" Click="AddPredmet_Click"/>
+     </Menu>
+ </Menu>
             <!-- Tab Item 2 (Edit) -->
             <TabItem>
                 <TabItem.Header>
+                    
                     <StackPanel Orientation="Horizontal">
                         <Image Source="icons8-edit-50.ico" Width="20" Height="20"/>
                         <TextBlock Text="Edit" VerticalAlignment="Center"/>
                     </StackPanel>
+                
                 </TabItem.Header>
+                <TabItem.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Add Student" Click="AddStudent_Click"/>
+                        <MenuItem Header="Add Professor" Click="AddProfesor_Click"/>
+                        <MenuItem Header="Add Subject" Click="AddPredmet_Click"/>
+                    </ContextMenu>
+                </TabItem.ContextMenu>
             </TabItem>
 
             <!-- Tab Item 3 (Delete) -->
@@ -83,27 +105,21 @@
             </TabItem>
         </TabControl>
 
-        <!-- DataGrid below TabControl -->
-        <DataGrid Height="350"
-        AutoGenerateColumns="False"
-        x:Name="VehiclesDataGrid"
-        SelectionMode="Single" IsReadOnly="True" Width="794">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Student" Binding="{Binding Student}"/>
-                <DataGridTextColumn Header="Profesor" Binding="{Binding Profesor}"/>
-            </DataGrid.Columns>
-        </DataGrid>
 
+        <Menu DockPanel.Dock="Top">
+
+            <MenuItem Header="Sudent">
+            </MenuItem>
+
+            <MenuItem Header="Predmet">
+            </MenuItem>
+        </Menu>
+
+
+       
         <!-- StatusBar at the bottom of the DockPanel -->
-        <StatusBar DockPanel.Dock="Bottom">
-            <StatusBarItem>
-                <TextBlock Text="Current Status: Ready" />
-            </StatusBarItem>
-            <Separator />
-            <StatusBarItem HorizontalAlignment="Right">
-                <TextBlock Name="lblDateTime" Text="00:00 AM" />
-            </StatusBarItem>
-        </StatusBar>
+    
+
 
     </DockPanel>
 </Window>
