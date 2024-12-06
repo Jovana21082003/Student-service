@@ -34,11 +34,6 @@ namespace GUI
         }
 
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-
-        }
-
         // File NEW
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
