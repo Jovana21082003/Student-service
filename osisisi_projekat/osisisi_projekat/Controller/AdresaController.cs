@@ -29,10 +29,16 @@ namespace osisisi_projekat.Controller
             _adrese.AddAdresa(adresa);
         }
 
+        public void Update(Adresa adresa)
+        {
+            _adrese.AddAdresa(adresa);
+        }
+
         public void Delete(int adresaId)
         {
             _adrese.RemoveAdresa(adresaId);
         }
+
 
         public void Subscribe(IObserver observer)
         {

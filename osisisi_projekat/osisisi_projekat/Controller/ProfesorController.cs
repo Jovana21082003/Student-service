@@ -34,6 +34,10 @@ namespace osisisi_projekat.Controller
             _profesori.RemoveProfesor(profesorId);
         }
 
+        public void Update(Profesor profesor)
+        {
+            _profesori.UpdateProfesor(profesor);
+        }
         public void Subscribe(IObserver observer)
         {
             _profesori.ProfesorSubject.Subscribe(observer);

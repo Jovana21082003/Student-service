@@ -29,6 +29,11 @@ namespace osisisi_projekat.Controller
             _indeksi.AddIndeks(indeks);
         }
 
+        public void Update(Indeks indeks)
+        {
+            _indeksi.UpdateIndeks(indeks);
+        }
+
         public void Delete(int indeksId)
         {
             _indeksi.RemoveIndeks(indeksId);

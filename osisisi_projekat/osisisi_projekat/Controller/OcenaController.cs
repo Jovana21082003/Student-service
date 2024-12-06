@@ -29,6 +29,12 @@ namespace osisisi_projekat.Controller
             _ocene.AddOcena(ocena);
         }
 
+        public void Update(OcenaNaIspitu ocena)
+        {
+            _ocene.UpdateOcena(ocena);
+        }
+
+
         public void Delete(int ocenaId)
         {
             _ocene.RemoveOcena(ocenaId);

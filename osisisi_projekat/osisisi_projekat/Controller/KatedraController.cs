@@ -29,6 +29,11 @@ namespace osisisi_projekat.Controller
             _katedre.AddKatedra(katedra);
         }
 
+        public void Update(Katedra katedra)
+        {
+            _katedre.UpdateKatedra(katedra);
+        }
+
         public void Delete(int katedraId)
         {
             _katedre.RemoveKatedra(katedraId);

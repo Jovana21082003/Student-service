@@ -29,6 +29,11 @@ namespace osisisi_projekat.Controller
             _predmeti.AddPredmet(predmet);
         }
 
+        public void Update(Predmet predmet)
+        {
+            _predmeti.UpdatePredmet(predmet);
+        }
+
         public void Delete(int predmetId)
         {
             _predmeti.RemovePredmet(predmetId);
