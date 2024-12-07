@@ -59,13 +59,13 @@ namespace GUI
         // File NEW
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
-            AddPredmet addPredmet = new AddPredmet(subjectsController);
-            addPredmet.Show();
+            
         }
 
         private void NewPredmet_Click(object sender, RoutedEventArgs e)
         {
-
+            AddPredmet addPredmet = new AddPredmet(subjectsController);
+            addPredmet.Show();
         }
 
         private void NewProfesor_Click(object sender, RoutedEventArgs e)
