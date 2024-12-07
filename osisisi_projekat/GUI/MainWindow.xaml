@@ -7,80 +7,84 @@
        mc:Ignorable="d"
        Title="Studentska sluzba" 
        WindowStartupLocation="Manual">
+    
     <DockPanel>
-        <StatusBar DockPanel.Dock="Bottom">
+        <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
             <TextBlock Text="Studentska sluzba"/>
         </StatusBar>
         <!-- Menu at the top -->
-        <Menu DockPanel.Dock="Top">
 
-            <MenuItem Header="File">
-                <MenuItem Header="New" InputGestureText="Ctrl + N">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
-                    </MenuItem.Icon>
-                    <MenuItem Header="Studenti" Click="NewStudent_Click" />
-                    <MenuItem Header="Predmeti" Click="NewPredmet_Click" />
-                    <MenuItem Header="Profesori" Click="NewProfesor_Click" />
-                    <MenuItem Header="Katedre" Click="NewKatedra_Click" />
-                </MenuItem>
-                <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/save.ico" Width="13" Height="14"/>
-                    </MenuItem.Icon>
-                </MenuItem>
-                <MenuItem Header="Open" InputGestureText="Ctrl + O">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/open-folder.ico" Width="16" Height="18"/>
-                    </MenuItem.Icon>
-                    <MenuItem Header="Studenti" Click="OpenStudentiTab_Click" />
-                    <MenuItem Header="Predmeti" Click="OpenPredmetiTab_Click" />
-                    <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
-                    <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
-                </MenuItem>
-                <MenuItem Header="Close" Click="Close_Click" InputGestureText="Alt + F4">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/close.ico" Width="16" Height="18"/>
-                    </MenuItem.Icon>
-                </MenuItem>
-            </MenuItem>
-            <MenuItem Header="Edit" >
 
-                <MenuItem Header="Edit" InputGestureText="Ctrl + E">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="16"/>
-                    </MenuItem.Icon>
-
-                    <MenuItem Header="Studenti" Click="EditStudent_Click" />
-                    <MenuItem Header="Predmeti" Click="EditPredmet_Click" />
-                    <MenuItem Header="Profesori" Click="EditProfesor_Click" />
-                    <MenuItem Header="Katedre" Click="EditKatedra_Click" />
+        <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
+            
+                <MenuItem Header="File">
+                    <MenuItem Header="New" InputGestureText="Ctrl + N">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
+                        </MenuItem.Icon>
+                        <MenuItem Header="Studenti" Click="NewStudent_Click" />
+                        <MenuItem Header="Predmeti" Click="NewPredmet_Click" />
+                        <MenuItem Header="Profesori" Click="NewProfesor_Click" />
+                        <MenuItem Header="Katedre" Click="NewKatedra_Click" />
+                    </MenuItem>
+                    <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/save.ico" Width="13" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Open" InputGestureText="Ctrl + O">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/open-folder.ico" Width="16" Height="18"/>
+                        </MenuItem.Icon>
+                        <MenuItem Header="Studenti" Click="OpenStudentiTab_Click" />
+                        <MenuItem Header="Predmeti" Click="OpenPredmetiTab_Click" />
+                        <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
+                        <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
+                    </MenuItem>
+                    <MenuItem Header="Close" Click="Close_Click" InputGestureText="Alt + F4">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/close.ico" Width="16" Height="18"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
-                <MenuItem Header="Delete" InputGestureText="Del">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/icons8-delete-50.ico" Width="16" Height="18"/>
-                    </MenuItem.Icon>
+                <MenuItem Header="Edit" >
 
-                    <MenuItem Header="Studenti" Click="DeleteStudent_Click" />
-                    <MenuItem Header="Predmeti" Click="DeletePredmet_Click" />
-                    <MenuItem Header="Profesori" Click="DeleteProfesor_Click" />
-                    <MenuItem Header="Katedre" Click="DeleteKatedra_Click" />
+                    <MenuItem Header="Edit" InputGestureText="Ctrl + E">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="16"/>
+                        </MenuItem.Icon>
+
+                        <MenuItem Header="Studenti" Click="EditStudent_Click" />
+                        <MenuItem Header="Predmeti" Click="EditPredmet_Click" />
+                        <MenuItem Header="Profesori" Click="EditProfesor_Click" />
+                        <MenuItem Header="Katedre" Click="EditKatedra_Click" />
+                    </MenuItem>
+                    <MenuItem Header="Delete" InputGestureText="Del">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/icons8-delete-50.ico" Width="16" Height="18"/>
+                        </MenuItem.Icon>
+
+                        <MenuItem Header="Studenti" Click="DeleteStudent_Click" />
+                        <MenuItem Header="Predmeti" Click="DeletePredmet_Click" />
+                        <MenuItem Header="Profesori" Click="DeleteProfesor_Click" />
+                        <MenuItem Header="Katedre" Click="DeleteKatedra_Click" />
+                    </MenuItem>
                 </MenuItem>
-            </MenuItem>
-            <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click" InputGestureText="F1">
-                    <MenuItem.Icon>
-                        <Image Source="/Ikone/question.ico" Width="16" Height="18"/>
-                    </MenuItem.Icon>
+                <MenuItem Header="Help">
+                    <MenuItem Header="About" Click="About_Click" InputGestureText="F1">
+                        <MenuItem.Icon>
+                            <Image Source="/Ikone/question.ico" Width="16" Height="18"/>
+                        </MenuItem.Icon>
+
+                    </MenuItem>
 
                 </MenuItem>
-               
-            </MenuItem>
+            
         </Menu>
-
+    
         <!-- TabControl with three tab items -->
 
-        <Menu DockPanel.Dock="Top">
+        <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
 
             <MenuItem>
@@ -127,7 +131,7 @@
             <MenuItem>
                 <MenuItem.Header>
 
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel  Orientation="Horizontal">
                         <TextBlock Width="730" Margin="20,0,20,0"/>
                         <TextBox Width="150" Height="20" VerticalAlignment="Center" ToolTip="Search" />
                         <Image Source="/Ikone/search_4398568.ico" Width="20" Height="20"/>
@@ -139,9 +143,9 @@
             </MenuItem>
 
         </Menu>
-        
-        
-        <Menu DockPanel.Dock="Top">
+
+
+        <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
             <MenuItem Header="Sudent">
             </MenuItem>
@@ -150,4 +154,5 @@
             </MenuItem>
         </Menu>
     </DockPanel>
+    
 </Window>
