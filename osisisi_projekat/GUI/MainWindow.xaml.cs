@@ -19,6 +19,8 @@ using osisisi_projekat.Controller;
 using osisisi_projekat.DAO;
 using osisisi_projekat.Observer;
 using GUI.DTO;
+using System.Collections.ObjectModel;
+using GUI.View;
 //using GUI.View;
 
 namespace GUI
@@ -26,10 +28,14 @@ namespace GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IObserver
     {
+        public ObservableCollection<PredmetDTO> Predmeti { get; set; }
+        public PredmetDTO SelectedPredmet { get; set; }
+        private PredmetController subjectsController { get; set; }
         public MainWindow()
         {
+
             InitializeComponent();
             // Dobavljanje dimenzija ekrana
             var screenWidth = SystemParameters.PrimaryScreenWidth;
@@ -44,11 +50,17 @@ namespace GUI
             this.Top = (screenHeight - this.Height) / 2;
         }
 
+        public void Update()
+        {
+            Predmeti.Clear();
+            foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
+        }
 
         // File NEW
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
-            
+            AddPredmet addPredmet = new AddPredmet(subjectsController);
+            addPredmet.Show();
         }
 
         private void NewPredmet_Click(object sender, RoutedEventArgs e)
