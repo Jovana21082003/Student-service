@@ -21,6 +21,7 @@ using System.Linq;
             
             _storage = new Storage<Predmet>("Predmet.txt");
             _predmeti = _storage.Load();
+            PredmetSubject = new Subject();
         }
         private int GenerateId()
         {
@@ -33,6 +34,7 @@ using System.Linq;
             p.Id = GenerateId();
             _predmeti.Add(p);
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
             return p;
         }
 
@@ -47,6 +49,7 @@ using System.Linq;
 
             _predmeti.Remove(p);
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
             return p;
         }
 
@@ -63,6 +66,7 @@ using System.Linq;
             oldPredmet.GodStud = p.GodStud;
             oldPredmet.BrESPB = p.BrESPB;
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
             return oldPredmet;
         }
 

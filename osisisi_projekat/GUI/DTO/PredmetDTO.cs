@@ -8,10 +8,11 @@ using System.Runtime.CompilerServices;
 using osisisi_projekat.Model;
 using System.Xml.Linq;
 using System.Text.RegularExpressions;
+using System.Diagnostics;
 
 namespace GUI.DTO
 {
-    public class PredmetDTO : INotifyPropertyChanged
+    public class PredmetDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
 
@@ -26,8 +27,9 @@ namespace GUI.DTO
             {
                 if (value != predmetID)
                 {
+                    System. Diagnostics.Debug.WriteLine($"Promena vrednosti PredmetID na: {value}");
                     predmetID = value;
-                    OnPropertyChanged("Sifra predmeta");
+                    OnPropertyChanged("PredmetID");
                 }
             }
         }
@@ -44,7 +46,7 @@ namespace GUI.DTO
                 if (value != nazivPredmeta)
                 {
                     nazivPredmeta = value;
-                    OnPropertyChanged("Naziv predmeta");
+                    OnPropertyChanged("NazivPredmeta");
                 }
             }
         }
@@ -60,8 +62,9 @@ namespace GUI.DTO
             {
                 if (value != brEspb)
                 {
+                    
                     brEspb = value;
-                    OnPropertyChanged("Broj ESPB");
+                    OnPropertyChanged("BrEspb");
                 }
             }
         }
@@ -79,7 +82,7 @@ namespace GUI.DTO
                 if (value != nastavnik)
                 {
                     nastavnik = value;
-                    OnPropertyChanged("Profesor");
+                    OnPropertyChanged("Nastavnik");
                 }
             }
         }
@@ -97,7 +100,7 @@ namespace GUI.DTO
                 if (value != godinaStudiranja)
                 {
                     godinaStudiranja = value;
-                    OnPropertyChanged("Godina studiranja");
+                    OnPropertyChanged("GodinaStudija");
                 }
             }
         }
@@ -114,7 +117,7 @@ namespace GUI.DTO
                 if (value != semestar)
                 {
                     semestar = value;
-                    OnPropertyChanged("Semestar studiranja");
+                    OnPropertyChanged("SemestarStudija");
                 }
             }
         }
@@ -160,16 +163,14 @@ namespace GUI.DTO
         }
 
         public string Error => null;
-        private Regex _NazivPredmetaRegex = new Regex("[A-Za-z0-9-]+ [A-Za-z0-9-]*");
-        private Regex _SifraPredmetaRegex = new Regex("[A-Za-z0-9-]+ [A-Za-z0-9-]*");
-        private Regex _ProfesorPredmetaRegex = new Regex("[A-Za-z0-9-]+ [A-Za-z0-9-]+");
-        private Regex _semstarStudiranjaRegex = new Regex("([Ll][Ee][Tt][nN][jJ][iI])|([Zz][iI][mM][sS][Kk][Ii])");
-        private Regex _godinaStudiranjaRegex = new Regex("([Pp][Rr][Vv][Aa])|([Dd][Rr][Uu][Gg][Aa])|([Tt][Rr][Ee][Cc][Aa])|([Cc][Ee][Tt][Vv][Rr][Tt][Aa]|[1-4])");
+        private Regex _NazivPredmetaRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
+        private Regex _SifraPredmetaRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
+        private Regex _ProfesorPredmetaRegex = new Regex("[A-Za-z0-9]+ [A-Za-z0-9]+");
         public string this[string columnName]
         {
             get
             {
-                if (columnName == "Naziv predmeta")
+                if (columnName == "NazivPredmeta")
                 {
                     if (string.IsNullOrEmpty(NazivPredmeta))
                         return "Unesite naziv predmeta.";
@@ -179,8 +180,9 @@ namespace GUI.DTO
                         return "Format nije dobar. Pokusajte opet.";
 
                 }
-                else if (columnName == "Sifra predmeta")
+                else if (columnName == "PredmetID")
                 {
+                    System.Diagnostics.Debug.WriteLine("provera sifre predmeta");
                     if (string.IsNullOrEmpty(PredmetID))
                         return "Unesite sifru predmeta.";
 
@@ -188,7 +190,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Profesor")
+                else if (columnName == "Nastavnik")
                 {
                     if (string.IsNullOrEmpty(Nastavnik))
                         return "Unesite profesora koji predaje predmet.";
@@ -197,34 +199,21 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Semestar studiranja")
+                
+                else if (columnName == "BrEspb")
                 {
-                    if (string.IsNullOrEmpty(SemestarStudija.ToString()))
-                        return "Unesite semestar studiranja.";
-
-                    Match match = _semstarStudiranjaRegex.Match(SemestarStudija.ToString());
-                    if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-                }
-                else if (columnName == "Godina studiranja")
-                {
-                    if (string.IsNullOrEmpty(GodinaStudija.ToString()))
-                        return "Unesite godinu studiranja.";
-
-                    Match match = _godinaStudiranjaRegex.Match(GodinaStudija.ToString());
-                    if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-                }
-                else if (columnName == "Broj ESPB")
-                {
+                    Console.WriteLine($"Validacija pokrenuta za svojstvo: {columnName}");
                     if (BrEspb <= 0)
+                    {
                         return "Broj ESPB poena mora biti pozitivan broj";
+                        System.Diagnostics.Debug.WriteLine("Negativan");
+                    }
                 }
                 return null;
             }
         }
 
-        private readonly string[] _validatedProperties = { "Naziv predmeta", "Sifra predmeta","Profesor","Semestar studiranja", "Godina studiranja","Broj ESPB" };
+        private readonly string[] _validatedProperties = { "NazivPredmeta", "PredmetID", "Nastavnik", "SemestarStudija", "GodinaStudija", "BrEspb" };
 
         public bool IsValid
         {

@@ -15,7 +15,7 @@ namespace osisisi_projekat.Storage
      */
     public class Storage<T> where T : ISerializable, new()
     {
-        public readonly string _fileName = Path.Combine("..", "..",  "Data");
+        public readonly string _fileName = Path.Combine("..","..","..","osisisi_projekat","Data");
         private readonly Serializer<T> _serializer = new Serializer<T>();
 
         public Storage(string fileName)

@@ -38,9 +38,9 @@
                 </Label>
 
                 <TextBox x:Name="nametb" Height="24" Width="310" TextWrapping="Wrap" 
-                         Text="{Binding Path=Student.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                         Text="{Binding Path=Predmet.NazivPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
-                         VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
+                         VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" >
                     <TextBox.OpacityMask>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black"/>
@@ -64,7 +64,7 @@
                 </Label>
 
                 <TextBox x:Name="sifratb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
-                         Text="{Binding Path=Student.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                         Text="{Binding Path=Predmet.PredmetID, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                          VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
                          BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
@@ -90,7 +90,7 @@
                     </Label.Background>
                 </Label>
                 <TextBox x:Name="b" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
-                         Text="{Binding Path=Student.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                         Text="{Binding Path=Predmet.BrEspb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                          VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
                     <TextBox.OpacityMask>
@@ -104,7 +104,7 @@
 
             <!-- Phone Number label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="numberlbl" Content="Phone Number" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="numberlbl" Content="Profesor" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -116,7 +116,7 @@
                 </Label>
 
                 <TextBox x:Name="numbertb" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
-                         Text="{Binding Path=Student.PhoneNumber, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                         Text="{Binding Path=Predmet.Nastavnik, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
                          VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
                     <TextBox.OpacityMask>
@@ -141,7 +141,7 @@
                 </Label>
 
                 <ComboBox x:Name="semestarComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-          SelectedItem="{Binding Path=Student.GodinaStudiranja, UpdateSourceTrigger=PropertyChanged}" 
+          SelectedItem="{Binding Path=Predmet.SemestarStudija, UpdateSourceTrigger=PropertyChanged}" 
           Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
                     <ComboBox.Items>
                         <ComboBoxItem Content="letnji"/>
@@ -162,7 +162,7 @@
                 </Label>
 
                 <ComboBox x:Name="godinaComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-                          SelectedItem="{Binding Path=Student.GodinaStudiranja, UpdateSourceTrigger=PropertyChanged}" 
+                          SelectedItem="{Binding Path=Predmet.GodinaStudija, UpdateSourceTrigger=PropertyChanged}" 
                           Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
                     <ComboBox.Items>
                         <ComboBoxItem Content="1 (prva)"/>
@@ -171,31 +171,6 @@
                         <ComboBoxItem Content="4 (cetvrta)"/>
                     </ComboBox.Items>
                 </ComboBox>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="profesorLbl" Content="Profesor" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-                       FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
-
-                <TextBox x:Name="profesorTb" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
-                         Text="{Binding Path=Student.Profesor, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
-                         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                         VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
             </StackPanel>
         </StackPanel>
 
