@@ -148,11 +148,43 @@ namespace GUI
         }
 
         //EDIT DELETE
+
         private void DeleteStudent_Click(object sender, RoutedEventArgs e)
         {
 
         }
+        private bool isDeleteIconClicked = false;
+        private bool isPredmetClicked = false;
+        private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            isDeleteIconClicked = true;
+            DeletePredmet();
+        }
 
+        
+        private void Predmet_Click(object sender, RoutedEventArgs e)
+        {
+            isPredmetClicked = true;
+            DeletePredmet();
+        }
+
+        private void  DeletePredmet()
+        {
+            if(isDeleteIconClicked && isPredmetClicked)
+            {
+                if (SelectedPredmet == null)
+                {
+                    MessageBox.Show("Odaberite predmet za brisanje");
+                }
+                else
+                {
+                    subjectsController.Delete(SelectedPredmet.Id);
+                }
+                isDeleteIconClicked = false;
+                isPredmetClicked = false;
+
+             }
+        }
         private void DeletePredmet_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedPredmet == null)

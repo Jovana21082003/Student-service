@@ -117,14 +117,9 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete" />
+                        <Image Source="/Ikone/icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete"  MouseDown="DeleteIcon_MouseDown" />
                     </StackPanel>
                 </MenuItem.Header>
-
-
-                <MenuItem Header="Delete Student" Click="DeleteStudent_Click" />
-                <MenuItem Header="Delete Professor" Click="DeleteProfesor_Click" />
-                <MenuItem Header="Delete Predmet" Click="DeletePredmet_Click" />
             </MenuItem>
 
             <MenuItem>
@@ -146,10 +141,13 @@
 
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
-            <MenuItem Header="Sudent">
+            <MenuItem Header="Student">
             </MenuItem>
 
-            <MenuItem Header="Predmet">
+            <MenuItem Header="Predmet" Click="Predmet_Click">
+            </MenuItem>
+
+            <MenuItem Header="Profesor">
             </MenuItem>
         </Menu>
     </DockPanel>
