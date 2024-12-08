@@ -159,6 +159,7 @@ namespace GUI
         {
             isDeleteIconClicked = true;
             DeletePredmet();
+            DeleteProfesor();
         }
 
         
@@ -166,6 +167,7 @@ namespace GUI
         {
             isPredmetClicked = true;
             DeletePredmet();
+            
         }
 
         private void  DeletePredmet()
@@ -196,7 +198,33 @@ namespace GUI
                 subjectsController.Delete(SelectedPredmet.Id);
             }
         }
+       
+        private bool isProfesorClicked = false;
 
+
+        private void Profesor_Click(object sender, RoutedEventArgs e)
+        {
+            isProfesorClicked = true;
+            DeleteProfesor();
+        }
+
+        private void DeleteProfesor()
+        {
+            if (isDeleteIconClicked && isProfesorClicked)
+            {
+                if (SelectedProfesor == null)
+                {
+                    MessageBox.Show("Odaberite profesora za brisanje");
+                }
+                else
+                {
+                    subjectsController.Delete(SelectedProfesor.Id);
+                }
+                isDeleteIconClicked = false;
+                isProfesorClicked = false;
+
+            }
+        }
         private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedProfesor == null)

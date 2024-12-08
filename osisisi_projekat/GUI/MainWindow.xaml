@@ -147,7 +147,7 @@
             <MenuItem Header="Predmet" Click="Predmet_Click">
             </MenuItem>
 
-            <MenuItem Header="Profesor">
+            <MenuItem Header="Profesor" Click="Profesor_Click">
             </MenuItem>
         </Menu>
     </DockPanel>
