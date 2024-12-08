@@ -21,7 +21,6 @@ using osisisi_projekat.Observer;
 using GUI.DTO;
 using System.Collections.ObjectModel;
 using GUI.View;
-//using GUI.View;
 
 namespace GUI
 {
@@ -48,6 +47,14 @@ namespace GUI
             // Centriranje prozora na ekran
             this.Left = (screenWidth - this.Width) / 2;
             this.Top = (screenHeight - this.Height) / 2;
+            DataContext = this;
+            Predmeti = new ObservableCollection<PredmetDTO>();
+            
+            subjectsController = new PredmetController();
+            subjectsController.Subscribe(this);
+            Update();
+
+
         }
 
         public void Update()
