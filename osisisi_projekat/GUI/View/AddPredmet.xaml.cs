@@ -37,7 +37,7 @@ namespace GUI.View
 
         }
 
-        private void Add_Click(object sender, RoutedEventArgs e)
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Predmet.IsValid)
             {
@@ -48,6 +48,10 @@ namespace GUI.View
             {
                 MessageBox.Show("Predmet ne moze biti kreiran.Nisu validna sva polja.");
             }
+        }
+        private void Odustani_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
