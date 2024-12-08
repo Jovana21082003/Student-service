@@ -32,6 +32,10 @@ namespace GUI
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
+
+        public ObservableCollection<ProfesorDTO> Profesori { get; set; }
+        public ProfesorDTO SelectedProfesor { get; set; }
+        private ProfesorController professorsController { get; set; }
         public MainWindow()
         {
 
@@ -47,11 +51,16 @@ namespace GUI
             // Centriranje prozora na ekran
             this.Left = (screenWidth - this.Width) / 2;
             this.Top = (screenHeight - this.Height) / 2;
+
             DataContext = this;
             Predmeti = new ObservableCollection<PredmetDTO>();
-            
             subjectsController = new PredmetController();
             subjectsController.Subscribe(this);
+
+            
+            Profesori = new ObservableCollection<ProfesorDTO>();
+            professorsController = new ProfesorController();
+            //professorsController.Subscribe(this);
             Update();
 
 
@@ -61,6 +70,8 @@ namespace GUI
         {
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
+            Profesori.Clear();
+            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
         }
 
         // File NEW
@@ -144,12 +155,26 @@ namespace GUI
 
         private void DeletePredmet_Click(object sender, RoutedEventArgs e)
         {
-
+            if (SelectedPredmet == null)
+            {
+                MessageBox.Show("Odaberite predmet za brisanje");
+            }
+            else
+            {
+                subjectsController.Delete(SelectedPredmet.Id);
+            }
         }
 
         private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
         {
-
+            if (SelectedProfesor == null)
+            {
+                MessageBox.Show("Odaberite profesora za brisanje");
+            }
+            else
+            {
+                professorsController.Delete(SelectedProfesor.Id);
+            }
         }
 
         private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
