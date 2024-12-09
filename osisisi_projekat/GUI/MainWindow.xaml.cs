@@ -154,22 +154,12 @@ namespace GUI
 
         }
         private bool isDeleteIconClicked = false;
-       // private bool isPredmetClicked = false;
         private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
             isDeleteIconClicked = true;
             DeletePredmet();
             DeleteProfesor();
         }
-
-        
-       /* private void Predmet_Click(object sender, RoutedEventArgs e)
-        {
-            isPredmetClicked = true;
-            DeletePredmet();
-            
-        }
-       */
 
         private void  DeletePredmet()
         {
@@ -203,30 +193,25 @@ namespace GUI
             }
         }
        
-        private bool isProfesorClicked = false;
-
-
-        private void Profesor_Click(object sender, RoutedEventArgs e)
-        {
-            isProfesorClicked = true;
-            DeleteProfesor();
-        }
 
         private void DeleteProfesor()
         {
-            if (isDeleteIconClicked && isProfesorClicked)
+            if (isDeleteIconClicked && SelectedProfesor != null)
             {
-                if (SelectedProfesor == null)
+                CustomMessageBoxProf dialog = new CustomMessageBoxProf();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
                 {
-                    MessageBox.Show("Odaberite profesora za brisanje");
+                    professorsController.Delete(SelectedProfesor.Id);
+                    MessageBox.Show("Profesor je uspešno obrisan.");
                 }
                 else
                 {
-                    subjectsController.Delete(SelectedProfesor.Id);
+                    MessageBox.Show("Brisanje je otkazano.");
                 }
-                isDeleteIconClicked = false;
-                isProfesorClicked = false;
 
+                isDeleteIconClicked = false;
             }
         }
         private void DeleteProfesor_Click(object sender, RoutedEventArgs e)

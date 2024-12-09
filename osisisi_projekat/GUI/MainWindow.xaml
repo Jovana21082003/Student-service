@@ -247,7 +247,7 @@
                 </DataGrid>
             </MenuItem>
 
-            <MenuItem Header="Profesor" Click="Profesor_Click">
+            <MenuItem Header="Profesor">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                 AutoGenerateColumns="False"
                 x:Name="PreofesoriDataGrid"
