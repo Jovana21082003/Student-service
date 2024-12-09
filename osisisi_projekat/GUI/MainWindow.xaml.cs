@@ -154,7 +154,7 @@ namespace GUI
 
         }
         private bool isDeleteIconClicked = false;
-        private bool isPredmetClicked = false;
+       // private bool isPredmetClicked = false;
         private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
             isDeleteIconClicked = true;
@@ -163,29 +163,36 @@ namespace GUI
         }
 
         
-        private void Predmet_Click(object sender, RoutedEventArgs e)
+       /* private void Predmet_Click(object sender, RoutedEventArgs e)
         {
             isPredmetClicked = true;
             DeletePredmet();
             
         }
+       */
 
         private void  DeletePredmet()
         {
-            if(isDeleteIconClicked && isPredmetClicked)
+            if (isDeleteIconClicked && SelectedPredmet != null)
             {
-                if (SelectedPredmet == null)
+                MessageBoxResult result = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete predmet?",
+                    "Brisanje Predmeta",
+                    MessageBoxButton.YesNo
+                    );
+
+                if (result == MessageBoxResult.Yes)
                 {
-                    MessageBox.Show("Odaberite predmet za brisanje");
+                    subjectsController.Delete(SelectedPredmet.Id);
+                    MessageBox.Show("Predmet je uspešno obrisan.", "Informacija", MessageBoxButton.OK);
                 }
                 else
                 {
-                    subjectsController.Delete(SelectedPredmet.Id);
+                    MessageBox.Show("Brisanje je otkazano.", "Informacija", MessageBoxButton.OK);
                 }
-                isDeleteIconClicked = false;
-                isPredmetClicked = false;
 
-             }
+                isDeleteIconClicked = false;
+            }
         }
         private void DeletePredmet_Click(object sender, RoutedEventArgs e)
         {

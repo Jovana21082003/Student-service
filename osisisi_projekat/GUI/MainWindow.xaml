@@ -141,7 +141,7 @@
 
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
-                <MenuItem Header="Predmet" Click="Predmet_Click"  Padding="0" Margin="0">
+                <MenuItem Header="Predmet" Padding="0" Margin="0">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
               x:Name="PredmetiDataGrid"
