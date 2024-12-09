@@ -34,10 +34,16 @@ namespace GUI
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
 
+
         public ObservableCollection<StudentDTO> Studenti { get; set; }
         public StudentDTO SelectedStudent { get; set; }
 
         private StudentController subjectsController1 { get; set; }
+
+        public ObservableCollection<ProfesorDTO> Profesori { get; set; }
+        public ProfesorDTO SelectedProfesor { get; set; }
+        private ProfesorController professorsController { get; set; }
+
         public MainWindow()
         {
 
@@ -53,8 +59,10 @@ namespace GUI
             // Centriranje prozora na ekran
             this.Left = (screenWidth - this.Width) / 2;
             this.Top = (screenHeight - this.Height) / 2;
+
             DataContext = this;
             Predmeti = new ObservableCollection<PredmetDTO>();
+
             Studenti = new ObservableCollection<StudentDTO>();
 
             subjectsController = new PredmetController();
@@ -63,6 +71,15 @@ namespace GUI
 
             subjectsController1 = new StudentController();
             subjectsController1.Subscribe(this);
+
+            subjectsController = new PredmetController();
+            subjectsController.Subscribe(this);
+
+            
+            Profesori = new ObservableCollection<ProfesorDTO>();
+            professorsController = new ProfesorController();
+            //professorsController.Subscribe(this);
+
             Update();
 
         }
@@ -73,6 +90,8 @@ namespace GUI
             foreach (Student s in subjectsController1.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
+            Profesori.Clear();
+            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
         }
 
         // File NEW
@@ -150,19 +169,93 @@ namespace GUI
         }
 
         //EDIT DELETE
+
         private void DeleteStudent_Click(object sender, RoutedEventArgs e)
         {
 
         }
-
-        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
+        private bool isDeleteIconClicked = false;
+        private bool isPredmetClicked = false;
+        private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
-
+            isDeleteIconClicked = true;
+            DeletePredmet();
+            DeleteProfesor();
         }
 
+        
+        private void Predmet_Click(object sender, RoutedEventArgs e)
+        {
+            isPredmetClicked = true;
+            DeletePredmet();
+            
+        }
+
+        private void  DeletePredmet()
+        {
+            if(isDeleteIconClicked && isPredmetClicked)
+            {
+                if (SelectedPredmet == null)
+                {
+                    MessageBox.Show("Odaberite predmet za brisanje");
+                }
+                else
+                {
+                    subjectsController.Delete(SelectedPredmet.Id);
+                }
+                isDeleteIconClicked = false;
+                isPredmetClicked = false;
+
+             }
+        }
+        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPredmet == null)
+            {
+                MessageBox.Show("Odaberite predmet za brisanje");
+            }
+            else
+            {
+                subjectsController.Delete(SelectedPredmet.Id);
+            }
+        }
+       
+        private bool isProfesorClicked = false;
+
+
+        private void Profesor_Click(object sender, RoutedEventArgs e)
+        {
+            isProfesorClicked = true;
+            DeleteProfesor();
+        }
+
+        private void DeleteProfesor()
+        {
+            if (isDeleteIconClicked && isProfesorClicked)
+            {
+                if (SelectedProfesor == null)
+                {
+                    MessageBox.Show("Odaberite profesora za brisanje");
+                }
+                else
+                {
+                    subjectsController.Delete(SelectedProfesor.Id);
+                }
+                isDeleteIconClicked = false;
+                isProfesorClicked = false;
+
+            }
+        }
         private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
         {
-
+            if (SelectedProfesor == null)
+            {
+                MessageBox.Show("Odaberite profesora za brisanje");
+            }
+            else
+            {
+                professorsController.Delete(SelectedProfesor.Id);
+            }
         }
 
         private void DeleteKatedra_Click(object sender, RoutedEventArgs e)

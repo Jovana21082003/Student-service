@@ -206,7 +206,6 @@ namespace GUI.DTO
                     if (BrEspb <= 0)
                     {
                         return "Broj ESPB poena mora biti pozitivan broj";
-                        System.Diagnostics.Debug.WriteLine("Negativan");
                     }
                 }
                 return null;
