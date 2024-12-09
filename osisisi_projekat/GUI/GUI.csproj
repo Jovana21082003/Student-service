@@ -58,6 +58,12 @@
     <Compile Include="View\AddPredmet.xaml.cs">
       <DependentUpon>AddPredmet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CustomMessageBox.xaml.cs">
+      <DependentUpon>CustomMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxProf.xaml.cs">
+      <DependentUpon>CustomMessageBoxProf.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AddStudent.xaml.cs">
       <DependentUpon>AddStudent.xaml</DependentUpon>
     </Compile>
@@ -77,6 +83,14 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="View\AddPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxProf.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -117,7 +131,9 @@
       <Name>osisisi_projekat</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Ikone\scroll-icon-31.ico" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Ikone\search_4398568.ico" />
   </ItemGroup>
