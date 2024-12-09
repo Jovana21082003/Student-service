@@ -175,20 +175,17 @@ namespace GUI
         {
             if (isDeleteIconClicked && SelectedPredmet != null)
             {
-                MessageBoxResult result = MessageBox.Show(
-                    "Da li ste sigurni da želite da obrišete predmet?",
-                    "Brisanje Predmeta",
-                    MessageBoxButton.YesNo
-                    );
+                CustomMessageBox dialog = new CustomMessageBox();
+                dialog.ShowDialog();
 
-                if (result == MessageBoxResult.Yes)
+                if (dialog.IsConfirmed)
                 {
                     subjectsController.Delete(SelectedPredmet.Id);
-                    MessageBox.Show("Predmet je uspešno obrisan.", "Informacija", MessageBoxButton.OK);
+                    MessageBox.Show("Predmet je uspešno obrisan.");
                 }
                 else
                 {
-                    MessageBox.Show("Brisanje je otkazano.", "Informacija", MessageBoxButton.OK);
+                    MessageBox.Show("Brisanje je otkazano.");
                 }
 
                 isDeleteIconClicked = false;
