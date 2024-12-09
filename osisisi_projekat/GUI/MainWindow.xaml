@@ -141,10 +141,7 @@
 
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
-            <MenuItem Header="Student">
-            </MenuItem>
-
-            <MenuItem Header="Predmet" Click="Predmet_Click"  Padding="0" Margin="0">
+                <MenuItem Header="Predmet" Click="Predmet_Click"  Padding="0" Margin="0">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
               x:Name="PredmetiDataGrid"
@@ -185,17 +182,206 @@
 
 
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Naziv predmeta " Binding="{Binding NazivPredmeta}"/>
-                        <DataGridTextColumn Header="Sifra predmeta " Binding="{Binding PredmetID}"/>
-                        <DataGridTextColumn Header="Broj ESPB poena " Binding="{Binding BrEspb}"/>
-                        <DataGridTextColumn Header="Profesor " Binding="{Binding Nastavnik}"/>
-                        <DataGridTextColumn Header="Semestar slusanja " Binding="{Binding SemestarStudija}"/>
-                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudija}"/>
+                        <DataGridTextColumn Header="Naziv predmeta " Binding="{Binding NazivPredmeta}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Naziv predmeta " Margin="0,0,6,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Sifra predmeta " Binding="{Binding PredmetID}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Sifra predmeta " Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Broj ESPB poena " Binding="{Binding BrEspb}">
+                        <DataGridTextColumn.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Broj ESPB poena " Margin="0,0,5,0" />
+                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Profesor " Binding="{Binding Nastavnik}">
+                        <DataGridTextColumn.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
+                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Semestar slusanja " Binding="{Binding SemestarStudija}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Semestar slusanja" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudija}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Godina slusanja" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
 
             <MenuItem Header="Profesor" Click="Profesor_Click">
+                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                AutoGenerateColumns="False"
+                x:Name="PreofesoriDataGrid"
+                ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
+                SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+                SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" Value="Black" />
+                            <!-- Tekst u zaglavljima -->
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <!-- Podebljan font -->
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
+                        <DataGridTextColumn.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
+                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Prezime profesora" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Kontak telefon" Binding="{Binding KontaktTelefon}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Kontakt telefon" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Email " Binding="{Binding Email}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Email profesora" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Adresa stanovanja " Binding="{Binding AdresaStanovanjaa}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Adresa stanovanja" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Datum rodjenja " Binding="{Binding DatumRodjenja}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Datum rodjenja" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Broj licne karte " Binding="{Binding  BrLicne}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Broj licne karte" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Zvanje " Binding="{Binding  Zvanje}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Zvanje profesora " Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Godine staza " Binding="{Binding  GodineStaza}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Godine staza" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </MenuItem>
+            <MenuItem Header="Student">
             </MenuItem>
         </Menu>
     </DockPanel>

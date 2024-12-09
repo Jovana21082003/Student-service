@@ -1,3 +1,4 @@
 1|E2132|Matematicka analiza 1|LETNJI|Nebojsa Ralevic|PRVA|9
 2|E21234|Algebra|LETNJI|Rade Doroslovacki|PRVA|10
 3|E2232|OET|LETNJI|Dejana Herceg|PRVA|9
+4|E312|Baze podataka 1|LETNJI|Vlado Dimitraevski|PRVA|8

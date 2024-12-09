@@ -110,7 +110,9 @@
       <Name>osisisi_projekat</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Ikone\scroll-icon-31.ico" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Ikone\search_4398568.ico" />
   </ItemGroup>
