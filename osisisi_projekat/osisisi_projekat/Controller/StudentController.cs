@@ -17,6 +17,8 @@ namespace osisisi_projekat.Controller
         public StudentController()
         {
             _studenti = new StudentDao();
+           
+
         }
 
         public List<Student> GetAllStudenti()

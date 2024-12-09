@@ -30,8 +30,14 @@ namespace GUI
     public partial class MainWindow : Window, IObserver
     {
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
+
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
+
+        public ObservableCollection<StudentDTO> Studenti { get; set; }
+        public StudentDTO SelectedStudent { get; set; }
+
+        private StudentController subjectsController1 { get; set; }
         public MainWindow()
         {
 
@@ -49,16 +55,22 @@ namespace GUI
             this.Top = (screenHeight - this.Height) / 2;
             DataContext = this;
             Predmeti = new ObservableCollection<PredmetDTO>();
-            
+            Studenti = new ObservableCollection<StudentDTO>();
+
             subjectsController = new PredmetController();
             subjectsController.Subscribe(this);
+            
+
+            subjectsController1 = new StudentController();
+            subjectsController1.Subscribe(this);
             Update();
 
-
         }
-
+       
         public void Update()
         {
+            Studenti.Clear();
+            foreach (Student s in subjectsController1.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
         }
@@ -66,7 +78,8 @@ namespace GUI
         // File NEW
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
-            
+            AddStudent addStudent = new AddStudent(subjectsController1);
+            addStudent.Show();
         }
 
         private void NewPredmet_Click(object sender, RoutedEventArgs e)

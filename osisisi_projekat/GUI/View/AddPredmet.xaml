@@ -102,7 +102,7 @@
                 </TextBox>
             </StackPanel>
 
-            <!-- Phone Number label and TextBox -->
+            <!-- Profesor name label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="numberlbl" Content="Profesor" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">

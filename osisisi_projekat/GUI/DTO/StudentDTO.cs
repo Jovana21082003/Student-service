@@ -9,6 +9,7 @@ using osisisi_projekat.Model;
 using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Reflection;
+using System.Diagnostics;
 namespace GUI.DTO
 {
     public class StudentDTO : INotifyPropertyChanged
@@ -248,7 +249,7 @@ namespace GUI.DTO
         {
             get
             {
-                if (columnName == "Ime studenta")
+                if (columnName == "Ime")
                 {
                     if (string.IsNullOrEmpty(Ime))
                         return "Unesite ime studenta.";
@@ -258,7 +259,7 @@ namespace GUI.DTO
                         return "Format nije dobar. Pokusajte opet.";
 
                 }
-                else if (columnName == "Prezime studenta")
+                else if (columnName == "Prezime")
                 {
                     if (string.IsNullOrEmpty(Prezime))
                         return "Unesite prezime studenta.";
@@ -267,7 +268,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Adresa")
+                else if (columnName == "AdresaStanovanja")
                 {
                     if (string.IsNullOrEmpty(AdresaStanovanja.ToString()))
                         return "Unesite adresu studenta.";
@@ -276,7 +277,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Indeks studenta")
+                else if (columnName == "BrIndeksa")
                 {
                     if (string.IsNullOrEmpty(Index.ToString()))
                         return "Unesite indeks.";
@@ -294,7 +295,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Status studiranja")
+                else if (columnName == "StatusStudiranja")
                 {
                     if (string.IsNullOrEmpty(StatusStudiranja.ToString()))
                         return "Unesite status studiranja.";
@@ -303,7 +304,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Godina studiranja")
+                else if (columnName == "GodinaStudiranja")
                 {
                     if (string.IsNullOrEmpty(TrenutnaGod.ToString()))
                         return "Unesite godinu studiranja.";
@@ -312,7 +313,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Broj telefona")
+                else if (columnName == "KontaktTelefon")
                 {
                     if (string.IsNullOrEmpty(KontaktTelefon.ToString()))
                         return "Unesite broj telefona.";
@@ -321,7 +322,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Datum rodjenja")
+                else if (columnName == "DatumRodjenja")
                 {
                     if (string.IsNullOrEmpty(DatumRodjenja.ToString()))
                         return "Unesite datum rodjenja.";
@@ -346,8 +347,8 @@ namespace GUI.DTO
             }
         }
 
-        private readonly string[] _validatedProperties = { "Ime studenta", "Prezime studenta", "Adresa", "Indeks studenta", "Email", "Status studiranja", "Godina studiranja"
-        , "Broj telefona", "Datum rodjenja", "Prosek"};
+        private readonly string[] _validatedProperties = { "Ime", "Prezime", "AdresaStanovanja", "BrIndeksa", "Email", "StatusStudiranja", "GodinaStudiranja"
+        , "KontaktTelefon", "DatumRodjenja", "Prosek"};
 
         public bool IsValid
         {

@@ -21,6 +21,8 @@ namespace osisisi_projekat.DAO
 
             _storage = new Storage<Student>("Student.txt");
             _studenti = _storage.Load();
+            StudentSubject = new Subject();
+
 
         }
 
