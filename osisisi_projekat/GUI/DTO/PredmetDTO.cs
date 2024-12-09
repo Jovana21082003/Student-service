@@ -27,7 +27,6 @@ namespace GUI.DTO
             {
                 if (value != predmetID)
                 {
-                    System. Diagnostics.Debug.WriteLine($"Promena vrednosti PredmetID na: {value}");
                     predmetID = value;
                     OnPropertyChanged("PredmetID");
                 }

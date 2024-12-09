@@ -144,7 +144,55 @@
             <MenuItem Header="Student">
             </MenuItem>
 
-            <MenuItem Header="Predmet" Click="Predmet_Click">
+            <MenuItem Header="Predmet" Click="Predmet_Click"  Padding="0" Margin="0">
+                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+              AutoGenerateColumns="False"
+              x:Name="PredmetiDataGrid"
+              ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
+              SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+              SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" Value="Black" />
+                            <!-- Tekst u zaglavljima -->
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <!-- Podebljan font -->
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Naziv predmeta " Binding="{Binding NazivPredmeta}"/>
+                        <DataGridTextColumn Header="Sifra predmeta " Binding="{Binding PredmetID}"/>
+                        <DataGridTextColumn Header="Broj ESPB poena " Binding="{Binding BrEspb}"/>
+                        <DataGridTextColumn Header="Profesor " Binding="{Binding Nastavnik}"/>
+                        <DataGridTextColumn Header="Semestar slusanja " Binding="{Binding SemestarStudija}"/>
+                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudija}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </MenuItem>
 
             <MenuItem Header="Profesor" Click="Profesor_Click">
