@@ -12,7 +12,7 @@ using System.Reflection;
 using System.Diagnostics;
 namespace GUI.DTO
 {
-    public class StudentDTO : INotifyPropertyChanged
+    public class StudentDTO : INotifyPropertyChanged, IDataErrorInfo
     {
 
         public int Id { get; set; }
@@ -315,19 +315,19 @@ namespace GUI.DTO
                 }
                 else if (columnName == "KontaktTelefon")
                 {
-                    if (string.IsNullOrEmpty(KontaktTelefon.ToString()))
+                    if (string.IsNullOrEmpty(KontaktTelefon))
                         return "Unesite broj telefona.";
 
-                    Match match = _kontaktTelStudentaRegex.Match(KontaktTelefon.ToString());
+                    Match match = _kontaktTelStudentaRegex.Match(KontaktTelefon);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
                 else if (columnName == "DatumRodjenja")
                 {
-                    if (string.IsNullOrEmpty(DatumRodjenja.ToString()))
+                    if (string.IsNullOrEmpty(DatumRodjenja.ToString("dd.MM.yyyy")))
                         return "Unesite datum rodjenja.";
 
-                    Match match = _datumRodjenjaRegex.Match(DatumRodjenja.ToString());
+                    Match match = _datumRodjenjaRegex.Match(DatumRodjenja.ToString("dd.MM.yyyy"));
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }

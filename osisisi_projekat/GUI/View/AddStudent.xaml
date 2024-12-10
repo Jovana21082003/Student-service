@@ -75,6 +75,32 @@
                     </TextBox.OpacityMask>
                 </TextBox>
             </StackPanel>
+			<!--Kontakt telefon-->
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+				<Label x:Name="tellbl" Content="Broj telefona" Height="24" Width="150" FontStyle="Italic" Foreground="Black"
+                    FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+					<Label.Background>
+						<LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+							<GradientStop Color="Black" Offset="1"/>
+							<GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+							<GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+						</LinearGradientBrush>
+					</Label.Background>
+				</Label>
+
+				<TextBox x:Name="teltb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap"
+                      Text="{Binding Path=Student.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                      VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
+                      BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
+					<TextBox.OpacityMask>
+						<LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+							<GradientStop Color="Black"/>
+							<GradientStop Color="White" Offset="1"/>
+						</LinearGradientBrush>
+					</TextBox.OpacityMask>
+				</TextBox>
+			</StackPanel>
 
             <!--Datum rodjenja-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
@@ -102,32 +128,7 @@
                     </TextBox.OpacityMask>
                 </TextBox>
             </StackPanel>
-            <!--Kontakt telefon-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="tellbl" Content="Broj telefona" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
-
-                <TextBox x:Name="teltb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
-          Text="{Binding Path=Student.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-          VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
-          BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
-            </StackPanel>
+           
             <!--Email-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
                 <Label x:Name="emaillbl" Content="Email" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
@@ -168,7 +169,7 @@
                 </Label>
 
                 <TextBox x:Name="adresatb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
-                      Text="{Binding Path=Student.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      Text="{Binding Path=Student.AdresaStanovanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                       VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
                         BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
@@ -194,7 +195,7 @@
                 </Label>
 
                 <TextBox x:Name="indekstb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
-                      Text="{Binding Path=Student.Indeks, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      Text="{Binding Path=Student.BrIndeksa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                       VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
                       BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">

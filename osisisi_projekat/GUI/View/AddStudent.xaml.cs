@@ -26,26 +26,26 @@ namespace GUI.View
 
         public StudentDTO Student { get; set; }
 
-        private StudentController subjectsController1;
+        private StudentController studentsController;
         public AddStudent()
         {
             InitializeComponent();
         }
 
-        public AddStudent(StudentController subjectsController1)
+        public AddStudent(StudentController studentsController)
         {
 
             InitializeComponent();
             DataContext = this;
             Student = new StudentDTO();
-            this.subjectsController1 = subjectsController1;
+            this.studentsController = studentsController;
         }
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Student.IsValid)
             {
                 Debug.WriteLine("Student je validan.");
-                subjectsController1.Add(Student.ToStudent());
+                studentsController.Add(Student.ToStudent());
                 Close();
             }
             else

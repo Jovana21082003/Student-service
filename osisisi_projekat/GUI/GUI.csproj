@@ -58,6 +58,9 @@
     <Compile Include="View\AddPredmet.xaml.cs">
       <DependentUpon>AddPredmet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\AddProfesor.xaml.cs">
+      <DependentUpon>AddProfesor.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CustomMessageBox.xaml.cs">
       <DependentUpon>CustomMessageBox.xaml</DependentUpon>
     </Compile>
@@ -83,6 +86,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="View\AddPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddProfesor.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

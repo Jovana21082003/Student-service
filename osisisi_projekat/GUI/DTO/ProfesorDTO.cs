@@ -9,9 +9,10 @@ using osisisi_projekat.Model;
 using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Reflection;
+using System.Diagnostics;
 namespace GUI.DTO
 {
-    public class ProfesorDTO : INotifyPropertyChanged //, IDataErrorInfo
+    public class ProfesorDTO : INotifyPropertyChanged , IDataErrorInfo
     {
         public int Id { get; set; }
 
@@ -196,7 +197,7 @@ namespace GUI.DTO
             datumRodjenja = p.DatumRodjenja;
             setSpisakPredmeta(p.getSpisakPredmeta());
         }
-
+        public string Error => null;
         private Regex _imeProfesoraRegex = new Regex("[A-Za-z]+");
         private Regex _prezimeProfesoraRegex = new Regex("[A-Za-z0-9-]+");
         private Regex _adresaProfesoraRegex = new Regex(@"^[A-Z][a-z]*(\s[A-Z][a-z]*)*\s\d+$");
@@ -250,10 +251,10 @@ namespace GUI.DTO
                
                 else if (columnName == "KontaktTelefon")
                 {
-                    if (string.IsNullOrEmpty(KontaktTelefon.ToString()))
+                    if (string.IsNullOrEmpty(KontaktTelefon))
                         return "Unesite broj telefona.";
 
-                    Match match = _kontaktTelProfesoraRegex.Match(KontaktTelefon.ToString());
+                    Match match = _kontaktTelProfesoraRegex.Match(KontaktTelefon);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
@@ -275,19 +276,19 @@ namespace GUI.DTO
                 }
                 else if (columnName == "BrLicne")
                 {
-                    if (string.IsNullOrEmpty(BrLicne.ToString()))
+                    if (string.IsNullOrEmpty(BrLicne))
                         return "Unesite broj licne karte.";
 
-                    Match match = _brojLicneRegex.Match(BrLicne.ToString());
+                    Match match = _brojLicneRegex.Match(BrLicne);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
                 else if (columnName == "Zvanje")
                 {
-                    if (string.IsNullOrEmpty(Zvanje.ToString()))
+                    if (string.IsNullOrEmpty(Zvanje))
                         return "Unesite zvanje.";
 
-                    Match match = _zvanjeRegex.Match(Zvanje.ToString());
+                    Match match = _zvanjeRegex.Match(Zvanje);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }

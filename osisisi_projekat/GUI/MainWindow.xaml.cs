@@ -38,7 +38,7 @@ namespace GUI
         public ObservableCollection<StudentDTO> Studenti { get; set; }
         public StudentDTO SelectedStudent { get; set; }
 
-        private StudentController subjectsController1 { get; set; }
+        private StudentController studentsController { get; set; }
 
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ProfesorDTO SelectedProfesor { get; set; }
@@ -69,8 +69,8 @@ namespace GUI
             subjectsController.Subscribe(this);
             
 
-            subjectsController1 = new StudentController();
-            subjectsController1.Subscribe(this);
+            studentsController = new StudentController();
+            studentsController.Subscribe(this);
 
             subjectsController = new PredmetController();
             subjectsController.Subscribe(this);
@@ -87,7 +87,7 @@ namespace GUI
         public void Update()
         {
             Studenti.Clear();
-            foreach (Student s in subjectsController1.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
+            foreach (Student s in studentsController.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
             Profesori.Clear();
@@ -97,7 +97,7 @@ namespace GUI
         // File NEW
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
-            AddStudent addStudent = new AddStudent(subjectsController1);
+            AddStudent addStudent = new AddStudent(studentsController);
             addStudent.Show();
         }
 
@@ -109,7 +109,8 @@ namespace GUI
 
         private void NewProfesor_Click(object sender, RoutedEventArgs e)
         {
-
+            AddProfesor addProfesor = new AddProfesor(professorsController);
+            addProfesor.Show();
         }
         
         private void NewKatedra_Click(object sender, RoutedEventArgs e)
