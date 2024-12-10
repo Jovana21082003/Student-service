@@ -13,7 +13,6 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Profesor> _profesori;
         private readonly Storage<Profesor> _storage;
-
         public Subject ProfesorSubject;
 
 
@@ -25,7 +24,7 @@ namespace osisisi_projekat.DAO
             ProfesorSubject = new Subject();
         }
 
-        private int GenerateId()
+        public int GenerateId()
         {
             if (_profesori.Count == 0) return 0;
             return _profesori[_profesori.Count - 1].Id + 1;
@@ -34,11 +33,23 @@ namespace osisisi_projekat.DAO
         public Profesor AddProfesor(Profesor p)
         {
             p.Id = GenerateId();
+            AdresaDAO adresaDAO = new AdresaDAO();
+            p.AdresaId = adresaDAO.GenerateId();
             _profesori.Add(p);
+            p.getAdresa().Id = p.AdresaId;
+             List<Adresa> _adrese;
+             Storage<Adresa> _storage_pom;
+
+            _storage_pom = new Storage<Adresa>("Adresa.txt");
+            _adrese = _storage_pom.Load();
+            _adrese.Add(p.getAdresa());
+            _storage_pom.Save(_adrese);
+
             _storage.Save(_profesori);
             return p;
         }
 
+        
         private Profesor GetProfesorById(int id)
         {
             return _profesori.Find(v => v.Id == id);
@@ -71,7 +82,7 @@ namespace osisisi_projekat.DAO
             oldProfesor.Email = p.Email;
             oldProfesor.BrLicne = p.BrLicne;
             oldProfesor.Zvanje = p.Zvanje;
-            oldProfesor.setAdresa(p.getAdresaStanovanja());
+            oldProfesor.setAdresa(p.getAdresa());
             oldProfesor.GodineStaza = p.GodineStaza;
             oldProfesor.setSpisakPredmeta(p.getSpisakPredmeta());
             _storage.Save(_profesori);

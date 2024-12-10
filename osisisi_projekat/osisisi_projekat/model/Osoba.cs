@@ -45,24 +45,28 @@ namespace osisisi_projekat.Model
             set { _email= value; }
         }
 
-        protected Adresa _adresa;
+        protected int _adresaId;
 
-
-        public Adresa getAdresaStanovanja()
+        public int AdresaId
         {
-            return _adresa;
+            get { return _adresaId; }
+            set { _adresaId = value; }
         }
+
+        protected Adresa _adresa;
 
         public void setAdresa(Adresa a)
         {
             _adresa = a;
         }
 
-        public void setAdresaStanovanja(String u, int b, String g, String d) {
-
-            _adresa = new Adresa(u, b, g, d);
-        
+        public Adresa getAdresa()
+        {
+            return _adresa;
         }
-    
+
+
+
+
     }
 }

@@ -46,12 +46,7 @@ namespace osisisi_projekat.Model
             String poruka = "Indeks: " + "\n ID:"+ Id + "\n"+ _smer  + _brojUpisa + "/"  + _godUpisa;
             return poruka;
         }
-        public string CSVpom()
-        {
-            string csvValues = _smer + "|" + _brojUpisa + "|" + _godUpisa;
-
-            return csvValues;
-        }
+        
         public string[] ToCSV()
         {
             string[] csvValues =

@@ -13,7 +13,6 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Indeks> _indexi;
         private readonly Storage<Indeks> _storage;
-
         public Subject IndeksSubject;
         public IndeksDAO()
         {
@@ -22,7 +21,7 @@ namespace osisisi_projekat.DAO
             _indexi = _storage.Load();
         }
 
-        private int GenerateId()
+        public int GenerateId()
         {
             if (_indexi.Count == 0) return 0;
             return _indexi[_indexi.Count - 1].Id + 1;

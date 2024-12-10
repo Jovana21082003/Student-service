@@ -13,7 +13,6 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Student> _studenti;
         private readonly Storage<Student> _storage;
-
         public Subject StudentSubject;
 
 
@@ -23,8 +22,8 @@ namespace osisisi_projekat.DAO
             _studenti = _storage.Load();
             StudentSubject = new Subject();
 
-
         }
+
 
         private int GenerateId()
         {
@@ -35,9 +34,31 @@ namespace osisisi_projekat.DAO
         public Student AddStudent(Student s)
         {
             s.Id = GenerateId();
+            AdresaDAO adresaDAO = new AdresaDAO();
+            IndeksDAO indeksDAO = new IndeksDAO();
+            s.AdresaId = adresaDAO.GenerateId();
+            s.IndeksId = indeksDAO.GenerateId();
             _studenti.Add(s);
+            s.getAdresa().Id = s.AdresaId;
+            s.getIndeks().Id = s.IndeksId;
+            List<Adresa> _adrese;
+            Storage<Adresa> _storage_pom;
+
+            _storage_pom = new Storage<Adresa>("Adresa.txt");
+            _adrese = _storage_pom.Load();
+            _adrese.Add(s.getAdresa());
+            _storage_pom.Save(_adrese);
+
+            List<Indeks> _indeksi;
+            Storage<Indeks> _storage_pomocni;
+
+            _storage_pomocni = new Storage<Indeks>("Indeksi.txt");
+            _indeksi = _storage_pomocni.Load();
+            _indeksi.Add(s.getIndeks());
+            _storage_pomocni.Save(_indeksi);
             _storage.Save(_studenti);
             return s;
+
         }
 
         private Student GetStudentById(int id)
@@ -73,7 +94,7 @@ namespace osisisi_projekat.DAO
             oldStudent.Email = s.Email;
             oldStudent.setIndeks(s.getIndeks());
             oldStudent.TrenutnaGod = s.TrenutnaGod;
-            oldStudent.setAdresa(s.getAdresaStanovanja()); ;
+            oldStudent.setAdresa(s.getAdresa()); ;
             oldStudent.StatusStudiranja = s.StatusStudiranja;
             oldStudent.Prosek = s.Prosek;
             oldStudent.setSpisakPolozenihOcena(s.getSpisakPolozenihOcena());

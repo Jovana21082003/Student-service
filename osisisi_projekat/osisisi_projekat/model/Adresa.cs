@@ -66,12 +66,6 @@ namespace osisisi_projekat.Model
             return poruka;
         }
 
-        public string CSVpom()
-        {
-            string csvValues =  _ulica + "|" + _broj.ToString() + "|" + _grad + "|" + _drzava;
-            
-            return csvValues;
-        }
 
         public string[] ToCSV()
         {
@@ -96,6 +90,8 @@ namespace osisisi_projekat.Model
 
 
         }
+
+       
 
     }
 }

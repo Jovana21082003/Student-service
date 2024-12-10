@@ -140,9 +140,8 @@ namespace osisisi_projekat.Console
             int godina = ClonsoleViewUtils.SafeInputInt();
 
 
-            Adresa adresa = new Adresa(ulica, broj, grad, drzava);
-            Indeks index = new Indeks(smer, brojUpisa, godinaUpisa);
-            return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja);
+          
+            return new Student(ime, prezime, dat, telefon, email, ulica, broj, grad, drzava, smer, brojUpisa, godinaUpisa, godina, _statusStudiranja);
 
         }
 

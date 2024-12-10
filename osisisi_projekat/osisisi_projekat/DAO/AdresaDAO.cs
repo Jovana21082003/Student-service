@@ -15,6 +15,7 @@ namespace osisisi_projekat.DAO
         
             private readonly List<Adresa> _adrese;
             private readonly Storage<Adresa> _storage;
+            public bool lockFile = false;
 
             public Subject AdresaSubject;
             
@@ -24,7 +25,7 @@ namespace osisisi_projekat.DAO
                 _storage = new Storage<Adresa>("Adresa.txt");
                 _adrese = _storage.Load();
             }
-            private int GenerateId()
+            public int GenerateId()
             {
                 if (_adrese.Count == 0) return 0;
                 return _adrese[_adrese.Count - 1].Id + 1;
@@ -35,10 +36,10 @@ namespace osisisi_projekat.DAO
                 p.Id = GenerateId();
                 _adrese.Add(p);
                 _storage.Save(_adrese);
-                return p;
+            return p;
             }
 
-            private Adresa GetAdresaById(int id)
+            public Adresa GetAdresaById(int id)
             {
                 return _adrese.Find(v => v.Id == id);
             }
@@ -48,9 +49,12 @@ namespace osisisi_projekat.DAO
                 if (p == null) return null;
 
                 _adrese.Remove(p);
-                _storage.Save(_adrese);
-                return p;
+            _storage.Save(_adrese);
+            return p;
             }
+
+           
+
 
             public Adresa UpdateAdresa(Adresa p)
             {
