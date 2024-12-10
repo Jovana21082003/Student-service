@@ -19,9 +19,34 @@ namespace GUI.View
     /// </summary>
     public partial class CustomMessageBoxStudent : Window
     {
+        public bool IsConfirmed { get; private set; }
         public CustomMessageBoxStudent()
         {
             InitializeComponent();
+            IsConfirmed = false; // Podrazumevano "Ne".
+
+            var screenWidth = SystemParameters.PrimaryScreenWidth;
+            var screenHeight = SystemParameters.PrimaryScreenHeight;
+
+            // Dimenzije prozora
+            var windowWidth = this.Width;
+            var windowHeight = this.Height;
+
+            // Centrirajte prozor
+            this.Left = (screenWidth - windowWidth) / 2;
+            this.Top = (screenHeight - windowHeight) / 2;
+        }
+
+        private void YesButton_Click(object sender, RoutedEventArgs e)
+        {
+            IsConfirmed = true; // Postavlja "Da".
+            this.Close();
+        }
+
+        private void NoButton_Click(object sender, RoutedEventArgs e)
+        {
+            IsConfirmed = false; // Ostaje "Ne".
+            this.Close();
         }
     }
 }
