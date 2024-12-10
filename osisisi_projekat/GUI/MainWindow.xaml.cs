@@ -78,7 +78,7 @@ namespace GUI
             
             Profesori = new ObservableCollection<ProfesorDTO>();
             professorsController = new ProfesorController();
-            //professorsController.Subscribe(this);
+            professorsController.Subscribe(this);
 
             Update();
 

@@ -22,6 +22,7 @@ namespace osisisi_projekat.DAO
             
             _storage = new Storage<Profesor>("Profesori.txt");
             _profesori = _storage.Load();
+            ProfesorSubject = new Subject();
         }
 
         private int GenerateId()
