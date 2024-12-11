@@ -87,18 +87,12 @@
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
        
             <MenuItem>
-                
+
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-add-50.ico" Width="20" Height="20" ToolTip="Add" />
+                        <Image Source="/Ikone/icons8-add-50.ico" Width="20" Height="20" ToolTip="Add" MouseDown="AddIcon_MouseDown" />
                     </StackPanel>
                 </MenuItem.Header>
-
-                
-
-                <MenuItem Header="Add Student" Click="NewStudent_Click" />
-                <MenuItem Header="Add Professor" Click="NewProfesor_Click" />
-                <MenuItem Header="Add Subject" Click="NewPredmet_Click" />
             </MenuItem>
 
             <MenuItem>
@@ -136,7 +130,7 @@
 
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
-                <MenuItem Header="Predmet" Padding="0" Margin="0">
+            <MenuItem Header="Predmet" Padding="0" Margin="0" Click="Predmet_Clicked">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
               x:Name="PredmetiDataGrid"
@@ -242,7 +236,7 @@
                 </DataGrid>
             </MenuItem>
 
-            <MenuItem Header="Profesor">
+            <MenuItem Header="Profesor"  Click="Profesor_Clicked">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                 AutoGenerateColumns="False"
                 x:Name="PreofesoriDataGrid"
@@ -376,7 +370,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
-            <MenuItem Header="Student">
+            <MenuItem Header="Student" Click ="Student_Clicked">
             </MenuItem>
         </Menu>
     </DockPanel>

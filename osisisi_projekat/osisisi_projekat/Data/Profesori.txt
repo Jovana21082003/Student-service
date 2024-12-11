@@ -1,2 +1,0 @@
-0|jovana|vla|01.01.0001. 00:00:00|08765432|jovanca@gmail.com|2|123456789|ucenik|3
-1|Tatjana|Vlaskalic|01.01.0001. 00:00:00|09876543|jovanca@gmail.com|3|123456789|Doktor|35

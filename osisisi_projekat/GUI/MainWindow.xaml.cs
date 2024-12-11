@@ -89,6 +89,79 @@ namespace GUI
         }
 
         // File NEW
+
+        private bool isPredmetClicked = false;
+
+        private void Predmet_Clicked(object sender, RoutedEventArgs e)
+        {
+            isPredmetClicked=true;
+            
+        }
+
+        private bool isProfesorClicked = false;
+
+        private void Profesor_Clicked(object sender, RoutedEventArgs e)
+        {
+            isProfesorClicked = true;
+
+        }
+
+        private bool isStudentClicked = false;
+
+        private void Student_Clicked(object sender, RoutedEventArgs e)
+        {
+            isStudentClicked = true;
+
+        }
+
+        private bool isAddIconClicked = false;
+        private void AddIcon_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            isAddIconClicked = true;
+            NewPredmet();
+            NewProfesor();
+            NewStudent();
+        }
+
+        private void NewStudent()
+        {
+            if (isAddIconClicked && isStudentClicked)
+            {
+
+                AddStudent addStudent = new AddStudent(studentsController);
+                addStudent.Show();
+
+                isAddIconClicked = false;
+                isStudentClicked = false;
+            }
+        }
+
+        private void NewProfesor()
+        {
+            if (isAddIconClicked && isProfesorClicked)
+            {
+
+                AddProfesor addProfesor = new AddProfesor(professorsController);
+                addProfesor.Show();
+
+                isAddIconClicked = false;
+                isProfesorClicked = false;
+            }
+        }
+        private void NewPredmet()
+        {
+            if (isAddIconClicked && isPredmetClicked)
+            {
+                
+                AddPredmet addPredmet = new AddPredmet(subjectsController);
+                addPredmet.Show();
+
+                isAddIconClicked = false;
+                isPredmetClicked = false;
+            }
+        }
+
+
         private void NewStudent_Click(object sender, RoutedEventArgs e)
         {
             AddStudent addStudent = new AddStudent(studentsController);
