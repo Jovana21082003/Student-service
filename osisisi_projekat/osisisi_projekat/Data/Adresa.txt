@@ -1,7 +1,3 @@
-0|1|1|ns|srb
-1|Fruskogorska|11|NS|SRB
-2|Brace Dronjak|11|Vrbas|Srb
-3|Partizanska|11|NS|SRB
-4|Laza Kostic|11|NS|SRB
-5|branka bajica|11|BG|SRB
-6|BSK|23|VS|SRB
+0|Blok Vasilija Koprivice|22|Vrbas|Srbija
+1|Laze KOstica|11|Novi Sad|SRbija
+2|Bulevar Cara Lazara|11|NS|SRB

@@ -13,8 +13,8 @@ namespace osisisi_projekat.DAO
     {
 
         
-            private readonly List<Adresa> _adrese;
-            private readonly Storage<Adresa> _storage;
+            public List<Adresa> _adrese;
+            public Storage<Adresa> _storage;
             public bool lockFile = false;
 
             public Subject AdresaSubject;

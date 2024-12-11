@@ -59,6 +59,10 @@ namespace osisisi_projekat.DAO
             Profesor p = GetProfesorById(id);
             if (p == null) return null;
 
+            int id_adrese = p.AdresaId;
+            AdresaDAO adresaDAO = new AdresaDAO();
+
+            Adresa a = adresaDAO.RemoveAdresa(id_adrese);
             _profesori.Remove(p);
             _storage.Save(_profesori);
             return p;
@@ -71,6 +75,7 @@ namespace osisisi_projekat.DAO
 
         public Profesor UpdateProfesor(Profesor p)
         {
+            AdresaDAO adresaDAO = new AdresaDAO();
             Profesor oldProfesor = GetProfesorById(p.Id);
             if (oldProfesor is null) return null;
 
@@ -82,10 +87,14 @@ namespace osisisi_projekat.DAO
             oldProfesor.Email = p.Email;
             oldProfesor.BrLicne = p.BrLicne;
             oldProfesor.Zvanje = p.Zvanje;
-            oldProfesor.setAdresa(p.getAdresa());
+            Adresa a = p.getAdresa();
+            a.Id = oldProfesor.AdresaId;
+            Adresa pom = adresaDAO.UpdateAdresa(a);
+            oldProfesor.setAdresa(a);
             oldProfesor.GodineStaza = p.GodineStaza;
             oldProfesor.setSpisakPredmeta(p.getSpisakPredmeta());
             _storage.Save(_profesori);
+
             return oldProfesor;
         }
 

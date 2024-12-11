@@ -71,6 +71,14 @@ namespace osisisi_projekat.DAO
             Student s = GetStudentById(id);
             if (s == null) return null;
 
+            int id_adrese = s.AdresaId;
+            AdresaDAO adresaDAO = new AdresaDAO();
+            Adresa a = adresaDAO.RemoveAdresa(id_adrese);
+
+            int id_indeksa = s.AdresaId;
+            IndeksDAO indeksDAO = new IndeksDAO();
+            Indeks i = indeksDAO.RemoveIndeks(id_indeksa);
+
             _studenti.Remove(s);
             _storage.Save(_studenti);
             return s;
@@ -83,6 +91,8 @@ namespace osisisi_projekat.DAO
 
         public Student UpdateStudent(Student s)
         {
+            AdresaDAO adresaDAO = new AdresaDAO();
+            IndeksDAO indeksDAO = new IndeksDAO();
             Student oldStudent = GetStudentById(s.Id);
             if (oldStudent is null) return null;
 
@@ -92,9 +102,15 @@ namespace osisisi_projekat.DAO
             oldStudent.DatumRodjenja = s.DatumRodjenja;
             oldStudent.KontaktTelefon = s.KontaktTelefon;
             oldStudent.Email = s.Email;
-            oldStudent.setIndeks(s.getIndeks());
+            Indeks i = s.getIndeks();
+            i.Id = oldStudent.IndeksId;
+            Indeks pomocni = indeksDAO.UpdateIndeks(i);
+            oldStudent.setIndeks(i);
             oldStudent.TrenutnaGod = s.TrenutnaGod;
-            oldStudent.setAdresa(s.getAdresa()); ;
+            Adresa a = s.getAdresa();
+            a.Id = oldStudent.AdresaId;
+            Adresa pom = adresaDAO.UpdateAdresa(a);
+            oldStudent.setAdresa(a);
             oldStudent.StatusStudiranja = s.StatusStudiranja;
             oldStudent.Prosek = s.Prosek;
             oldStudent.setSpisakPolozenihOcena(s.getSpisakPolozenihOcena());
