@@ -187,6 +187,80 @@ namespace GUI.DTO
         
         }
 
+        private string ulica;
+        public string Ulica
+        {
+            get
+            {
+                return ulica;
+            }
+            set
+            {
+                if (value != ulica)
+                {
+                    ulica = value;
+                    OnPropertyChanged("Ulica");
+                }
+            }
+
+        }
+        private int broj;
+        public int Broj
+        {
+            get
+            {
+                return broj;
+            }
+            set
+            {
+                if (value != broj)
+                {
+                    broj = value;
+                    OnPropertyChanged("Broj");
+                }
+            }
+
+        }
+        private string grad;
+        public string Grad
+        {
+            get
+            {
+                return grad;
+            }
+            set
+            {
+                if (value != grad)
+                {
+                    grad = value;
+                    OnPropertyChanged("Grad");
+                }
+            }
+
+        }
+        private string drzava;
+        public string Drzava
+        {
+            get
+            {
+                return drzava;
+            }
+            set
+            {
+                if (value != drzava)
+                {
+                    drzava = value;
+                    OnPropertyChanged("Drzava");
+                }
+            }
+
+        }
+
+        private string brojUpisa;
+        private string smer;
+        private string godUpisa;
+
+
         private List<OcenaNaIspitu> _spisakPolozenih;
         public void setSpisakPolozenihOcena(List<OcenaNaIspitu> o)
         {
@@ -221,7 +295,7 @@ namespace GUI.DTO
             Id = s.Id;
             _ime = s.Ime;
             _prezime = s.Prezime;
-            _adresaStanovanja = s.getAdresaStanovanja();
+            _adresaStanovanja = s.getAdresa();
             _indeks = s.getIndeks();
             _email = s.Email;
             _kontaktTelefon = s.KontaktTelefon;
@@ -366,7 +440,7 @@ namespace GUI.DTO
 
         public Student ToStudent()
         {
-            return new Student(_ime, _prezime, _datumRodjenja, _kontaktTelefon, _email, _adresaStanovanja, _indeks, _trenutnaGod, _statusStudiranja);
+            return new Student(_ime, _prezime, _datumRodjenja, _kontaktTelefon, _email, ulica, broj, grad, drzava, smer, brojUpisa, godUpisa, _trenutnaGod, _statusStudiranja);
         }
 
 

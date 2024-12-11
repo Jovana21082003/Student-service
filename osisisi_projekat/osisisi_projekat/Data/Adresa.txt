@@ -1,3 +1,2 @@
-0|Blok Vasilija Koprivice|22|Vrbas|Srbija
-1|Laze KOstica|11|Novi Sad|SRbija
-2|Bulevar Cara Lazara|11|NS|SRB
+0|Dalmatinska|16|Novi Sad|Srbija
+1|Radoja Dakica|53|Backo Poljee|Srbija
