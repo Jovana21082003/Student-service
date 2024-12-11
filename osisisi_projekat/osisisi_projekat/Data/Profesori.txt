@@ -1,3 +1,2 @@
-0|Vlado|Dim|21.08.2003. 00:00:00|1234567|valdodim@|0|1234|vanredni|12
-1|Mila|Celikovic|23.04.1987. 00:00:00|09876|milancelik@gmail.co|1|1234|Redovni|2
-2|Tatjana|Grbic|23.04.1976. 00:00:00|9876|tanja@|5|1234|redovni profesor|23
+0|Filip|Kulic|01.01.0001. 00:00:00|301803810|adoj@gmail.cs|0|061484267|red prof|10
+1|Mihaela|Osmajic|06.04.2000. 00:00:00|0645647895|mihaeela@gmail.com|1|054684528|red prof|5

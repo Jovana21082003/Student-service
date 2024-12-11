@@ -1,4 +1,0 @@
-0|Jovana|Vlaskalic|21.08.2003. 00:00:00|0987|jovanca@gmail.com|2|0|BUDZET|3|0
-1|Teodora|Milicevic|23.09.2003. 00:00:00|67589|teodora@gmail.com|3|1|BUDZET|2|0
-2|Sasa|Stankovic|14.05.2003. 00:00:00|089765|sasa@|4|2|BUDZET|3|0
-3|Anja |Guzina|25.09.2003. 00:00:00|2345|anjaguz@|6|3|BUDZET|3|0

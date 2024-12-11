@@ -87,6 +87,9 @@ namespace osisisi_projekat.Model
         public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, int broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
         {
             
+
+
+
             _ime = ime;
             _prezime = prz;
             _datumRodjenja = datR;
@@ -101,7 +104,9 @@ namespace osisisi_projekat.Model
 
         }
 
-        public Profesor() { }
+        public Profesor() {
+            
+        }
 
         public override string ToString()
         {
