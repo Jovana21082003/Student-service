@@ -147,6 +147,7 @@ namespace GUI
                 isAddIconClicked = false;
                 isProfesorClicked = false;
             }
+            Update();
         }
         private void NewPredmet()
         {
@@ -159,6 +160,7 @@ namespace GUI
                 isAddIconClicked = false;
                 isPredmetClicked = false;
             }
+            Update();
         }
 
 
@@ -166,18 +168,21 @@ namespace GUI
         {
             AddStudent addStudent = new AddStudent(studentsController);
             addStudent.Show();
+            Update();
         }
 
         private void NewPredmet_Click(object sender, RoutedEventArgs e)
         {
             AddPredmet addPredmet = new AddPredmet(subjectsController);
             addPredmet.Show();
+            Update();
         }
 
         private void NewProfesor_Click(object sender, RoutedEventArgs e)
         {
             AddProfesor addProfesor = new AddProfesor(professorsController);
             addProfesor.Show();
+            Update();
         }
         
         private void NewKatedra_Click(object sender, RoutedEventArgs e)
@@ -233,6 +238,7 @@ namespace GUI
 
                 isEditIconClicked = false;
             }
+            Update();
         }
 
 
@@ -287,7 +293,7 @@ namespace GUI
                 {
                     MessageBox.Show("Brisanje je otkazano.");
                 }
-
+                Update();
                 isDeleteIconClicked = false;
             }
         }
@@ -320,6 +326,7 @@ namespace GUI
                 {
                     MessageBox.Show("Brisanje je otkazano.");
                 }
+                Update();
 
                 isDeleteIconClicked = false;
             }

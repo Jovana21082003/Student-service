@@ -1,2 +1,0 @@
-0|Jovana|Vlaskalic|21.08.2003. 00:00:00|12345|jovanca@|0|0|BUDZET|3|0
-1|Aleksandar|Stankovic|14.05.2003. 00:00:00|1234|sas@|1|1|BUDZET|3|0
