@@ -105,10 +105,11 @@
             </StackPanel>
 
             <!--Datum rodjenja-->
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+            <!--Datum rodjenja-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
                 <Label Content="Datum rođenja" Height="24" Width="150" FontStyle="Italic" 
            Foreground="Black" FontFamily="Arial" FontWeight="Bold" 
-           VerticalAlignment="Center" Margin="0,0,10,0">
+           VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black" Offset="1"/>
@@ -118,12 +119,13 @@
                     </Label.Background>
                 </Label>
 
-                <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="150" 
+                <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" 
                 SelectedDate="{Binding Path=Profesor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"
                 FontFamily="Bahnschrift Light" BorderBrush="#FF724879" 
                 DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
                 FirstDayOfWeek="Monday" />
             </StackPanel>
+
 
             <!--Email-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">

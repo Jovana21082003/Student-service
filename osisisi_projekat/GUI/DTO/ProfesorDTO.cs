@@ -268,8 +268,7 @@ namespace GUI.DTO
 
            
            
-            System.Diagnostics.Debug.WriteLine("PAAAAZNJAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
-            System.Diagnostics.Debug.WriteLine(adresaStanovanja.ToString());
+           
             brLicne = p.BrLicne;
             email = p.Email;
             godineStaza = p.GodineStaza;
@@ -369,16 +368,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-             /*   else if (columnName == "DatumRodjenja")
-                {
-                    // Provera da li je datum postavljen (nije default vrednost)
-                    if (DatumRodjenja == default(DateTime))
-                        return "Unesite datum rođenja.";
-
-                    // Opcionalno, možete dodati proverenje da datum nije u budućnosti
-                    if (DatumRodjenja > DateTime.Now)
-                        return "Datum rođenja ne može biti u budućnosti.";
-                }*/
+           
                 else if (columnName == "GodineStaza")
                 { 
                     if (GodineStaza <= 0)

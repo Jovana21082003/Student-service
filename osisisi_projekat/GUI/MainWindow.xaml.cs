@@ -35,8 +35,8 @@ namespace GUI
         private PredmetController subjectsController { get; set; }
 
 
-        public ObservableCollection<StudentDTO> Studenti { get; set; }
-        public StudentDTO SelectedStudent { get; set; }
+       public ObservableCollection<StudentDTO> Studenti { get; set; }
+       public StudentDTO SelectedStudent { get; set; }
 
         private StudentController studentsController { get; set; }
 
@@ -61,24 +61,18 @@ namespace GUI
             this.Top = (screenHeight - this.Height) / 2;
 
             DataContext = this;
+            Profesori = new ObservableCollection<ProfesorDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
-
             Studenti = new ObservableCollection<StudentDTO>();
 
-            subjectsController = new PredmetController();
-            subjectsController.Subscribe(this);
-            
-
-            studentsController = new StudentController();
-            studentsController.Subscribe(this);
-
-            subjectsController = new PredmetController();
-            subjectsController.Subscribe(this);
-
-            
-            Profesori = new ObservableCollection<ProfesorDTO>();
             professorsController = new ProfesorController();
+            subjectsController = new PredmetController();
+            studentsController = new StudentController();
+
             professorsController.Subscribe(this);
+            subjectsController.Subscribe(this);
+            studentsController.Subscribe(this);
+            
 
             Update();
 
@@ -156,7 +150,8 @@ namespace GUI
 
         private void EditPredmet_Click(object sender, RoutedEventArgs e)
         {
-
+            EditProfesor editProfesor = new EditProfesor(professorsController);
+            editProfesor.Show();
         }
 
         private void EditProfesor_Click(object sender, RoutedEventArgs e)

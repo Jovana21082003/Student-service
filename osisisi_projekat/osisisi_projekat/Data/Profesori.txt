@@ -1,1 +1,1 @@
-0|Vlado|Dimitrievski|23.07.2988. 00:00:00|1234|vlado@|2|123|redovni|12
+0|jovana|vla|01.01.0001. 00:00:00|08765432|jovanca@gmail.com|2|123456789|ucenik|3
