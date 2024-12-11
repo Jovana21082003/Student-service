@@ -154,9 +154,21 @@
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+
+                <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="100" FontStyle="Italic" Foreground="Black" 
+FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0">
+                    <Label.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="Black" Offset="1"/>
+                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                        </LinearGradientBrush>
+                    </Label.Background>
+                </Label>
+
                 <!-- Ulica -->
    
-                <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="120"
+                <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="100"
              Text="{Binding Path=Profesor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
@@ -164,7 +176,7 @@
              Margin="0,0,10,0" />
 
                 <!-- Broj -->
-                <TextBox x:Name="brojtb" HorizontalAlignment="Center" Height="24" Width="60"
+                <TextBox x:Name="brojtb" HorizontalAlignment="Center" Height="24" Width="40"
              Text="{Binding Path=Profesor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
@@ -172,7 +184,7 @@
              Margin="0,0,10,0" />
 
                 <!-- Grad -->
-                <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="120"
+                <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="100"
              Text="{Binding Path=Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
@@ -180,7 +192,7 @@
              Margin="0,0,10,0" />
 
                 <!-- Država -->
-                <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="120"
+                <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="100"
              Text="{Binding Path=Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"

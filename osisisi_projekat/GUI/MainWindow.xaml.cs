@@ -150,13 +150,13 @@ namespace GUI
 
         private void EditPredmet_Click(object sender, RoutedEventArgs e)
         {
-            EditProfesor editProfesor = new EditProfesor(professorsController);
-            editProfesor.Show();
+            
         }
 
         private void EditProfesor_Click(object sender, RoutedEventArgs e)
         {
-
+            EditProfesor editProfesor = new EditProfesor(professorsController);
+            editProfesor.Show();
         }
 
         private void EditKatedra_Click(object sender, RoutedEventArgs e)
