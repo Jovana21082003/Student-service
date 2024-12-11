@@ -143,6 +143,26 @@ namespace GUI
         }
 
         //EDIT EDIT
+        private bool isEditIconClicked = false;
+        private void EditIcon_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            isEditIconClicked = true;
+            EditProfesor();
+        }
+
+        private void EditProfesor()
+        {
+            if (isEditIconClicked && SelectedProfesor != null)
+            {
+
+                EditProfesor editProfesor = new EditProfesor(professorsController);
+                editProfesor.Show();
+
+                isEditIconClicked = false;
+            }
+        }
+
+
         private void EditStudent_Click(object sender, RoutedEventArgs e)
         {
 

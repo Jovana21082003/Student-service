@@ -104,14 +104,9 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="20" ToolTip="Edit" />
+                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="20" ToolTip="Edit" MouseDown="EditIcon_MouseDown"/>
                     </StackPanel>
                 </MenuItem.Header>
-
-               
-                <MenuItem Header="Edit Student" Click="EditStudent_Click" />
-                <MenuItem Header="Edit Professor" Click="EditProfesor_Click" />
-                <MenuItem Header="Edit Predmet" Click="EditPredmet_Click" />
             </MenuItem>
 
             <MenuItem>
