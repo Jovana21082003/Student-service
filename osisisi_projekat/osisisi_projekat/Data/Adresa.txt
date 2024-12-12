@@ -1,2 +1,0 @@
-0|Menheten|1|NYC|SAD
-1|ja|2|ja|ja

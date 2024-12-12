@@ -34,13 +34,16 @@ namespace GUI
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
 
+        private AdresaController adressaController { get; set; }
 
-       public ObservableCollection<StudentDTO> Studenti { get; set; }
+        public ObservableCollection<StudentDTO> Studenti { get; set; }
        public StudentDTO SelectedStudent { get; set; }
 
         private StudentController studentsController { get; set; }
 
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
+
+        public ObservableCollection<AdresaDTO> Adrese { get; set; }
         public ProfesorDTO SelectedProfesor { get; set; }
         private ProfesorController professorsController { get; set; }
 
@@ -61,18 +64,20 @@ namespace GUI
             this.Top = (screenHeight - this.Height) / 2;
 
             DataContext = this;
+            Adrese = new ObservableCollection<AdresaDTO>();
             Profesori = new ObservableCollection<ProfesorDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
 
+            adressaController = new AdresaController();
             professorsController = new ProfesorController();
             subjectsController = new PredmetController();
             studentsController = new StudentController();
 
+            adressaController.Subscribe(this);
             professorsController.Subscribe(this);
             subjectsController.Subscribe(this);
             studentsController.Subscribe(this);
-            
 
             Update();
 
@@ -80,12 +85,27 @@ namespace GUI
        
         public void Update()
         {
+            Adrese.Clear();
+            Profesori.Clear();
+            foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
             Studenti.Clear();
             foreach (Student s in studentsController.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
-            Profesori.Clear();
-            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
+
+            foreach (Profesor p in professorsController.GetAllProfesori())
+            {
+                // Associate professors with their address
+                ProfesorDTO profesorDTO = new ProfesorDTO(p);
+                // Assuming ProfesorDTO has a property for Address Id
+                var adresa = Adrese.FirstOrDefault(a => a.Id == p.AdresaId);
+                if (adresa != null)
+                {
+                    profesorDTO.setAdresaStanovanja(adresa.ToAdresa());
+                }
+
+                Profesori.Add(profesorDTO);
+            }
             System.Diagnostics.Debug.WriteLine("POZVAN UPDATE");
         }
 

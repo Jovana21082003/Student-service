@@ -24,6 +24,7 @@ namespace osisisi_projekat.DAO
 
                 _storage = new Storage<Adresa>("Adresa.txt");
                 _adrese = _storage.Load();
+                AdresaSubject = new Subject();
             }
             public int GenerateId()
             {

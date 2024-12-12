@@ -18,9 +18,8 @@ namespace osisisi_projekat.DAO
 
         public ProfesorDAO()
         {
-            
             _storage = new Storage<Profesor>("Profesori.txt");
-            _profesori = _storage.Load();
+           _profesori = _storage.Load();
             ProfesorSubject = new Subject();
         }
 
@@ -75,8 +74,15 @@ namespace osisisi_projekat.DAO
 
         public Profesor UpdateProfesor(Profesor p)
         {
+            Storage<Adresa> _storage_pom;
+            List<Adresa> _adrese;
+            _storage_pom = new Storage<Adresa>("Adresa.txt");
+            _adrese = _storage_pom.Load();
             AdresaDAO adresaDAO = new AdresaDAO();
             Profesor oldProfesor = GetProfesorById(p.Id);
+            oldProfesor.setAdresa(adresaDAO.GetAdresaById(oldProfesor.AdresaId));
+
+            
             if (oldProfesor is null) return null;
 
             oldProfesor.Id = p.Id;
