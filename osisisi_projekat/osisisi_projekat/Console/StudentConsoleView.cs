@@ -137,7 +137,21 @@ namespace osisisi_projekat.Console
             else _statusStudiranja = (Status)1;
 
             System.Console.WriteLine("Unos godine studiranja");
-            int godina = ClonsoleViewUtils.SafeInputInt();
+            GodinaStudiranja godina = ClonsoleViewUtils.SafeGodina();
+            GodinaStudiranja _trenutnaGodina = 0;
+            if (godina.ToString() == "PRVA")
+            {
+                _trenutnaGodina = (GodinaStudiranja)0;
+            }
+            else if (godina.ToString() == "DRUGA")
+            {
+                _trenutnaGodina = (GodinaStudiranja)1;
+            }
+            else if (godina.ToString() == "TRECA")
+            {
+                _trenutnaGodina = (GodinaStudiranja)2;
+            }
+            else _trenutnaGodina = (GodinaStudiranja)3;
 
 
           

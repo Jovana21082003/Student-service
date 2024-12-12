@@ -121,8 +121,8 @@ namespace GUI.DTO
             }
         }
 
-        private int _trenutnaGod;
-        public int TrenutnaGod
+        private GodinaStudiranja _trenutnaGod;
+        public GodinaStudiranja TrenutnaGod
         {
             get
             {
@@ -466,7 +466,7 @@ namespace GUI.DTO
                 else if (columnName == "BrojUpisa")
                 {
                     if (string.IsNullOrEmpty(BrojUpisa))
-                        return "Unesite bf indeksa.";
+                        return "Unesite br indeksa.";
 
                     Match match = _indeksBrojRegex.Match(BrojUpisa);
                     if (!match.Success)
@@ -476,7 +476,7 @@ namespace GUI.DTO
                 else if (columnName == "Smer")
                 {
                     if (string.IsNullOrEmpty(Smer))
-                        return "Unesitee smer.";
+                        return "Unesite smer.";
 
                     Match match = _indeksBrojRegex.Match(Smer);
                     if (!match.Success)
@@ -485,7 +485,7 @@ namespace GUI.DTO
                 else if (columnName == "GodUpisa")
                 {
                     if (string.IsNullOrEmpty(GodUpisa))
-                        return "Unesitee godinu upisa.";
+                        return "Unesite godinu upisa.";
 
                     Match match = _indeksBrojRegex.Match(godUpisa);
                     if (!match.Success)
