@@ -297,6 +297,10 @@
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
+<<<<<<< Updated upstream
+=======
+                       
+>>>>>>> Stashed changes
                         <DataGridTextColumn Header="Email " Binding="{Binding Email}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -307,7 +311,12 @@
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
+<<<<<<< Updated upstream
 
+=======
+                       
+                       
+>>>>>>> Stashed changes
                         <DataGridTextColumn Header="Zvanje " Binding="{Binding  Zvanje}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -318,6 +327,11 @@
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
+<<<<<<< Updated upstream
+=======
+            
+                    
+>>>>>>> Stashed changes
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
