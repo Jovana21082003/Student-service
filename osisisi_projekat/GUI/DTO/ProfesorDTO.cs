@@ -256,6 +256,10 @@ namespace GUI.DTO
             var adresa = p.getAdresa();
             if (adresa != null)
             {
+                ulica = p.getAdresa().Ulica;
+                broj = adresa.Broj;
+                grad = adresa.Grad;
+                drzava = adresa.Drzava;
                 Adresa pom = new Adresa(adresa.Ulica, adresa.Broj, adresa.Grad, adresa.Drzava);
                 p.setAdresa(pom);
                 setAdresaStanovanja(p.getAdresa());

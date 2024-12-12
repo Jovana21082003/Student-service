@@ -4,6 +4,7 @@ using osisisi_projekat.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -24,16 +25,20 @@ namespace GUI.View
     {
         private ProfesorController professorsController;
         public ProfesorDTO Profesor { get; set; }
+
+        private readonly ProfesorDTO teacherDTO;
         public EditProfesor()
         {
             InitializeComponent();
         }
 
-       public EditProfesor(ProfesorController pController, ProfesorDTO profesorDTO) {
-            InitializeComponent();
-            this.DataContext = profesorDTO;
-            Profesor = profesorDTO;
-            this.professorsController = pController;
+       public EditProfesor(ProfesorController professorsController, ProfesorDTO profesorDTO) {
+            InitializeComponent(); // Always call InitializeComponent first
+            this.professorsController = professorsController;
+            this.Profesor = new ProfesorDTO(); // Initialize Profesor
+            CopyProperties(profesorDTO, this.Profesor);
+            teacherDTO = profesorDTO;
+            DataContext = this;
 
         }
 
@@ -55,6 +60,13 @@ namespace GUI.View
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        // not a deep copy, not a full fix
+        private static void CopyProperties<T>(T from, T to)
+        {
+            foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
+                property.SetValue(to, property.GetValue(from, null), null);
         }
     }
 }
