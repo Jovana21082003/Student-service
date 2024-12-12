@@ -86,6 +86,7 @@ namespace GUI
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
             Profesori.Clear();
             foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
+            System.Diagnostics.Debug.WriteLine("POZVAN UPDATE");
         }
 
         // File NEW
@@ -130,10 +131,11 @@ namespace GUI
 
                 AddStudent addStudent = new AddStudent(studentsController);
                 addStudent.Show();
-
+                Update();
                 isAddIconClicked = false;
                 isStudentClicked = false;
             }
+
         }
 
         private void NewProfesor()
@@ -143,11 +145,10 @@ namespace GUI
 
                 AddProfesor addProfesor = new AddProfesor(professorsController);
                 addProfesor.Show();
-
+                Update();
                 isAddIconClicked = false;
                 isProfesorClicked = false;
             }
-            Update();
         }
         private void NewPredmet()
         {
@@ -156,11 +157,11 @@ namespace GUI
                 
                 AddPredmet addPredmet = new AddPredmet(subjectsController);
                 addPredmet.Show();
-
+                Update();
                 isAddIconClicked = false;
                 isPredmetClicked = false;
             }
-            Update();
+            
         }
 
 
@@ -183,6 +184,7 @@ namespace GUI
             AddProfesor addProfesor = new AddProfesor(professorsController);
             addProfesor.Show();
             Update();
+            System.Diagnostics.Debug.WriteLine("POSLE UPDATE");
         }
         
         private void NewKatedra_Click(object sender, RoutedEventArgs e)
@@ -233,12 +235,12 @@ namespace GUI
             if (isEditIconClicked && SelectedProfesor != null)
             {
 
-                EditProfesor editProfesor = new EditProfesor(professorsController);
+                EditProfesor editProfesor = new EditProfesor(professorsController, SelectedProfesor);
                 editProfesor.Show();
-
+                Update();
                 isEditIconClicked = false;
             }
-            Update();
+           
         }
 
 
@@ -254,8 +256,9 @@ namespace GUI
 
         private void EditProfesor_Click(object sender, RoutedEventArgs e)
         {
-            EditProfesor editProfesor = new EditProfesor(professorsController);
+            EditProfesor editProfesor = new EditProfesor(professorsController, SelectedProfesor);
             editProfesor.Show();
+            Update();
         }
 
         private void EditKatedra_Click(object sender, RoutedEventArgs e)

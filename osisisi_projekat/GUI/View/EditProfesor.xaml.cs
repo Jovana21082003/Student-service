@@ -29,10 +29,10 @@ namespace GUI.View
             InitializeComponent();
         }
 
-       public EditProfesor(ProfesorController pController) {
+       public EditProfesor(ProfesorController pController, ProfesorDTO profesorDTO) {
             InitializeComponent();
-            DataContext = this;
-            Profesor = new ProfesorDTO();
+            this.DataContext = profesorDTO;
+            Profesor = profesorDTO;
             this.professorsController = pController;
 
         }
@@ -41,6 +41,7 @@ namespace GUI.View
         {
             if (Profesor.IsValid)
             {
+                System.Diagnostics.Debug.WriteLine("");
                 professorsController.Update(Profesor.ToProfesor());
                 Close();
             }
@@ -48,6 +49,8 @@ namespace GUI.View
             {
                 MessageBox.Show("Profesor ne moze biti azuriran. Nisu validna sva polja.");
             }
+
+            System.Diagnostics.Debug.WriteLine("CAO");
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {

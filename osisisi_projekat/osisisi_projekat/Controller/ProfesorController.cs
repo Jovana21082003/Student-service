@@ -14,9 +14,11 @@ namespace osisisi_projekat.Controller
     {
         private readonly ProfesorDAO _profesori;
 
+
         public ProfesorController()
         {
             _profesori = new ProfesorDAO();
+            _profesori.ProfesorSubject = new Subject();
         }
 
         public List<Profesor> GetAllProfesori()
@@ -27,16 +29,19 @@ namespace osisisi_projekat.Controller
         public void Add(Profesor profesor)
         {
             _profesori.AddProfesor(profesor);
+            _profesori.ProfesorSubject.NotifyObservers();
         }
 
         public void Delete(int profesorId)
         {
             _profesori.RemoveProfesor(profesorId);
+            _profesori.ProfesorSubject.NotifyObservers();
         }
 
         public void Update(Profesor profesor)
         {
             _profesori.UpdateProfesor(profesor);
+            _profesori.ProfesorSubject.NotifyObservers();
         }
         public void Subscribe(IObserver observer)
         {
