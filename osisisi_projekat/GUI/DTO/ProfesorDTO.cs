@@ -288,6 +288,8 @@ namespace GUI.DTO
         private Regex _adresaBrojRegex = new Regex(@"^(\d+[a-zA-Z]?|bb)$", RegexOptions.IgnoreCase);
         private Regex _adresaGradRegex = new Regex("[A-Za-z]+");
         private Regex _adresaDrzavaRegex = new Regex("[A-Za-z]+");
+       
+
         private Regex _emailProfesoraRegex = new Regex(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$");
         private Regex _kontaktTelProfesoraRegex = new Regex(@"^\+?[0-9]{1,3}?[ -]?(\(?[0-9]{2,4}\)?[ -]?)?[0-9]{3,4}[ -]?[0-9]{3,4}$");
         
