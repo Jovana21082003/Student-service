@@ -1,0 +1,62 @@
+﻿using GUI.DTO;
+using osisisi_projekat.Controller;
+using osisisi_projekat.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace GUI.View
+{
+    /// <summary>
+    /// Interaction logic for AddKatedra.xaml
+    /// </summary>
+    public partial class AddKatedra : Window
+    {
+        public KatedraDTO Katedra { get; set; }
+
+        private KatedraController katedreController;
+        public AddKatedra()
+        {
+            InitializeComponent();
+        }
+
+
+        public AddKatedra(KatedraController katedreController)
+        {
+
+            InitializeComponent();
+            DataContext = this;
+            Katedra = new KatedraDTO();
+            this.katedreController = katedreController;
+
+        }
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            if (Katedra.IsValid)
+            {
+                katedreController.Add(Katedra.ToKatedra());
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Katedra ne moze biti kreirana. Nisu validna sva polja.");
+            }
+        }
+        private void Odustani_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+    }
+}

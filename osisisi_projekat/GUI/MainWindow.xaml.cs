@@ -30,9 +30,13 @@ namespace GUI
     public partial class MainWindow : Window, IObserver
     {
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
-
+        public ObservableCollection<KatedraDTO> Katedre { get; set; }
         public PredmetDTO SelectedPredmet { get; set; }
+        public KatedraDTO SelectedKatedra { get; set; }
+
+        private KatedraController katedraController { get; set; }
         private PredmetController subjectsController { get; set; }
+
 
         private AdresaController adressaController { get; set; }
 
@@ -68,16 +72,19 @@ namespace GUI
             Profesori = new ObservableCollection<ProfesorDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
+            Katedre = new ObservableCollection<KatedraDTO>();
 
             adressaController = new AdresaController();
             professorsController = new ProfesorController();
             subjectsController = new PredmetController();
             studentsController = new StudentController();
+            katedraController = new KatedraController();
 
             adressaController.Subscribe(this);
             professorsController.Subscribe(this);
             subjectsController.Subscribe(this);
             studentsController.Subscribe(this);
+            katedraController.Subscribe(this);
 
             Update();
 
@@ -90,6 +97,8 @@ namespace GUI
             foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
             Studenti.Clear();
             foreach (Student s in studentsController.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
+            Katedre.Clear();
+            foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
 
@@ -135,6 +144,14 @@ namespace GUI
 
         }
 
+        private bool isKatedraClicked = false;
+
+        private void Katedra_Clicked(object sender, RoutedEventArgs e)
+        {
+            isKatedraClicked = true;
+
+        }
+
         private bool isAddIconClicked = false;
         private void AddIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -142,6 +159,21 @@ namespace GUI
             NewPredmet();
             NewProfesor();
             NewStudent();
+            NewKatedra();
+        }
+
+        private void NewKatedra()
+        {
+            if (isAddIconClicked && isKatedraClicked)
+            {
+
+                AddKatedra addKatedra = new AddKatedra(katedraController);
+                addKatedra.Show();
+                Update();
+                isAddIconClicked = false;
+                isStudentClicked = false;
+            }
+
         }
 
         private void NewStudent()

@@ -58,6 +58,10 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="DTO\AdresaDTO.cs" />
+    <Compile Include="DTO\KatedraDTO.cs" />
+    <Compile Include="View\AddKatedra.xaml.cs">
+      <DependentUpon>AddKatedra.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AddPredmet.xaml.cs">
       <DependentUpon>AddPredmet.xaml</DependentUpon>
     </Compile>
@@ -94,6 +98,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="View\AddKatedra.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\AddPredmet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

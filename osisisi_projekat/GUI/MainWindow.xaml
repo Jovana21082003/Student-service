@@ -327,6 +327,9 @@
             </MenuItem>
             <MenuItem Header="Student" Click ="Student_Clicked">
             </MenuItem>
+
+            <MenuItem Header="Katedra" Click ="Katedra_Clicked">
+            </MenuItem>
         </Menu>
     </DockPanel>
     
