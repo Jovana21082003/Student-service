@@ -298,6 +298,8 @@
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
 
+
+                      
                         <DataGridTextColumn Header="Email " Binding="{Binding Email}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
