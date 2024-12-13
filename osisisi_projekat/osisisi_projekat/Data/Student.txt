@@ -1,0 +1,4 @@
+<<<<<<< Updated upstream
+=======
+0|Teodora|Milicevic|01.01.0001. 00:00:00|0645640174|teo@gmail.com|0|0|BUDZET|PRVA|0
+>>>>>>> Stashed changes

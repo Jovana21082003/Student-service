@@ -88,7 +88,7 @@ namespace GUI.DTO
 
         private GodinaStudiranja godinaStudiranja;
 
-        public GodinaStudiranja GodinaStudija
+        public GodinaStudiranja GodinaStudiranja
         {
             get
             {
@@ -99,7 +99,7 @@ namespace GUI.DTO
                 if (value != godinaStudiranja)
                 {
                     godinaStudiranja = value;
-                    OnPropertyChanged("GodinaStudija");
+                    OnPropertyChanged("GodinaStudiranja");
                 }
             }
         }

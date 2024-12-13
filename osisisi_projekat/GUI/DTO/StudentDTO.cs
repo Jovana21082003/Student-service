@@ -157,6 +157,32 @@ namespace GUI.DTO
 
         }
 
+        private string _indeksString;
+        public string IndeksString
+        {
+            get
+            {
+                // Kombinovanje Smer, BrojUpisa i GodUpisa u jedan string
+                return $"{Index.Smer} {Index.BrojUpisa} {Index.GodUpisa}";
+            }
+            set
+            {
+                // Kada se postavi vrednost, razdvojiti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
+                var parts = value?.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts?.Length == 3)
+                {
+                    Index.Smer = parts[0];
+                    Index.BrojUpisa = parts[1];
+                    Index.GodUpisa = parts[2];
+                    OnPropertyChanged("IndeksString");
+                }
+            }
+        }
+
+
+
+
+
         private double _prosek;
         public double Prosek
         {

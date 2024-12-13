@@ -222,7 +222,7 @@
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudija}">
+                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudiranja}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -278,14 +278,14 @@
 
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
-                        <DataGridTextColumn.HeaderTemplate>
-                            <DataTemplate>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
-                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
-                                </StackPanel>
-                            </DataTemplate>
-                        </DataGridTextColumn.HeaderTemplate>
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
+                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
                         <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
                             <DataGridTextColumn.HeaderTemplate>
@@ -299,7 +299,11 @@
                         </DataGridTextColumn>
 
 
+<<<<<<< Updated upstream
                       
+=======
+
+>>>>>>> Stashed changes
                         <DataGridTextColumn Header="Email " Binding="{Binding Email}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -325,6 +329,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
+<<<<<<< Updated upstream
             <MenuItem Header="Student" Click ="Student_Clicked">
             </MenuItem>
 
@@ -405,6 +410,114 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
+=======
+            <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">
+                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                       AutoGenerateColumns="False"
+                             x:Name="StudentiDataGrid"
+                             ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
+                            SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                            SelectionMode="Single" IsReadOnly="True">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <!-- Tekst u zaglavljima -->
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <!-- Podebljan font -->
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
+
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Indeks " Margin="0,0,6,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Ime " Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Prezime " Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Godina studija " Binding="{Binding TrenutnaGod}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <TextBlock Text="Godina studija" Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatuStudiranja}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="StatusStudiranja" Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Prosek " Binding="{Binding Prosek}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Prosek" Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </MenuItem>
+            
+>>>>>>> Stashed changes
         </Menu>
     </DockPanel>
     
