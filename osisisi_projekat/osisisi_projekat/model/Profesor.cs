@@ -66,23 +66,28 @@ namespace osisisi_projekat.Model
                 _spisakPredmeta = new List<Predmet>();
             }
         */
+
+
+        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, int broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
+        {
+
+
+
+            Id = id;
+            _ime = ime;
+            _prezime = prz;
+            _datumRodjenja = datR;
+            _kontaktTelefon = kontTelefon;
+            _email = email;
+            _adresa = new Adresa(ulica, broj, grad, drzava);
+            _brLicne = brLicne;
+            _zvanje = zvanje;
+            _godineStaza = godStaza;
+            _spisakPredmeta = new List<Predmet>();
+
+
+        }
         
-           public Profesor(int id, String ime, String prz, DateTime datR, String kontTelefon, String email, int adresaId, String brLicne, String zvanje, int godStaza)
-            {
-                Id = id;
-                _ime = ime;
-                _prezime = prz;
-                _datumRodjenja = datR;
-                _kontaktTelefon = kontTelefon;
-                _email = email;
-             //   _adresaId = adresaId;
-                _brLicne = brLicne;
-                _zvanje = zvanje;
-                _godineStaza = godStaza;
-                _spisakPredmeta = new List<Predmet>();
-
-
-            }
 
         public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, int broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
         {

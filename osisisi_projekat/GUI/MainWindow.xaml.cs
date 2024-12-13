@@ -321,6 +321,7 @@ namespace GUI
         {
             if (isEditIconClicked && SelectedProfesor != null)
             {
+               
                 int broj = SelectedProfesor.Id;
                 Profesor p=professorsController._profesori.GetProfesorById(broj);
                 Adresa a = adressaController._adrese.GetAdresaById(p.AdresaId);

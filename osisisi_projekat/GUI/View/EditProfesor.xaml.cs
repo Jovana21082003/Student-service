@@ -38,12 +38,8 @@ namespace GUI.View
             this.adressController = adressController;
             this.professorsController = professorsController;
             this.Profesor = new ProfesorDTO(); // Initialize Profesor
-            System.Diagnostics.Debug.WriteLine("ADRESA ", profesorDTO.Ulica);
             CopyProperties(profesorDTO, this.Profesor);
             teacherDTO = profesorDTO;
-            Profesor.Ulica = profesorDTO.Ulica;
-            System.Diagnostics.Debug.WriteLine("Obrati paznju");
-            System.Diagnostics.Debug.WriteLine("ADRESA ",Profesor.Ulica);
             DataContext = this;
             InitializeComponent(); // Always call InitializeComponent first
 
@@ -53,7 +49,11 @@ namespace GUI.View
         {
             if (Profesor.IsValid)
             {
-                professorsController.Update(Profesor.ToProfesor());
+                
+               Profesor p=professorsController.Update(Profesor.ToProfesor());
+               Adresa a = new Adresa(p.AdresaId, Profesor.Ulica, Profesor.Broj, Profesor.Grad, Profesor.Drzava);
+               adressController.Update(a);
+
                 Close();
             }
             else

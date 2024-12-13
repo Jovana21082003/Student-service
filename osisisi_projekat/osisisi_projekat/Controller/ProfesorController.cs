@@ -38,10 +38,11 @@ namespace osisisi_projekat.Controller
             _profesori.ProfesorSubject.NotifyObservers();
         }
 
-        public void Update(Profesor profesor)
+        public Profesor Update(Profesor profesor)
         {
-            _profesori.UpdateProfesor(profesor);
+            Profesor retVal=_profesori.UpdateProfesor(profesor);
             _profesori.ProfesorSubject.NotifyObservers();
+            return retVal;
         }
         public void Subscribe(IObserver observer)
         {

@@ -44,7 +44,7 @@ namespace GUI.DTO
 
         public Adresa ToAdresa()
         {
-            return new Adresa(_ulica, _broj, _grad, _drzava);
+            return new Adresa(Id,_ulica, _broj, _grad, _drzava);
         }
 
         public AdresaDTO()
