@@ -17,6 +17,7 @@ namespace osisisi_projekat.Controller
         public KatedraController()
         {
             _katedre = new KatedraDAO();
+            _katedre.KatedraSubject = new Subject();
         }
 
         public List<Katedra> GetAllKatedre()
@@ -27,16 +28,19 @@ namespace osisisi_projekat.Controller
         public void Add(Katedra katedra)
         {
             _katedre.AddKatedra(katedra);
+            _katedre.KatedraSubject.NotifyObservers();
         }
 
         public void Update(Katedra katedra)
         {
             _katedre.UpdateKatedra(katedra);
+            _katedre.KatedraSubject.NotifyObservers();
         }
 
         public void Delete(int katedraId)
         {
             _katedre.RemoveKatedra(katedraId);
+            _katedre.KatedraSubject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)

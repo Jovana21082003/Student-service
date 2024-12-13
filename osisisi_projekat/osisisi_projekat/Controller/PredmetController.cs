@@ -17,6 +17,7 @@ namespace osisisi_projekat.Controller
         public PredmetController()
         {
             _predmeti = new PredmetDAO();
+            _predmeti.PredmetSubject = new Subject();
         }
 
         public List<Predmet> GetAllPredmeti()
@@ -27,16 +28,19 @@ namespace osisisi_projekat.Controller
         public void Add(Predmet predmet)
         {
             _predmeti.AddPredmet(predmet);
+            _predmeti.PredmetSubject.NotifyObservers();
         }
 
         public void Update(Predmet predmet)
         {
             _predmeti.UpdatePredmet(predmet);
+            _predmeti.PredmetSubject.NotifyObservers();
         }
 
         public void Delete(int predmetId)
         {
             _predmeti.RemovePredmet(predmetId);
+            _predmeti.PredmetSubject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)

@@ -17,6 +17,7 @@ namespace osisisi_projekat.Controller
         public OcenaController()
         {
             _ocene = new OcenaDAO();
+            _ocene.OcenaSubject = new Subject();
         }
 
         public List<OcenaNaIspitu> GetAllOcene()
@@ -27,17 +28,21 @@ namespace osisisi_projekat.Controller
         public void Add(OcenaNaIspitu ocena)
         {
             _ocene.AddOcena(ocena);
+            _ocene.OcenaSubject.NotifyObservers();
         }
 
         public void Update(OcenaNaIspitu ocena)
         {
             _ocene.UpdateOcena(ocena);
+            _ocene.OcenaSubject.NotifyObservers();
+
         }
 
 
         public void Delete(int ocenaId)
         {
             _ocene.RemoveOcena(ocenaId);
+            _ocene.OcenaSubject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)

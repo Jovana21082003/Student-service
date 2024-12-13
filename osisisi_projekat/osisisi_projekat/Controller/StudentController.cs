@@ -17,7 +17,7 @@ namespace osisisi_projekat.Controller
         public StudentController()
         {
             _studenti = new StudentDao();
-           
+            _studenti.StudentSubject = new Subject();
 
         }
 
@@ -29,16 +29,20 @@ namespace osisisi_projekat.Controller
         public void Add(Student student)
         {
             _studenti.AddStudent(student);
+            _studenti.StudentSubject.NotifyObservers();
+
         }
 
         public void Delete(int studentId)
         {
             _studenti.RemoveStudent(studentId);
+            _studenti.StudentSubject.NotifyObservers();
         }
 
         public void Update(Student student)
         {
             _studenti.UpdateStudent(student);
+            _studenti.StudentSubject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)

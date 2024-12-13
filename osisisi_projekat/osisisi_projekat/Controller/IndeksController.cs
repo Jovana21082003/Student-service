@@ -17,6 +17,7 @@ namespace osisisi_projekat.Controller
         public IndeksController()
         {
             _indeksi = new IndeksDAO();
+            _indeksi.IndeksSubject = new Subject();
         }
 
         public List<Indeks> GetAllIndeksi()
@@ -27,16 +28,19 @@ namespace osisisi_projekat.Controller
         public void Add(Indeks indeks)
         {
             _indeksi.AddIndeks(indeks);
+            _indeksi.IndeksSubject.NotifyObservers();
         }
 
         public void Update(Indeks indeks)
         {
             _indeksi.UpdateIndeks(indeks);
+            _indeksi.IndeksSubject.NotifyObservers();
         }
 
         public void Delete(int indeksId)
         {
             _indeksi.RemoveIndeks(indeksId);
+            _indeksi.IndeksSubject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)
