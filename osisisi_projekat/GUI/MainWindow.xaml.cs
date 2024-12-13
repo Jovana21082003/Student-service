@@ -538,7 +538,7 @@ namespace GUI
 
         //AKCELERATORI
         
-        private void Akcelerator_Add_Predmet(object sender, KeyEventArgs e)
+        private void Akcelerator(object sender, KeyEventArgs e)
         {
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isPredmetClicked)
             {
@@ -548,9 +548,33 @@ namespace GUI
                 isPredmetClicked = false;
 
             }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isProfesorClicked)
+            {
+                AddProfesor addProfesor = new AddProfesor(professorsController);
+                addProfesor.Show();
+                Update();
+                isProfesorClicked = false;
+
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isStudentClicked)
+            {
+                AddStudent addStudent = new AddStudent(studentsController);
+                addStudent.Show();
+                Update();
+                isStudentClicked = false;
+
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isKatedraClicked)
+            {
+                AddKatedra addKatedra = new AddKatedra(katedraController);
+                addKatedra.Show();
+                Update();
+                isKatedraClicked = false;
+
+            }
         }
 
-       
+        
 
     }
 }

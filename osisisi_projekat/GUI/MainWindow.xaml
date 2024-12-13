@@ -7,7 +7,7 @@
        mc:Ignorable="d"
        Title="Studentska sluzba" 
        WindowStartupLocation="Manual"
-       KeyDown="Akcelerator_Add_Predmet">
+       KeyDown="Akcelerator">
     
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
