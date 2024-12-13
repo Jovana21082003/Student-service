@@ -7,12 +7,16 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Linq;
 using System.ComponentModel;
 using GUI.DTO;
 using System.Runtime.CompilerServices;
 using System.Diagnostics;
 using osisisi_projekat.DAO;
 using osisisi_projekat.Controller;
+using osisisi_projekat.Model;
+using System.Collections.Generic;
+using System;
 namespace GUI.View
 {
     /// <summary>
@@ -23,13 +27,18 @@ namespace GUI.View
         public PredmetDTO Predmet { get; set; }
 
         private PredmetController subjectsController;
+        
+        public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
+        public static IEnumerable<Semestar> SemestarValues => Enum.GetValues(typeof(Semestar)).Cast<Semestar>();
         public AddPredmet()
         {
  
             InitializeComponent();
-          
+           
+            
 
         }
+
 
         public AddPredmet(PredmetController subjectsController)
         {
@@ -38,7 +47,8 @@ namespace GUI.View
             DataContext = this;
             Predmet = new PredmetDTO();
             this.subjectsController = subjectsController;
-            
+            godinaComboBox.SelectedItem = Predmet.GodinaStudiranja;
+
 
 
         }

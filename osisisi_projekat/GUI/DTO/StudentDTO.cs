@@ -157,6 +157,36 @@ namespace GUI.DTO
 
         }
 
+        public string IndeksString
+        {
+            get
+            {
+                // Kombinovanje BrojUpisa, Smer i GodUpisa u jedan string
+                return $"{Smer} {BrojUpisa}/{GodUpisa}";
+            }
+            set
+            {
+                if (!string.IsNullOrEmpty(value))
+                {
+                    // Podeliti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
+                    var match = Regex.Match(value, "^([A-Za-z]{2}) ([0-9]{2,3})/([0-9]{4})$");
+                    if (match.Success)
+                    {
+                        Smer = match.Groups[1].Value;
+                        BrojUpisa = match.Groups[2].Value;
+                        GodUpisa = match.Groups[3].Value;
+                        OnPropertyChanged("IndeksString");
+                    }
+                    
+                    
+                       
+                    
+                }
+            }
+        }
+
+
+
         private double _prosek;
         public double Prosek
         {
@@ -343,6 +373,10 @@ namespace GUI.DTO
             var adresa = s.getAdresa();
             if (adresa != null)
             {
+                ulica = s.getAdresa().Ulica;
+                broj = adresa.Broj;
+                grad = adresa.Grad;
+                drzava = adresa.Drzava;
                 Adresa pom = new Adresa(adresa.Ulica, adresa.Broj, adresa.Grad, adresa.Drzava);
                 s.setAdresa(pom);
                 setAdresaStanovanja(s.getAdresa());
@@ -357,6 +391,9 @@ namespace GUI.DTO
             var indeks = s.getIndeks();
             if (indeks != null)
             {
+                brojUpisa=indeks.BrojUpisa;
+                smer = indeks.Smer; 
+                godUpisa = indeks.GodUpisa; 
                 Indeks pom = new Indeks(indeks.Smer, indeks.BrojUpisa, indeks.GodUpisa);
                 s.setIndeks(pom);
                 setIndeks(s.getIndeks());
@@ -391,9 +428,9 @@ namespace GUI.DTO
 
 
 
-        private Regex _indeksSmerRegex = new Regex("[A-Za-z]+"); //ispraviti da budu 2 slova
-        private Regex _indeksBrojRegex = new Regex("[A-Za-z]+"); //ispraviti ogranicenja da budu 2 ili 3 broja
-        private Regex _indeksGodinaRegex = new Regex("[A-Za-z]+"); //ispraviti da budu 4 cifre 
+        private Regex _indeksSmerRegex = new Regex("[A-Za-z]{2}"); //ispraviti da budu 2 slova
+        private Regex _indeksBrojRegex = new Regex("[0-9]{2,3}"); 
+        private Regex _indeksGodinaRegex = new Regex("([0-9]{4})$"); 
 
 
         private Regex _emailStudentaRegex = new Regex(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$");
@@ -478,7 +515,7 @@ namespace GUI.DTO
                     if (string.IsNullOrEmpty(Smer))
                         return "Unesite smer.";
 
-                    Match match = _indeksBrojRegex.Match(Smer);
+                    Match match = _indeksSmerRegex.Match(Smer);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
@@ -487,7 +524,7 @@ namespace GUI.DTO
                     if (string.IsNullOrEmpty(GodUpisa))
                         return "Unesite godinu upisa.";
 
-                    Match match = _indeksBrojRegex.Match(godUpisa);
+                    Match match = _indeksGodinaRegex.Match(godUpisa);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }

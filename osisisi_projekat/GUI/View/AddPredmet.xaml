@@ -140,15 +140,17 @@
                     </Label.Background>
                 </Label>
 
-                <ComboBox x:Name="semestarComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-          SelectedItem="{Binding Path=Predmet.SemestarStudija, UpdateSourceTrigger=PropertyChanged}" 
-          Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <ComboBox.Items>
-                        <ComboBoxItem Content="letnji"/>
-                        <ComboBoxItem Content="zimski"/>
-                    </ComboBox.Items>
+                <ComboBox x:Name="semestarComboBox"
+                         ItemsSource="{Binding SemestarValues}" 
+                      SelectedItem="{Binding Path=Predmet.SemestarStudija, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     VerticalAlignment="Center" 
+                     Width="310" 
+                    Height="24 " >
+
                 </ComboBox>
             </StackPanel>
+            
+                <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
@@ -161,24 +163,29 @@
                     </Label.Background>
                 </Label>
 
-                <ComboBox x:Name="godinaComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-                          SelectedItem="{Binding Path=Predmet.GodinaStudija, UpdateSourceTrigger=PropertyChanged}" 
-                          Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <ComboBox.Items>
-                        <ComboBoxItem Content="1 (prva)"/>
-                        <ComboBoxItem Content="2 (druga)"/>
-                        <ComboBoxItem Content="3 (treca)"/>
-                        <ComboBoxItem Content="4 (cetvrta)"/>
-                    </ComboBox.Items>
+                <!-- ComboBox za izbor godine studiranja -->
+                <ComboBox x:Name="godinaComboBox"
+                     ItemsSource="{Binding GodinaStudiranjaValues}" 
+                     SelectedItem="{Binding Path=Predmet.GodinaStudiranja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     VerticalAlignment="Center" 
+                     Width="310" 
+                     Height="24" >
+                  
                 </ComboBox>
-            </StackPanel>
+
+           
+
+        </StackPanel> 
         </StackPanel>
 
         <Button Content="Potvrdi" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="0,10,350,0" Click="Potvrdi_Click"/>
         <Button Content="Odustani" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="250,10,0,0" Click="Odustani_Click"/>
 
         <!-- Cancel Button -->
-        
-        
+
+
+     
+
+
     </Grid>
 </Window>

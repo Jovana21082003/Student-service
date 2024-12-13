@@ -96,7 +96,21 @@ namespace GUI
             Profesori.Clear();
             foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
             Studenti.Clear();
-            foreach (Student s in studentsController.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
+            //STUDENT
+            foreach (Student s in studentsController.GetAllStudenti())
+            {
+                // Associate students with their address
+                StudentDTO studentDTO = new StudentDTO(s);
+                // Assuming ProfesorDTO has a property for Address Id
+                var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
+                if (adresa != null)
+                {
+                    studentDTO.setAdresaStanovanja(adresa.ToAdresa());
+                }
+
+                Studenti.Add(studentDTO);
+            }
+
             Katedre.Clear();
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
             Predmeti.Clear();
@@ -269,7 +283,23 @@ namespace GUI
         {
             isEditIconClicked = true;
             EditProfesor();
+            EditStudent();
             EditKatedra();
+        }
+        private void EditStudent() {
+
+            if (isEditIconClicked && SelectedStudent != null)
+            {
+                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent);
+                editStudent.Show();
+                Update();
+                isEditIconClicked = false;
+
+            }
+
+
+
+
         }
 
         private void EditProfesor()
@@ -332,15 +362,13 @@ namespace GUI
 
         //EDIT DELETE
 
-        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+       
         private bool isDeleteIconClicked = false;
         private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
             isDeleteIconClicked = true;
             DeletePredmet();
+            DeleteStudent();
             DeleteProfesor();
             DeleteKatedra();
         }
@@ -376,7 +404,47 @@ namespace GUI
                 subjectsController.Delete(SelectedPredmet.Id);
             }
         }
-       
+
+        private void DeleteStudent()
+        {
+            if (isDeleteIconClicked && SelectedStudent != null)
+            {
+                CustomMessageBoxStudent dialog = new CustomMessageBoxStudent();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    studentsController.Delete(SelectedStudent.Id);
+                    MessageBox.Show("Student je uspešno obrisan.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
+
+                isDeleteIconClicked = false;
+            }
+        }
+
+        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
+            {
+                if (SelectedStudent == null)
+                {
+                    MessageBox.Show("Odaberite studenta za brisanje");
+                }
+                else
+                {
+                    studentsController.Delete(SelectedStudent.Id);
+                }
+
+            }
+
+
+
+
+
+        
 
         private void DeleteProfesor()
         {
@@ -435,6 +503,14 @@ namespace GUI
 
         private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
         {
+            if (SelectedKatedra == null)
+            {
+                MessageBox.Show("Odaberite katedru za brisanje");
+            }
+            else
+            {
+                katedraController.Delete(SelectedKatedra.Id);
+            }
 
         }
 
