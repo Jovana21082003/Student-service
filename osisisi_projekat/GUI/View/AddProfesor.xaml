@@ -120,7 +120,8 @@
                 </Label>
 
                 <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" 
-                SelectedDate="{Binding Path=Profesor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"
+                SelectedDate="{Binding Path=Profesor.DatumRodjenja,  Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                       
                 FontFamily="Bahnschrift Light" BorderBrush="#FF724879" 
                 DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
                 FirstDayOfWeek="Monday" />

@@ -36,6 +36,8 @@ namespace GUI.View
             DataContext = this;
             Profesor = new ProfesorDTO();
             this.professorsController = professorsController;
+            datumPicker.DisplayDateEnd = DateTime.Now.AddYears(-10);
+            datumPicker.DisplayDateStart = new DateTime(1950, 01, 01);
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
