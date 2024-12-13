@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+using System.ComponentModel;
 using osisisi_projekat.Model;
 using osisisi_projekat.Controller;
 using osisisi_projekat.DAO;
@@ -534,6 +534,20 @@ namespace GUI
         private void About_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        //AKCELERATORI
+        
+        private void Akcelerator_Add_Predmet(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isPredmetClicked)
+            {
+                AddPredmet addPredmet = new AddPredmet(subjectsController);
+                addPredmet.Show();
+                Update();
+                isPredmetClicked = false;
+
+            }
         }
 
        

@@ -61,7 +61,6 @@ namespace GUI.View
                 MessageBox.Show("Profesor ne moze biti azuriran. Nisu validna sva polja.");
             }
 
-            System.Diagnostics.Debug.WriteLine("CAO");
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
