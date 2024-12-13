@@ -1,4 +1,0 @@
-<<<<<<< Updated upstream
-=======
-0|Rad|10|ji|jdi
->>>>>>> Stashed changes

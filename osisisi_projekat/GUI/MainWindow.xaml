@@ -298,12 +298,6 @@
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
 
-
-<<<<<<< Updated upstream
-                      
-=======
-
->>>>>>> Stashed changes
                         <DataGridTextColumn Header="Email " Binding="{Binding Email}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -329,11 +323,10 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
-<<<<<<< Updated upstream
-            <MenuItem Header="Student" Click ="Student_Clicked">
-            </MenuItem>
 
-            <MenuItem Header="Katedra" Click ="Katedra_Clicked">
+            
+
+                <MenuItem Header="Katedra" Click ="Katedra_Clicked">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
             AutoGenerateColumns="False"
            x:Name="KatedreDataGrid"
@@ -410,7 +403,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
-=======
+
             <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                        AutoGenerateColumns="False"
@@ -517,7 +510,6 @@
                     </DataGrid>
                 </MenuItem>
             
->>>>>>> Stashed changes
         </Menu>
     </DockPanel>
     
