@@ -9,6 +9,10 @@ using osisisi_projekat.Serialization;
 namespace osisisi_projekat.Model
 {
     public enum Status {BUDZET, SAMOFINANSIRANJE}
+
+    
+
+
     public class Student : Osoba, ISerializable
     {
         public int Id { get; set; }
@@ -32,8 +36,8 @@ namespace osisisi_projekat.Model
             get { return _indeksId; }
             set { _indeksId = value; }
         }
-        private int _trenutnaGod;
-        public int TrenutnaGod
+        private GodinaStudiranja _trenutnaGod;
+        public GodinaStudiranja TrenutnaGod
         {
             get { return _trenutnaGod; }
             set { _trenutnaGod = value; }
@@ -79,7 +83,7 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, int god, Status s)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
         {
             _ime = ime;
             _prezime = prez;
@@ -115,7 +119,7 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, int god, Status s)
+        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
         {
             Id = id;
             _ime = ime;
@@ -152,7 +156,7 @@ namespace osisisi_projekat.Model
         public override string ToString()
         {
             String poruka_stud = "Student: \n" + "Id je: " + Id + "\n Ime: " + _ime + "\n Prezime: " + _prezime + " \n Datum rodjenja: " + _datumRodjenja.ToString() + "\n Kontakt telefon: " + _kontaktTelefon + "\n email: " + _email + 
-               "\n Adresa: " + _adresaId + "\n Indeks:"+ _indeksId +   "\n Trenutna godina studiranja :" + _trenutnaGod.ToString() + "\n Prosek: " + _prosek.ToString() + "\n Nacin finansiranja: ";
+               "\n Adresa: " + _adresaId + "\n Indeks:"+ _indeksId +   "\n Trenutna godina studiranja :" + "\n Prosek: " + _prosek.ToString() + "\n Nacin finansiranja: ";
 
             if (_statusStudiranja.ToString() == "BUDZET")
             {
@@ -160,11 +164,23 @@ namespace osisisi_projekat.Model
             }
             else poruka_stud += "Na samofinansiranju";
 
-           
+            if (_trenutnaGod.ToString() == "PRVA")
+            {
+                poruka_stud += "1 prva";
+            }
+            else if (_trenutnaGod.ToString() == "DRUGA")
+            {
+                poruka_stud += "2 druga";
+            }
+            else if (_trenutnaGod.ToString() == "TRECA")
+            {
+                poruka_stud += "3 treca";
+            }
+            else poruka_stud += "4 cetvrta";
 
 
 
-            return poruka_stud;
+                return poruka_stud;
         }
 
 
@@ -204,7 +220,7 @@ namespace osisisi_projekat.Model
             _adresaId = int.Parse(values[6]); 
             _indeksId = int.Parse(values[7]);
             _statusStudiranja = (Status)Enum.Parse(typeof(Status), values[8]);
-            _trenutnaGod = int.Parse(values[9]);
+            _trenutnaGod = (GodinaStudiranja)Enum.Parse(typeof(GodinaStudiranja), values[9]);
             _prosek = double.Parse(values[10]);
            
 
