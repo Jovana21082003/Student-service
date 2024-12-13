@@ -280,6 +280,7 @@ namespace GUI
         {
             isEditIconClicked = true;
             EditProfesor();
+            EditKatedra();
         }
 
         private void EditProfesor()
@@ -295,6 +296,18 @@ namespace GUI
            
         }
 
+        private void EditKatedra()
+        {
+            if (isEditIconClicked && SelectedKatedra != null)
+            {
+
+            //    EditKatedra editKatedra = new EditKatedra(katedreController, SelectedKatedra);
+            //    editKatedra.Show();
+                Update();
+                isEditIconClicked = false;
+            }
+
+        }
 
         private void EditStudent_Click(object sender, RoutedEventArgs e)
         {
@@ -315,6 +328,7 @@ namespace GUI
 
         private void EditKatedra_Click(object sender, RoutedEventArgs e)
         {
+            
 
         }
 
@@ -330,6 +344,7 @@ namespace GUI
             isDeleteIconClicked = true;
             DeletePredmet();
             DeleteProfesor();
+            DeleteKatedra();
         }
 
         private void  DeletePredmet()
@@ -376,6 +391,28 @@ namespace GUI
                 {
                     professorsController.Delete(SelectedProfesor.Id);
                     MessageBox.Show("Profesor je uspešno obrisan.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
+
+                isDeleteIconClicked = false;
+            }
+        }
+
+        private void DeleteKatedra()
+        {
+            if (isDeleteIconClicked && SelectedKatedra != null)
+            {
+                CustomMessageBoxKatedra dialog = new CustomMessageBoxKatedra();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    katedraController.Delete(SelectedKatedra.Id);
+                    MessageBox.Show("Katedra je uspešno obrisan.");
                 }
                 else
                 {

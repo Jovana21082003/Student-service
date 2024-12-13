@@ -71,6 +71,9 @@
     <Compile Include="View\CustomMessageBox.xaml.cs">
       <DependentUpon>CustomMessageBox.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CustomMessageBoxKatedra.xaml.cs">
+      <DependentUpon>CustomMessageBoxKatedra.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CustomMessageBoxProf.xaml.cs">
       <DependentUpon>CustomMessageBoxProf.xaml</DependentUpon>
     </Compile>
@@ -79,6 +82,9 @@
     </Compile>
     <Compile Include="View\CustomMessageBoxStudent.xaml.cs">
       <DependentUpon>CustomMessageBoxStudent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditKatedra.xaml.cs">
+      <DependentUpon>EditKatedra.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\EditProfesor.xaml.cs">
       <DependentUpon>EditProfesor.xaml</DependentUpon>
@@ -114,6 +120,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\CustomMessageBoxKatedra.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\CustomMessageBoxProf.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -123,6 +133,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CustomMessageBoxStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditKatedra.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
