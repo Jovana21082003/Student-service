@@ -144,8 +144,8 @@
                          ItemsSource="{Binding SemestarValues}" 
                       SelectedItem="{Binding Path=Predmet.SemestarStudija, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      VerticalAlignment="Center" 
-                     Width="160" 
-                    Height="24" >
+                     Width="310" 
+                    Height="24 " >
 
                 </ComboBox>
             </StackPanel>
@@ -168,7 +168,7 @@
                      ItemsSource="{Binding GodinaStudiranjaValues}" 
                      SelectedItem="{Binding Path=Predmet.GodinaStudiranja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      VerticalAlignment="Center" 
-                     Width="160" 
+                     Width="310" 
                      Height="24" >
                   
                 </ComboBox>

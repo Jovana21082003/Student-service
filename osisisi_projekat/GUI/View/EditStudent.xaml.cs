@@ -1,5 +1,6 @@
 ﻿using GUI.DTO;
 using osisisi_projekat.Controller;
+using osisisi_projekat.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,6 +25,9 @@ namespace GUI.View
     {
        
         private StudentController studentsController;
+
+        public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
+        public static IEnumerable<Status> StatusValues => Enum.GetValues(typeof(Status)).Cast<Status>();
         public StudentDTO Student { get; set; }
 
         private readonly StudentDTO studentsDTO;

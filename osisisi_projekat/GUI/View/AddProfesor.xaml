@@ -155,7 +155,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
 
-                <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="100" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
 FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -168,7 +168,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
 
                 <!-- Ulica -->
    
-                <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="100"
+                <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="90"
              Text="{Binding Path=Profesor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
@@ -184,7 +184,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
              Margin="0,0,10,0" />
 
                 <!-- Grad -->
-                <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="100"
+                <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="80"
              Text="{Binding Path=Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
@@ -192,7 +192,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
              Margin="0,0,10,0" />
 
                 <!-- Država -->
-                <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="100"
+                <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="80"
              Text="{Binding Path=Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
