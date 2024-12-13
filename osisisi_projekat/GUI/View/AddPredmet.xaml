@@ -140,13 +140,13 @@
                     </Label.Background>
                 </Label>
 
-                <ComboBox x:Name="semestarComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-          SelectedItem="{Binding Path=Predmet.SemestarStudija, UpdateSourceTrigger=PropertyChanged}" 
-          Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <ComboBox.Items>
-                        <ComboBoxItem Content="letnji"/>
-                        <ComboBoxItem Content="zimski"/>
-                    </ComboBox.Items>
+                <ComboBox x:Name="semestarComboBox"
+                         ItemsSource="{Binding SemestarValues}" 
+                      SelectedItem="{Binding Path=Predmet.SemestarStudija, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     VerticalAlignment="Center" 
+                     Width="160" 
+                    Height="24" >
+
                 </ComboBox>
             </StackPanel>
             
@@ -166,7 +166,7 @@
                 <!-- ComboBox za izbor godine studiranja -->
                 <ComboBox x:Name="godinaComboBox"
                      ItemsSource="{Binding GodinaStudiranjaValues}" 
-                     SelectedItem="{Binding Path=Predmet.GodStud, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     SelectedItem="{Binding Path=Predmet.GodinaStudiranja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      VerticalAlignment="Center" 
                      Width="160" 
                      Height="24" >

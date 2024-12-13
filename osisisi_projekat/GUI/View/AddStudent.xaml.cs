@@ -25,6 +25,8 @@ namespace GUI.View
     {
 
         public StudentDTO Student { get; set; }
+        public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
+        public static IEnumerable<Status> StatusValues => Enum.GetValues(typeof(Status)).Cast<Status>();
 
         private StudentController studentsController;
         public AddStudent()

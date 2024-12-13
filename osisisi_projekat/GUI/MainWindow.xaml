@@ -486,7 +486,7 @@
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatuStudiranja}">
+                            <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatusStudiranja}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

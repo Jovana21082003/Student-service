@@ -26,19 +26,20 @@ namespace GUI.View
         private StudentController studentsController;
         public StudentDTO Student { get; set; }
 
-        private readonly StudentDTO studentDTO;
+        private readonly StudentDTO studentsDTO;
         public EditStudent()
         {
             InitializeComponent();
         }
 
-        public EditStudent(StudentController studentsController, StudentDTO student1DTO)
+        public EditStudent(StudentController studentsController, StudentDTO studentDTO)
         {
             InitializeComponent(); // Always call InitializeComponent first
             this.studentsController = studentsController;
             this.Student = new StudentDTO(); // Initialize Profesor
             CopyProperties(studentDTO, this.Student);
-            studentDTO = student1DTO;
+           
+            studentsDTO = studentDTO;
             DataContext = this;
 
         }

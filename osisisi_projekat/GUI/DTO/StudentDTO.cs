@@ -157,9 +157,9 @@ namespace GUI.DTO
 
         }
 
-        private string _indeksString;
-        public string IndeksString
-        {
+       private string _indeksString;
+        
+       /* {
             get
             {
                 // Kombinovanje Smer, BrojUpisa i GodUpisa u jedan string
@@ -180,7 +180,7 @@ namespace GUI.DTO
         }
 
 
-
+        */
 
 
         private double _prosek;
@@ -369,6 +369,10 @@ namespace GUI.DTO
             var adresa = s.getAdresa();
             if (adresa != null)
             {
+                ulica = s.getAdresa().Ulica;
+                broj = adresa.Broj;
+                grad = adresa.Grad;
+                drzava = adresa.Drzava;
                 Adresa pom = new Adresa(adresa.Ulica, adresa.Broj, adresa.Grad, adresa.Drzava);
                 s.setAdresa(pom);
                 setAdresaStanovanja(s.getAdresa());
@@ -383,6 +387,9 @@ namespace GUI.DTO
             var indeks = s.getIndeks();
             if (indeks != null)
             {
+                brojUpisa=indeks.BrojUpisa;
+                smer = indeks.Smer; 
+                godUpisa = indeks.GodUpisa; 
                 Indeks pom = new Indeks(indeks.Smer, indeks.BrojUpisa, indeks.GodUpisa);
                 s.setIndeks(pom);
                 setIndeks(s.getIndeks());

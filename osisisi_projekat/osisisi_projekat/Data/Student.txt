@@ -1,0 +1,2 @@
+0|bozeeeeee|Milicevic|01.01.0001. 00:00:00|06527244646|milicevi@uns.ac|0|0|BUDZET|PRVA|0
+1|teodora|milicevic|01.01.0001. 00:00:00|0652724646|mil@gm.cs|1|1|SAMOFINANSIRANJE|DRUGA|0

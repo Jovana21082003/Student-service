@@ -92,6 +92,10 @@ namespace osisisi_projekat.DAO
         public Student UpdateStudent(Student s)
         {
             AdresaDAO adresaDAO = new AdresaDAO();
+            Storage<Adresa> _storage_pom;
+            List<Adresa> _adrese;
+            _storage_pom = new Storage<Adresa>("Adresa.txt");
+            _adrese = _storage_pom.Load();
             IndeksDAO indeksDAO = new IndeksDAO();
             Student oldStudent = GetStudentById(s.Id);
             if (oldStudent is null) return null;

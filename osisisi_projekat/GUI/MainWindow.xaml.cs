@@ -96,7 +96,21 @@ namespace GUI
             Profesori.Clear();
             foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
             Studenti.Clear();
-            foreach (Student s in studentsController.GetAllStudenti()) Studenti.Add(new StudentDTO(s));
+            //STUDENT
+            foreach (Student s in studentsController.GetAllStudenti())
+            {
+                // Associate students with their address
+                StudentDTO studentDTO = new StudentDTO(s);
+                // Assuming ProfesorDTO has a property for Address Id
+                var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
+                if (adresa != null)
+                {
+                    studentDTO.setAdresaStanovanja(adresa.ToAdresa());
+                }
+
+                Studenti.Add(studentDTO);
+            }
+
             Katedre.Clear();
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
             Predmeti.Clear();
@@ -287,8 +301,11 @@ namespace GUI
 
             if (isEditIconClicked && SelectedStudent != null)
             {
+                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent);
+                editStudent.Show();
+                Update();
+                isEditIconClicked = false;
 
-              
             }
 
 

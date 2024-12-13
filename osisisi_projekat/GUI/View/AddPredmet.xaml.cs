@@ -29,6 +29,7 @@ namespace GUI.View
         private PredmetController subjectsController;
         
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
+        public static IEnumerable<Semestar> SemestarValues => Enum.GetValues(typeof(Semestar)).Cast<Semestar>();
         public AddPredmet()
         {
  

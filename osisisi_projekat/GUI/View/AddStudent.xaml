@@ -233,9 +233,10 @@
 
             </StackPanel>
             <!--Godina studiranja-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+            <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-           FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black" Offset="1"/>
@@ -245,18 +246,21 @@
                     </Label.Background>
                 </Label>
 
-                <ComboBox x:Name="godinaComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-              SelectedItem="{Binding Path=Student.TrenutnaGod, UpdateSourceTrigger=PropertyChanged}" 
-              Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <ComboBox.Items>
-                        <ComboBoxItem Content="1 (prva)"/>
-                        <ComboBoxItem Content="2 (druga)"/>
-                        <ComboBoxItem Content="3 (treca)"/>
-                        <ComboBoxItem Content="4 (cetvrta)"/>
-                    </ComboBox.Items>
+                <!-- ComboBox za izbor godine studiranja -->
+                <ComboBox x:Name="godinaComboBox"
+             ItemsSource="{Binding GodinaStudiranjaValues}" 
+             SelectedItem="{Binding Path=Student.TrenutnaGod, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             VerticalAlignment="Center" 
+             Width="160" 
+             Height="24" >
+
                 </ComboBox>
-            </StackPanel>
-            <!--Status studiranja-->
+
+
+
+            
+        </StackPanel>
+        <!--Status studiranja-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
                 <Label x:Name="statusLbl" Content="Status studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
@@ -268,19 +272,19 @@
                         </LinearGradientBrush>
                     </Label.Background>
                 </Label>
+                <ComboBox x:Name="statusComboBox"
+                    ItemsSource="{Binding StatusValues}" 
+                    SelectedItem="{Binding Path=Student.StatusStudiranja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    VerticalAlignment="Center" 
+                    Width="310" 
+                    Height="24" >
 
-                <ComboBox x:Name="statusComboBox" HorizontalAlignment="Center" Height="24" Width="310" VerticalAlignment="Top" 
-                    SelectedItem="{Binding Path=Student.StatusStudiranja, UpdateSourceTrigger=PropertyChanged}" 
-                        Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
-                    <ComboBox.Items>
-                        <ComboBoxItem Content="Budzet"/>
-                        <ComboBoxItem Content="Samofinansiranje"/>
-
-                    </ComboBox.Items>
                 </ComboBox>
+
+
             </StackPanel>
 
-
+           
 
 
         </StackPanel>
