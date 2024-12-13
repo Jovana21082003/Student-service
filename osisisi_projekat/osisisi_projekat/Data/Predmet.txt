@@ -1,2 +1,4 @@
-0|djij|jdiaji|LETNJI|jiai ajdi|TRECA|110
+0|predmet1|predmet12|LETNJI|pr pr|PRVA|10
 1|666|OISISI|ZIMSKI|Zeljko O|TRECA|8
+2|dko|dlao|ZIMSKI|dk dk|TRECA|10
+3|predmet1|predmet1|LETNJI|pr pr|PRVA|10

@@ -296,6 +296,21 @@ namespace GUI
             EditProfesor();
             EditStudent();
             EditKatedra();
+            EditPredmet();
+        }
+        private void EditPredmet()
+        {
+            if (isEditIconClicked && SelectedPredmet != null)
+            {
+                EditPredmet editPredmet = new EditPredmet(subjectsController, SelectedPredmet);
+                editPredmet.Show();
+                Update();
+                isEditIconClicked = false;
+
+            }
+
+
+
         }
         private void EditStudent() {
 
