@@ -37,7 +37,7 @@ namespace GUI.View
             InitializeComponent(); // Always call InitializeComponent first
             this.katedreController = katedreController;
             this.Katedra = new KatedraDTO(); // Initialize Katedra
-            CopyProperties(catedraDTO, this.Katedra);
+            CopyProperties(katedraDTO, this.Katedra);
             catedraDTO = katedraDTO;
             DataContext = this;
 
