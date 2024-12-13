@@ -1,2 +1,2 @@
-0|Ulica|10|ji|jdi
-1|Radoja Dakica|53|Novi Sad|Srbija
+2|PRVGAAA|10|ADRESA|a
+3|adresa|10|jdi|ji

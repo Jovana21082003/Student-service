@@ -19,9 +19,11 @@
         </ControlTemplate>
     </Window.Resources>
 
-    <Grid Margin="10,10,10,0" Height="710" VerticalAlignment="Top" RenderTransformOrigin="0.485,0.515">
+    <Grid>
+        <Menu>
+            <MenuItem Header="Informacija">
 
-        <!-- Vertical StackPanel to contain all fields -->
+                <!-- Vertical StackPanel to contain all fields -->
         <StackPanel VerticalAlignment="Top">
             <!--Ime-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
@@ -289,8 +291,15 @@
 
         </StackPanel>
 
-        <Button Content="Potvrdi" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100" Margin="155,378,0,0" Click="Potvrdi_Click"/>
-        <Button Content="Odustani" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100" Margin="468,378,0,0" Click="Odustani_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,50,0">
+                    <Button x:Name="prihvatamBtn" Content="Potvrdi" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
+                    <Button x:Name="odbijamBtn" Content="Odustani" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
+                </StackPanel>
+
+            </MenuItem>
+            <MenuItem Header="Polozeni"/>
+            <MenuItem Header="Nepolozeni"/>
+        </Menu>
 
 
     </Grid>

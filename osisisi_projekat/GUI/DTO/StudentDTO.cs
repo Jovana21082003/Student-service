@@ -157,30 +157,34 @@ namespace GUI.DTO
 
         }
 
-       private string _indeksString;
-        
-       /* {
+        public string IndeksString
+        {
             get
             {
-                // Kombinovanje Smer, BrojUpisa i GodUpisa u jedan string
-                return $"{Index.Smer} {Index.BrojUpisa} {Index.GodUpisa}";
+                // Kombinovanje BrojUpisa, Smer i GodUpisa u jedan string
+                return $"{Smer} {BrojUpisa}/{GodUpisa}";
             }
             set
             {
-                // Kada se postavi vrednost, razdvojiti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
-                var parts = value?.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts?.Length == 3)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    Index.Smer = parts[0];
-                    Index.BrojUpisa = parts[1];
-                    Index.GodUpisa = parts[2];
-                    OnPropertyChanged("IndeksString");
+                    // Podeliti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
+                    var match = Regex.Match(value, "^([A-Za-z]{2}) ([0-9]{2,3})/([0-9]{4})$");
+                    if (match.Success)
+                    {
+                        Smer = match.Groups[1].Value;
+                        BrojUpisa = match.Groups[2].Value;
+                        GodUpisa = match.Groups[3].Value;
+                        OnPropertyChanged("IndeksString");
+                    }
+                    
+                    
+                       
+                    
                 }
             }
         }
 
-
-        */
 
 
         private double _prosek;
@@ -424,9 +428,9 @@ namespace GUI.DTO
 
 
 
-        private Regex _indeksSmerRegex = new Regex("[A-Za-z]+"); //ispraviti da budu 2 slova
-        private Regex _indeksBrojRegex = new Regex("[A-Za-z]+"); //ispraviti ogranicenja da budu 2 ili 3 broja
-        private Regex _indeksGodinaRegex = new Regex("[A-Za-z]+"); //ispraviti da budu 4 cifre 
+        private Regex _indeksSmerRegex = new Regex("[A-Za-z]{2}"); //ispraviti da budu 2 slova
+        private Regex _indeksBrojRegex = new Regex("[0-9]{2,3}"); 
+        private Regex _indeksGodinaRegex = new Regex("([0-9]{4})$"); 
 
 
         private Regex _emailStudentaRegex = new Regex(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$");
@@ -511,7 +515,7 @@ namespace GUI.DTO
                     if (string.IsNullOrEmpty(Smer))
                         return "Unesite smer.";
 
-                    Match match = _indeksBrojRegex.Match(Smer);
+                    Match match = _indeksSmerRegex.Match(Smer);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
@@ -520,7 +524,7 @@ namespace GUI.DTO
                     if (string.IsNullOrEmpty(GodUpisa))
                         return "Unesite godinu upisa.";
 
-                    Match match = _indeksBrojRegex.Match(godUpisa);
+                    Match match = _indeksGodinaRegex.Match(godUpisa);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
