@@ -301,8 +301,8 @@ namespace GUI
             if (isEditIconClicked && SelectedKatedra != null)
             {
 
-            //    EditKatedra editKatedra = new EditKatedra(katedreController, SelectedKatedra);
-            //    editKatedra.Show();
+               EditKatedra editKatedra = new EditKatedra(katedraController, SelectedKatedra);
+                editKatedra.Show();
                 Update();
                 isEditIconClicked = false;
             }
