@@ -49,7 +49,7 @@ namespace osisisi_projekat.DAO
         }
 
         
-        private Profesor GetProfesorById(int id)
+        public Profesor GetProfesorById(int id)
         {
             return _profesori.Find(v => v.Id == id);
         }

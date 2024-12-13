@@ -12,7 +12,7 @@ namespace osisisi_projekat.Controller
 {
     public class AdresaController
     {
-        private readonly AdresaDAO _adrese;
+        public readonly AdresaDAO _adrese;
 
         public AdresaController()
         {

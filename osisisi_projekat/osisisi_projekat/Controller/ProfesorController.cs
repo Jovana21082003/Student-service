@@ -12,11 +12,11 @@ namespace osisisi_projekat.Controller
 {
     public class ProfesorController
     {
-        private readonly ProfesorDAO _profesori;
-
+        public readonly ProfesorDAO _profesori;
 
         public ProfesorController()
         {
+            
             _profesori = new ProfesorDAO();
             _profesori.ProfesorSubject = new Subject();
         }

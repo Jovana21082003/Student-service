@@ -102,20 +102,9 @@ namespace GUI
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
 
-            foreach (Profesor p in professorsController.GetAllProfesori())
-            {
-                // Associate professors with their address
-                ProfesorDTO profesorDTO = new ProfesorDTO(p);
-                // Assuming ProfesorDTO has a property for Address Id
-                var adresa = Adrese.FirstOrDefault(a => a.Id == p.AdresaId);
-                if (adresa != null)
-                {
-                    profesorDTO.setAdresaStanovanja(adresa.ToAdresa());
-                }
-
-                Profesori.Add(profesorDTO);
-            }
-            System.Diagnostics.Debug.WriteLine("POZVAN UPDATE");
+            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
+            
+            
         }
 
         // File NEW
@@ -287,8 +276,17 @@ namespace GUI
         {
             if (isEditIconClicked && SelectedProfesor != null)
             {
+                int broj = SelectedProfesor.Id;
+                Profesor p=professorsController._profesori.GetProfesorById(broj);
+                Adresa a = adressaController._adrese.GetAdresaById(p.AdresaId);
 
-                EditProfesor editProfesor = new EditProfesor(professorsController, SelectedProfesor);
+              
+                SelectedProfesor.Ulica = a.Ulica;
+                SelectedProfesor.Broj = a.Broj;
+                SelectedProfesor.Grad = a.Grad;
+                SelectedProfesor.Drzava = a.Drzava;
+
+                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController ,SelectedProfesor);
                 editProfesor.Show();
                 Update();
                 isEditIconClicked = false;
@@ -321,7 +319,7 @@ namespace GUI
 
         private void EditProfesor_Click(object sender, RoutedEventArgs e)
         {
-            EditProfesor editProfesor = new EditProfesor(professorsController, SelectedProfesor);
+            EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, SelectedProfesor);
             editProfesor.Show();
             Update();
         }
