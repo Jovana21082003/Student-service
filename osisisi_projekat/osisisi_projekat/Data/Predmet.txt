@@ -1,2 +1,2 @@
-0|12|analiza 1|LETNJI|Ralevic N|PRVA|9
+0|12|analiza 2|LETNJI|Ralevic N|PRVA|9
 1|12|OPPISA|ZIMSKI|Milos Subotic|DRUGA|8
