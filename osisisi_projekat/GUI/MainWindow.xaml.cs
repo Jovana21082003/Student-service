@@ -494,7 +494,7 @@ namespace GUI
                 if (dialog.IsConfirmed)
                 {
                     katedraController.Delete(SelectedKatedra.Id);
-                    MessageBox.Show("Katedra je uspešno obrisan.");
+                    MessageBox.Show("Katedra je uspešno obrisana.");
                 }
                 else
                 {
@@ -571,6 +571,108 @@ namespace GUI
                 Update();
                 isKatedraClicked = false;
 
+            }//EDITOVANJE
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedPredmet!=null)
+            {
+                //moras izmeniti 
+                EditPredmet editPredmet = new EditPredmet(subjectsController, SelectedPredmet);
+                editPredmet.Show();
+                Update();
+                isEditIconClicked = false;
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedProfesor != null)
+            {
+                int broj = SelectedProfesor.Id;
+                Profesor p = professorsController._profesori.GetProfesorById(broj);
+                Adresa a = adressaController._adrese.GetAdresaById(p.AdresaId);
+
+
+                SelectedProfesor.Ulica = a.Ulica;
+                SelectedProfesor.Broj = a.Broj;
+                SelectedProfesor.Grad = a.Grad;
+                SelectedProfesor.Drzava = a.Drzava;
+
+                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, SelectedProfesor);
+                editProfesor.Show();
+                Update();
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedKatedra != null)
+            {
+                EditKatedra editKatedra = new EditKatedra(katedraController, SelectedKatedra);
+                editKatedra.Show();
+                Update();
+                
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && SelectedStudent != null)
+            {
+                //moras izmeniti
+                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent);
+                editStudent.Show();
+                Update();
+            }//BRISANJE
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
+            {
+                CustomMessageBox dialog = new CustomMessageBox();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    subjectsController.Delete(SelectedPredmet.Id);
+                    MessageBox.Show("Predmet je uspešno obrisan.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedProfesor != null)
+            {
+                CustomMessageBoxProf dialog = new CustomMessageBoxProf();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    professorsController.Delete(SelectedProfesor.Id);
+                    MessageBox.Show("Profesor je uspešno obrisan.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedStudent != null)
+            {
+                CustomMessageBoxStudent dialog = new CustomMessageBoxStudent();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    studentsController.Delete(SelectedStudent.Id);
+                    MessageBox.Show("Student je uspešno obrisan.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedKatedra != null)
+            {
+                CustomMessageBoxKatedra dialog = new CustomMessageBoxKatedra();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    katedraController.Delete(SelectedKatedra.Id);
+                    MessageBox.Show("Katedra je uspešno obrisana.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                Update();
             }
         }
 
