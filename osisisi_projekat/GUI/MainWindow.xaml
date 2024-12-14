@@ -18,14 +18,11 @@
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
             
                 <MenuItem Header="File">
-                    <MenuItem Header="New" InputGestureText="Ctrl + N">
+                <MenuItem Header="New" InputGestureText="Ctrl + N" MouseDown="AddIcon_MouseDown">
                         <MenuItem.Icon>
                             <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
                         </MenuItem.Icon>
-                        <MenuItem Header="Studenti" Click="NewStudent_Click" />
-                        <MenuItem Header="Predmeti" Click="NewPredmet_Click" />
-                        <MenuItem Header="Profesori" Click="NewProfesor_Click" />
-                        <MenuItem Header="Katedre" Click="NewKatedra_Click" />
+                       
                     </MenuItem>
                     <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
                         <MenuItem.Icon>
