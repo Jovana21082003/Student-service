@@ -423,7 +423,7 @@ namespace GUI.DTO
         public Profesor ToProfesor()
         {
             
-            return new Profesor(ime, prezime, datumRodjenja, kontaktTelefon, email, ulica, broj,grad,drzava, brLicne, zvanje, godineStaza);
+            return new Profesor(Id,ime, prezime, datumRodjenja, kontaktTelefon, email, ulica, broj,grad,drzava, brLicne, zvanje, godineStaza);
 
         }
 

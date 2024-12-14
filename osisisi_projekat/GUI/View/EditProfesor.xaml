@@ -164,7 +164,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
                     <!-- Ulica -->
 
                     <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="100"
-             Text="{Binding Path=Profesor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+             Text="{Binding Path=Profesor.Ulica, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"

@@ -147,7 +147,7 @@ namespace GUI.DTO
 
         public Katedra ToKatedra()
         {
-            return new Katedra(sifraKatedre, nazivKatedre, sefKatedre);
+            return new Katedra(Id,sifraKatedre, nazivKatedre, sefKatedre);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

@@ -1,1 +1,2 @@
-0|aljosa|a|01.01.0001. 00:00:00|11111111111111|a@a.aa|2|211111111111|dj|10
+0|Nebojsa|Ralevic|14.01.1950. 00:00:00|1111111|nebojsa@gmail.com|0|111111111|profesor|30
+1|Jovana|Stankovic|01.01.0001. 00:00:00|11111111|sandra@gmail.com|1|111111111|student|4

@@ -229,7 +229,7 @@ namespace GUI.DTO
         
         public Predmet ToPredmet()
         {
-            return new Predmet(predmetID, nazivPredmeta, semestar, nastavnik, godinaStudiranja, brEspb);
+            return new Predmet(Id, predmetID, nazivPredmeta, semestar, nastavnik, godinaStudiranja, brEspb);
         }
 
 

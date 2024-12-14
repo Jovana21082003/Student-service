@@ -24,6 +24,7 @@ namespace GUI.View
     public partial class EditProfesor : Window
     {
         private ProfesorController professorsController;
+        private AdresaController adressController;
         public ProfesorDTO Profesor { get; set; }
 
         private readonly ProfesorDTO teacherDTO;
@@ -32,13 +33,15 @@ namespace GUI.View
             InitializeComponent();
         }
 
-       public EditProfesor(ProfesorController professorsController, ProfesorDTO profesorDTO) {
-            InitializeComponent(); // Always call InitializeComponent first
+       public EditProfesor(ProfesorController professorsController, AdresaController adressController, ProfesorDTO profesorDTO) {
+            //InitializeComponent(); // Always call InitializeComponent first
+            this.adressController = adressController;
             this.professorsController = professorsController;
             this.Profesor = new ProfesorDTO(); // Initialize Profesor
             CopyProperties(profesorDTO, this.Profesor);
             teacherDTO = profesorDTO;
             DataContext = this;
+            InitializeComponent(); // Always call InitializeComponent first
 
         }
 
@@ -46,8 +49,11 @@ namespace GUI.View
         {
             if (Profesor.IsValid)
             {
-                System.Diagnostics.Debug.WriteLine("");
-                professorsController.Update(Profesor.ToProfesor());
+                
+               Profesor p=professorsController.Update(Profesor.ToProfesor());
+               Adresa a = new Adresa(p.AdresaId, Profesor.Ulica, Profesor.Broj, Profesor.Grad, Profesor.Drzava);
+               adressController.Update(a);
+
                 Close();
             }
             else

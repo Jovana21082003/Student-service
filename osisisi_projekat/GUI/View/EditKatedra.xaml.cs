@@ -34,12 +34,18 @@ namespace GUI.View
 
         public EditKatedra(KatedraController katedreController, KatedraDTO katedraDTO)
         {
+
             InitializeComponent(); // Always call InitializeComponent first
             this.katedreController = katedreController;
             this.Katedra = new KatedraDTO(); // Initialize Katedra
-            CopyProperties(katedraDTO, this.Katedra);
+            Katedra.Id = katedraDTO.Id;
+            Katedra.NazivKatedre = katedraDTO.NazivKatedre;
+            Katedra.SifraKatedre = katedraDTO.SifraKatedre;
+            Katedra.SefKatedre = katedraDTO.SefKatedre;
+            //CopyProperties(katedraDTO, Katedra);
             catedraDTO = katedraDTO;
             DataContext = this;
+           
 
         }
 

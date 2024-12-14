@@ -591,7 +591,7 @@ namespace GUI.DTO
 
         public Student ToStudent()
         {
-            return new Student(_ime, _prezime, _datumRodjenja, _kontaktTelefon, _email, ulica, broj, grad, drzava, smer, brojUpisa, godUpisa, _trenutnaGod, _statusStudiranja);
+            return new Student(Id, _ime, _prezime, _datumRodjenja, _kontaktTelefon, _email, ulica, broj, grad, drzava, smer, brojUpisa, godUpisa, _trenutnaGod, _statusStudiranja);
         }
 
 

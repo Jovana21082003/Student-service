@@ -12,11 +12,11 @@ namespace osisisi_projekat.Controller
 {
     public class ProfesorController
     {
-        private readonly ProfesorDAO _profesori;
-
+        public readonly ProfesorDAO _profesori;
 
         public ProfesorController()
         {
+            
             _profesori = new ProfesorDAO();
             _profesori.ProfesorSubject = new Subject();
         }
@@ -38,10 +38,11 @@ namespace osisisi_projekat.Controller
             _profesori.ProfesorSubject.NotifyObservers();
         }
 
-        public void Update(Profesor profesor)
+        public Profesor Update(Profesor profesor)
         {
-            _profesori.UpdateProfesor(profesor);
+            Profesor retVal=_profesori.UpdateProfesor(profesor);
             _profesori.ProfesorSubject.NotifyObservers();
+            return retVal;
         }
         public void Subscribe(IObserver observer)
         {
