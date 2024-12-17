@@ -157,33 +157,29 @@ namespace GUI.DTO
 
         }
 
+        private string _indeksString;
         public string IndeksString
         {
             get
             {
-                // Kombinovanje BrojUpisa, Smer i GodUpisa u jedan string
-                return $"{Smer} {BrojUpisa}/{GodUpisa}";
+                // Kombinovanje Smer, BrojUpisa i GodUpisa u jedan string
+                return $"{Index.Smer} {Index.BrojUpisa} {Index.GodUpisa}";
             }
             set
             {
-                if (!string.IsNullOrEmpty(value))
+                // Kada se postavi vrednost, razdvojiti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
+                var parts = value?.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts?.Length == 3)
                 {
-                    // Podeliti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
-                    var match = Regex.Match(value, "^([A-Za-z]{2}) ([0-9]{2,3})/([0-9]{4})$");
-                    if (match.Success)
-                    {
-                        Smer = match.Groups[1].Value;
-                        BrojUpisa = match.Groups[2].Value;
-                        GodUpisa = match.Groups[3].Value;
-                        OnPropertyChanged("IndeksString");
-                    }
-                    
-                    
-                       
-                    
+                    Index.Smer = parts[0];
+                    Index.BrojUpisa = parts[1];
+                    Index.GodUpisa = parts[2];
+                    OnPropertyChanged("IndeksString");
                 }
             }
         }
+
+
 
 
 
