@@ -596,7 +596,7 @@ namespace GUI
                 isKatedraClicked = false;
 
             }//EDITOVANJE
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedPredmet!=null)
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedPredmet != null)
             {
                 //moras izmeniti 
                 EditPredmet editPredmet = new EditPredmet(subjectsController, SelectedPredmet);
@@ -625,29 +625,37 @@ namespace GUI
                 EditKatedra editKatedra = new EditKatedra(katedraController, SelectedKatedra);
                 editKatedra.Show();
                 Update();
-                
+
             }
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && SelectedStudent != null)
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedStudent != null)
             {
                 int broj = SelectedStudent.Id;
                 Student s = studentsController._studenti.GetStudentById(broj);
                 Adresa a = adressaController._adrese.GetAdresaById(s.AdresaId);
                 Indeks i = indeksController._indeksi.GetIndeksById(s.IndeksId);
 
-                SelectedStudent.Ulica = a.Ulica;
-                SelectedStudent.Broj = a.Broj;
-                SelectedStudent.Grad = a.Grad;
-                SelectedStudent.Drzava = a.Drzava;
+                if (s != null && a != null && i != null)
+                {
+                    SelectedStudent.Ulica = a.Ulica;
+                    SelectedStudent.Broj = a.Broj;
+                    SelectedStudent.Grad = a.Grad;
+                    SelectedStudent.Drzava = a.Drzava;
 
-                SelectedStudent.Smer = i.Smer;
-                SelectedStudent.BrojUpisa = i.BrojUpisa;
-                SelectedStudent.GodUpisa = i.GodUpisa;
+                    SelectedStudent.Smer = i.Smer;
+                    SelectedStudent.BrojUpisa = i.BrojUpisa;
+                    SelectedStudent.GodUpisa = i.GodUpisa;
 
-                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
-                editStudent.Show();
-                Update();
-               
-            }//BRISANJE
+                    EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
+                    editStudent.Show();
+                    Update();
+                }
+                else
+                {
+                    // Prikazivanje odgovarajuće greške ako su podaci nevalidni
+                    Console.WriteLine("Invalid data for student, address, or index.");
+                }
+            }
+            //BRISANJE
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
             {
                 CustomMessageBox dialog = new CustomMessageBox();

@@ -373,19 +373,22 @@ namespace GUI.DTO
             }
 
             //za indeks
+            
             var indeks = s.getIndeks();
             if (indeks != null)
             {
-                brojUpisa = indeks.BrojUpisa;
-                smer = indeks.Smer;
-                godUpisa = indeks.GodUpisa;
+                brojUpisa=indeks.BrojUpisa;
+                smer = indeks.Smer; 
+                godUpisa = indeks.GodUpisa; 
+                Indeks pom = new Indeks(indeks.Smer, indeks.BrojUpisa, indeks.GodUpisa);
+                s.setIndeks(pom);
+                setIndeks(s.getIndeks());
             }
             else
             {
-                // Postavite podrazumevanu vrednost za indeks ako je indeks null
+                // Postavite podrazumevanu vrednost za adresaStanovanja ako je adresa null
                 setIndeks(new Indeks());
             }
-        
 
             
 
