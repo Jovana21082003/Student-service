@@ -101,25 +101,7 @@ namespace GUI.DTO
             }
         }
 
-    
-        private Indeks _indeks;
-
-        public Indeks Index
-        {
-            get
-            {
-                return _indeks;
-            }
-            set
-            {
-                if (value != _indeks)
-                {
-                    _indeks = value;
-                    OnPropertyChanged("BrIndeksa");
-                }
-
-            }
-        }
+   
 
         private GodinaStudiranja _trenutnaGod;
         public GodinaStudiranja TrenutnaGod
@@ -156,25 +138,30 @@ namespace GUI.DTO
             }
 
         }
-
-        private string _indeksString;
         public string IndeksString
         {
             get
             {
-                // Kombinovanje Smer, BrojUpisa i GodUpisa u jedan string
-                return $"{Index.Smer} {Index.BrojUpisa} {Index.GodUpisa}";
+                // Kombinovanje BrojUpisa, Smer i GodUpisa u jedan string
+                return $"{Smer} {BrojUpisa}/{GodUpisa}";
             }
             set
             {
-                // Kada se postavi vrednost, razdvojiti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
-                var parts = value?.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts?.Length == 3)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    Index.Smer = parts[0];
-                    Index.BrojUpisa = parts[1];
-                    Index.GodUpisa = parts[2];
-                    OnPropertyChanged("IndeksString");
+                    // Podeliti vrednost u tri dela i dodeliti ih Smer, BrojUpisa i GodUpisa
+                    var match = Regex.Match(value, "^([A-Za-z]{2}) ([0-9]{2,3})/([0-9]{4})$");
+                    if (match.Success)
+                    {
+                        Smer = match.Groups[1].Value;
+                        BrojUpisa = match.Groups[2].Value;
+                        GodUpisa = match.Groups[3].Value;
+                        OnPropertyChanged("IndeksString");
+                    }
+
+
+
+
                 }
             }
         }
@@ -276,6 +263,8 @@ namespace GUI.DTO
             }
 
         }
+
+
 
         private Indeks indeks;
         public Indeks getIndeks()
@@ -387,20 +376,18 @@ namespace GUI.DTO
             var indeks = s.getIndeks();
             if (indeks != null)
             {
-                brojUpisa=indeks.BrojUpisa;
-                smer = indeks.Smer; 
-                godUpisa = indeks.GodUpisa; 
-                Indeks pom = new Indeks(indeks.Smer, indeks.BrojUpisa, indeks.GodUpisa);
-                s.setIndeks(pom);
-                setIndeks(s.getIndeks());
+                brojUpisa = indeks.BrojUpisa;
+                smer = indeks.Smer;
+                godUpisa = indeks.GodUpisa;
             }
             else
             {
-                // Postavite podrazumevanu vrednost za adresaStanovanja ako je adresa null
+                // Postavite podrazumevanu vrednost za indeks ako je indeks null
                 setIndeks(new Indeks());
             }
+        
 
-
+            
 
             _email = s.Email;
             _kontaktTelefon = s.KontaktTelefon;

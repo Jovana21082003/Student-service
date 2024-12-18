@@ -296,6 +296,7 @@
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
 
+
                         <DataGridTextColumn Header="Email " Binding="{Binding Email}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -321,6 +322,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </MenuItem>
+
 
             
 
@@ -402,6 +404,7 @@
                 </DataGrid>
             </MenuItem>
 
+
             <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                        AutoGenerateColumns="False"
@@ -443,7 +446,7 @@
 
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}">
+                        <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -484,8 +487,11 @@
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
+
                             <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatusStudiranja}">
-                                <DataGridTextColumn.HeaderTemplate>
+
+                                
+                                    <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <TextBlock Text="StatusStudiranja" Margin="0,0,5,0" />

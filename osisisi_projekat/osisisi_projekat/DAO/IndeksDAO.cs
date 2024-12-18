@@ -35,7 +35,7 @@ namespace osisisi_projekat.DAO
             return i;
         }
 
-        private Indeks GetIndeksById(int id)
+        public Indeks GetIndeksById(int id)
         {
             return _indexi.Find(i => i.Id == id);
         }

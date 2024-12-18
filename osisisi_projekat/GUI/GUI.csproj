@@ -58,6 +58,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="DTO\AdresaDTO.cs" />
+    <Compile Include="DTO\IndeksDTO.cs" />
     <Compile Include="DTO\KatedraDTO.cs" />
     <Compile Include="View\AddKatedra.xaml.cs">
       <DependentUpon>AddKatedra.xaml</DependentUpon>

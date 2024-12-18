@@ -12,7 +12,7 @@ namespace osisisi_projekat.Controller
 {
     public class IndeksController
     {
-        private readonly IndeksDAO _indeksi;
+        public readonly IndeksDAO _indeksi;
 
         public IndeksController()
         {

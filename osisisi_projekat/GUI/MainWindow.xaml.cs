@@ -40,6 +40,8 @@ namespace GUI
 
         private AdresaController adressaController { get; set; }
 
+        private IndeksController indeksController { get; set; } 
+
         public ObservableCollection<StudentDTO> Studenti { get; set; }
        public StudentDTO SelectedStudent { get; set; }
 
@@ -47,6 +49,7 @@ namespace GUI
 
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
 
+        public ObservableCollection<IndeksDTO> Indeksi { get; set; }
         public ObservableCollection<AdresaDTO> Adrese { get; set; }
         public ProfesorDTO SelectedProfesor { get; set; }
         private ProfesorController professorsController { get; set; }
@@ -73,18 +76,21 @@ namespace GUI
             Predmeti = new ObservableCollection<PredmetDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Katedre = new ObservableCollection<KatedraDTO>();
+            Indeksi = new ObservableCollection<IndeksDTO>();    
 
             adressaController = new AdresaController();
             professorsController = new ProfesorController();
             subjectsController = new PredmetController();
             studentsController = new StudentController();
             katedraController = new KatedraController();
+            indeksController  = new IndeksController();
 
             adressaController.Subscribe(this);
             professorsController.Subscribe(this);
             subjectsController.Subscribe(this);
             studentsController.Subscribe(this);
             katedraController.Subscribe(this);
+            indeksController.Subscribe(this);
 
             Update();
 
@@ -95,6 +101,7 @@ namespace GUI
             Adrese.Clear();
             Profesori.Clear();
             foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
+            foreach (Indeks i in indeksController.GetAllIndeksi()) Indeksi.Add(new IndeksDTO(i));
             Studenti.Clear();
             //STUDENT
             foreach (Student s in studentsController.GetAllStudenti())
@@ -108,6 +115,7 @@ namespace GUI
                     studentDTO.setAdresaStanovanja(adresa.ToAdresa());
                 }
 
+                
                 Studenti.Add(studentDTO);
             }
 
@@ -305,7 +313,21 @@ namespace GUI
 
             if (isEditIconClicked && SelectedStudent != null)
             {
-                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent);
+                int broj = SelectedStudent.Id;
+                Student s = studentsController._studenti.GetStudentById(broj);
+                Adresa a = adressaController._adrese.GetAdresaById(s.AdresaId);
+                Indeks i = indeksController._indeksi.GetIndeksById(s.IndeksId);
+
+                SelectedStudent.Ulica = a.Ulica;
+                SelectedStudent.Broj = a.Broj;
+                SelectedStudent.Grad = a.Grad;
+                SelectedStudent.Drzava = a.Drzava;
+
+                SelectedStudent.Smer = i.Smer;
+                SelectedStudent.BrojUpisa = i.BrojUpisa;
+                SelectedStudent.GodUpisa = i.GodUpisa;
+
+                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
                 editStudent.Show();
                 Update();
                 isEditIconClicked = false;
@@ -355,7 +377,9 @@ namespace GUI
 
         private void EditStudent_Click(object sender, RoutedEventArgs e)
         {
-
+            EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
+            editStudent.Show();
+            Update();
         }
 
         private void EditPredmet_Click(object sender, RoutedEventArgs e)
@@ -605,10 +629,24 @@ namespace GUI
             }
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && SelectedStudent != null)
             {
-                //moras izmeniti
-                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent);
+                int broj = SelectedStudent.Id;
+                Student s = studentsController._studenti.GetStudentById(broj);
+                Adresa a = adressaController._adrese.GetAdresaById(s.AdresaId);
+                Indeks i = indeksController._indeksi.GetIndeksById(s.IndeksId);
+
+                SelectedStudent.Ulica = a.Ulica;
+                SelectedStudent.Broj = a.Broj;
+                SelectedStudent.Grad = a.Grad;
+                SelectedStudent.Drzava = a.Drzava;
+
+                SelectedStudent.Smer = i.Smer;
+                SelectedStudent.BrojUpisa = i.BrojUpisa;
+                SelectedStudent.GodUpisa = i.GodUpisa;
+
+                EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
                 editStudent.Show();
                 Update();
+               
             }//BRISANJE
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
             {

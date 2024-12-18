@@ -25,6 +25,9 @@ namespace GUI.View
     {
        
         private StudentController studentsController;
+        private AdresaController adressController;
+        private IndeksController indeksController;
+
 
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
         public static IEnumerable<Status> StatusValues => Enum.GetValues(typeof(Status)).Cast<Status>();
@@ -36,15 +39,18 @@ namespace GUI.View
             InitializeComponent();
         }
 
-        public EditStudent(StudentController studentsController, StudentDTO studentDTO)
+        public EditStudent(StudentController studentsController, StudentDTO studentDTO, AdresaController adressController, IndeksController indeksController)
         {
-            InitializeComponent(); // Always call InitializeComponent first
+            //InitializeComponent(); // Always call InitializeComponent first
+            this.adressController = adressController;
+            this.indeksController = indeksController;
             this.studentsController = studentsController;
             this.Student = new StudentDTO(); // Initialize Profesor
             CopyProperties(studentDTO, this.Student);
            
             studentsDTO = studentDTO;
             DataContext = this;
+            InitializeComponent();
 
         }
 
@@ -52,9 +58,13 @@ namespace GUI.View
         {
             if (Student.IsValid)
             {
-                System.Diagnostics.Debug.WriteLine("");
-                studentsController.Update(Student.ToStudent());
+                Student s = studentsController.Update(Student.ToStudent());
+                Adresa a = new Adresa(s.AdresaId, Student.Ulica, Student.Broj, Student.Grad, Student.Drzava);
+                adressController.Update(a);
+                Indeks i = new Indeks(s.IndeksId, Student.Smer, Student.BrojUpisa, Student.GodUpisa);
+                indeksController.Update(i);
                 Close();
+
             }
             else
             {

@@ -12,7 +12,7 @@ namespace osisisi_projekat.Controller
 {
     public class StudentController
     {
-        private readonly StudentDao _studenti;
+        public readonly StudentDao _studenti;
 
         public StudentController()
         {
@@ -39,10 +39,12 @@ namespace osisisi_projekat.Controller
             _studenti.StudentSubject.NotifyObservers();
         }
 
-        public void Update(Student student)
+        public  Student Update(Student student)
         {
-            _studenti.UpdateStudent(student);
+            
+            Student retVal = _studenti.UpdateStudent(student);
             _studenti.StudentSubject.NotifyObservers();
+            return retVal;
         }
 
         public void Subscribe(IObserver observer)
