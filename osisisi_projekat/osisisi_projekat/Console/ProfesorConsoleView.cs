@@ -100,7 +100,7 @@ namespace osisisi_projekat.Console
             string ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj");
-            int broj = ClonsoleViewUtils.SafeInputInt();
+            string broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite grad");
             string grad = System.Console.ReadLine() ?? string.Empty;

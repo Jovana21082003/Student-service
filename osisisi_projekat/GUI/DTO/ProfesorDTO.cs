@@ -175,8 +175,8 @@ namespace GUI.DTO
             }
 
         }
-        private int broj;
-        public int Broj
+        private string broj;
+        public string Broj
         {
             get
             {
@@ -285,7 +285,7 @@ namespace GUI.DTO
         private Regex _imeProfesoraRegex = new Regex("[A-Za-z]+");
         private Regex _prezimeProfesoraRegex = new Regex("[A-Za-z0-9-]+");
         private Regex _adresaUlicaRegex = new Regex("[A-Za-z]+");
-        private Regex _adresaBrojRegex = new Regex(@"^(\d+[a-zA-Z]?|bb)$", RegexOptions.IgnoreCase);
+        private Regex _adresaBrojRegex = new Regex("[0-9]+[A-Za-z]*");
         private Regex _adresaGradRegex = new Regex("[A-Za-z]+");
         private Regex _adresaDrzavaRegex = new Regex("[A-Za-z]+");
        
@@ -330,11 +330,12 @@ namespace GUI.DTO
                 }
                 else if (columnName == "Broj")
                 {
-                    Console.WriteLine($"Validacija pokrenuta za svojstvo: {columnName}");
-                    if (Broj <= 0)
-                    {
-                        return "Broj ulice";
-                    }
+                    if (string.IsNullOrEmpty(Broj))
+                        return "Unesite broj.";
+
+                    Match match = _adresaBrojRegex.Match(Broj);
+                    if (!match.Success)
+                        return "Format nije dobar. Pokusajte opet.";
                 }
                 
                 else if (columnName == "Grad")
@@ -351,7 +352,7 @@ namespace GUI.DTO
                     if (string.IsNullOrEmpty(Drzava))
                         return "Unesite drzavu.";
 
-                    Match match = _adresaGradRegex.Match(Drzava);
+                    Match match = _adresaDrzavaRegex.Match(Drzava);
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }

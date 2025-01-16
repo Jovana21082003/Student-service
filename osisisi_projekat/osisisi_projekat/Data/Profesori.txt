@@ -1,1 +1,2 @@
 0|dajijd|jdiji|01.01.0001. 00:00:00|1111111111|jkdo@gm.ac|2|11111111111|dkoko|10
+1|jovana|vlaskalic|01.01.0001. 00:00:00|111111111|jova@gm.com|5|111111111|profa|12

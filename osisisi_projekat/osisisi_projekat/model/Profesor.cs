@@ -68,7 +68,7 @@ namespace osisisi_projekat.Model
         */
 
 
-        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, int broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
+        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
         {
 
 
@@ -89,7 +89,7 @@ namespace osisisi_projekat.Model
         }
         
 
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, int broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
+        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
         {
             
 

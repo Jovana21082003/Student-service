@@ -19,9 +19,9 @@ namespace GUI.DTO
             set { _ulica = value; }
         }
 
-        protected int _broj;
+        protected string _broj;
 
-        public int Broj
+        public string Broj
         {
             get { return _broj; }
             set { _broj = value; }

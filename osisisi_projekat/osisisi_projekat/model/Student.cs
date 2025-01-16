@@ -10,9 +10,6 @@ namespace osisisi_projekat.Model
 {
     public enum Status {BUDZET, SAMOFINANSIRANJE}
 
-    
-
-
     public class Student : Osoba, ISerializable
     {
         public int Id { get; set; }
@@ -83,7 +80,7 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
+        public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, string ulica, string broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
         {
             _ime = ime;
             _prezime = prez;
@@ -119,7 +116,7 @@ namespace osisisi_projekat.Model
 
         
 
-        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, string ulica, int broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
+        public Student(int id,String ime, String prez, DateTime dr, String kontakt, String imejl, string ulica, string broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
         {
             Id = id;
             _ime = ime;
