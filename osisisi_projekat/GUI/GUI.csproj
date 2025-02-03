@@ -229,5 +229,9 @@
   <ItemGroup>
     <Resource Include="Ikone\question.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\arrow.ico" />
+    <Resource Include="Ikone\up-arrow.ico" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

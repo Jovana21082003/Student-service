@@ -722,7 +722,171 @@ namespace GUI
             }
         }
 
-        
+        bool imeRastuce = false;
+        private void SortAscendingIconIme_Click(object sender, MouseButtonEventArgs e)
+        {
+            imeRastuce = true;
+            SortBy();
+           
+        }
+
+
+        bool imeOpadajuce = false;
+        private void SortDescendingIconIme_Click(object sender, MouseButtonEventArgs e)
+        {
+            imeOpadajuce = true;
+            SortBy();
+        }
+
+        bool prezimeRastuce = false;
+        private void SortAscendingIconPrezime_Click(object sender, MouseButtonEventArgs e)
+        {
+            prezimeRastuce = true;
+            SortBy();
+
+        }
+
+
+        bool prezimeOpadajuce = false;
+        private void SortDescendingIconPrezime_Click(object sender, MouseButtonEventArgs e)
+        {
+            prezimeOpadajuce = true;
+            SortBy();
+        }
+
+        bool emailRastuci = false;
+        private void SortAscendingIconEmail_Click(object sender, MouseButtonEventArgs e)
+        {
+            emailRastuci = true;
+            SortBy();
+
+        }
+
+        bool emailOpadajuci = false;
+        private void SortDescendingIconEmail_Click(object sender, MouseButtonEventArgs e)
+        {
+            emailOpadajuci = true;
+            SortBy();
+        }
+
+        bool zvanjeRastuce = false;
+        private void SortAscendingIconZvanje_Click(object sender, MouseButtonEventArgs e)
+        {
+            zvanjeRastuce = true;
+            SortBy();
+
+        }
+
+        bool zvanjeOpadajuce = false;
+        private void SortDescendingIconZvanje_Click(object sender, MouseButtonEventArgs e)
+        {
+            zvanjeOpadajuce = true;
+            SortBy();
+        }
+        private void SortBy()
+        {
+            if (imeRastuce)
+            {
+
+                var sortedList = Profesori.OrderBy(p => p.Ime).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                imeRastuce = false;
+            }
+            
+            if(imeOpadajuce)
+            {
+                var sortedList = Profesori.OrderByDescending(p => p.Ime).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                imeOpadajuce = false;
+            }
+
+            if (prezimeRastuce)
+            {
+
+                var sortedList = Profesori.OrderBy(p => p.Prezime).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                prezimeRastuce = false;
+            }
+
+            if (prezimeOpadajuce)
+            {
+                var sortedList = Profesori.OrderByDescending(p => p.Prezime).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                prezimeOpadajuce = false;
+            }
+
+            if (emailRastuci)
+            {
+
+                var sortedList = Profesori.OrderBy(p => p.Email).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                emailRastuci = false;
+            }
+
+            if (emailOpadajuci)
+            {
+                var sortedList = Profesori.OrderByDescending(p => p.Email).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                emailOpadajuci = false;
+            }
+
+            if (zvanjeRastuce)
+            {
+
+                var sortedList = Profesori.OrderBy(p => p.Zvanje).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                zvanjeRastuce = false;
+            }
+
+            if (zvanjeOpadajuce)
+            {
+                var sortedList = Profesori.OrderByDescending(p => p.Zvanje).ToList();
+                Profesori.Clear();
+                foreach (var profesor in sortedList)
+                {
+                    Profesori.Add(profesor);
+                }
+                zvanjeOpadajuce = false;
+            }
+        }
+        private void DataGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            // Sprečavamo automatsko sortiranje koje pruža DataGrid
+            e.Handled = true;
+            SortBy();
+           
+        }
+
+
+
 
     }
 }

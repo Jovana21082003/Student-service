@@ -236,11 +236,11 @@
 
             <MenuItem Header="Profesor"  Click="Profesor_Clicked">
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
-                AutoGenerateColumns="False"
+                AutoGenerateColumns="False" 
                 x:Name="PreofesoriDataGrid"
                 ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
                 SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
-                SelectionMode="Single" IsReadOnly="True">
+                SelectionMode="Single" IsReadOnly="True"  Sorting="DataGrid_Sorting">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader">
                             <Setter Property="Background">
@@ -280,7 +280,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIme_Click"/>
+                                    </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -290,7 +293,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Prezime profesora" Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconPrezime_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -302,7 +308,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Email profesora" Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconEmail_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconEmail_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -313,7 +322,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Zvanje profesora " Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconZvanje_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconZvanje_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>

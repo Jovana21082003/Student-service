@@ -1,2 +1,4 @@
-0|dajijd|jdiji|01.01.0001. 00:00:00|1111111111|jkdo@gm.ac|2|11111111111|dkoko|10
+0|dajijd|Aleksic|01.01.0001. 00:00:00|1111111111|jkdo@gm.ac|2|11111111111|dkoko|10
 1|jovana|vlaskalic|01.01.0001. 00:00:00|111111111|jova@gm.com|5|111111111|profa|12
+2|marko|markovic|01.01.0001. 00:00:00|11111111|markic@gmail.com|6|1111111111|asistent|5
+3|Ana|Vladisavljevic|01.01.0001. 00:00:00|1111111|jako@gmail.com|7|11111111111|profa|4

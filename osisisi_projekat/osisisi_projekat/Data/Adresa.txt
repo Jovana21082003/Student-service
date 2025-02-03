@@ -2,3 +2,5 @@
 3|dkok|110|dko|kdo
 4|Blok Vasilija Koprivice|223a|Vrbas|Srbija
 5|bvk|1a|ns|srb
+6|Partizanska|11|NS|SRB
+7|jj|11|vs|srb
