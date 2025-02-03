@@ -1,0 +1,3 @@
+0|1234|Analiza 1|LETNJI|Nebojsa Ralevic|PRVA|8
+1|11111|Fizika|LETNJI|Ljuba Lako|PRVA|9
+2|13323|OSISI|LETNJI|Zeljko Vukovic|TRECA|8

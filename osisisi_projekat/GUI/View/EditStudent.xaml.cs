@@ -45,7 +45,7 @@ namespace GUI.View
             this.adressController = adressController;
             this.indeksController = indeksController;
             this.studentsController = studentsController;
-            this.Student = new StudentDTO(); // Initialize Profesor
+            this.Student = new StudentDTO(); 
             CopyProperties(studentDTO, this.Student);
            
             studentsDTO = studentDTO;
@@ -84,6 +84,24 @@ namespace GUI.View
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
                 property.SetValue(to, property.GetValue(from, null), null);
         }
+
+        private void Nepolozeni_Click(object sender, RoutedEventArgs e)
+        {
+            // Toggle the visibility of the buttons stack panel
+            if (buttonsStackPanel.Visibility == Visibility.Collapsed)
+            {
+                buttonsStackPanel.Visibility = Visibility.Visible;
+            }
+            
+        }
+
+        private void Dodaj_Click(object sender, RoutedEventArgs e)
+        {
+            
+            AddStudentNaPredmet addWindow = new AddStudentNaPredmet();
+            addWindow.Show(); 
+        }
+
     }
 }
 
