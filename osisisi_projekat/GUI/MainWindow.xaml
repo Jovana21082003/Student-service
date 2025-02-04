@@ -134,7 +134,7 @@
               x:Name="PredmetiDataGrid"
               ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
               SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
-              SelectionMode="Single" IsReadOnly="True">
+              SelectionMode="Single" IsReadOnly="True"  Sorting="DataGrid_Sorting">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader">
                             <Setter Property="Background">
@@ -174,7 +174,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Naziv predmeta " Margin="0,0,6,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconNaziv_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconNaziv_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -184,7 +187,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Sifra predmeta " Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSifra_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSifra_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -195,8 +201,11 @@
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Broj ESPB poena " Margin="0,0,5,0" />
-                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
-                                </StackPanel>
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconESPB_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconESPB_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
@@ -215,7 +224,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Semestar slusanja" Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                         <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSemestar_Click"/>
+                                         <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSemestar_Click"/>
+                                    </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
@@ -225,7 +237,10 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Godina slusanja" Margin="0,0,5,0" />
-                                        <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconGodina_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>

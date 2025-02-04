@@ -722,6 +722,86 @@ namespace GUI
             }
         }
 
+        //SORITRANJE
+        bool nazivRastuce = false;
+        private void SortAscendingIconNaziv_Click(object sender, MouseButtonEventArgs e)
+        {
+            nazivRastuce = true;
+            SortBy();
+
+        }
+
+
+        bool nazivOpadajuce = false;
+        private void SortDescendingIconNaziv_Click(object sender, MouseButtonEventArgs e)
+        {
+            nazivOpadajuce = true;
+            SortBy();
+        }
+
+        bool ESPBRastuci = false;
+        private void SortAscendingIconESPB_Click(object sender, MouseButtonEventArgs e)
+        {
+            ESPBRastuci = true;
+            SortBy();
+
+        }
+
+        bool ESPBOpadajuci = false;
+        private void SortDescendingIconESPB_Click(object sender, MouseButtonEventArgs e)
+        {
+            ESPBOpadajuci = true;
+            SortBy();
+        }
+
+
+        bool sifraRastuca = false;
+        private void SortAscendingIconSifra_Click(object sender, MouseButtonEventArgs e)
+        {
+            sifraRastuca = true;
+            SortBy();
+
+        }
+
+        bool sifraOpadajuca = false;
+        private void SortDescendingIconSifra_Click(object sender, MouseButtonEventArgs e)
+        {
+            sifraOpadajuca = true;
+            SortBy();
+        }
+
+        bool godinaRastuca = false;
+        private void SortAscendingIconGodina_Click(object sender, MouseButtonEventArgs e)
+        {
+            godinaRastuca = true;
+            SortBy();
+
+        }
+
+
+        bool godinaOpadajuca = false;
+        private void SortDescendingIconGodina_Click(object sender, MouseButtonEventArgs e)
+        {
+            godinaOpadajuca = true;
+            SortBy();
+        }
+
+
+        bool semestarRastuci = false;
+        private void SortAscendingIconSemestar_Click(object sender, MouseButtonEventArgs e)
+        {
+            semestarRastuci = true;
+            SortBy();
+
+        }
+
+
+        bool semestarOpadajuci = false;
+        private void SortDescendingIconSemestar_Click(object sender, MouseButtonEventArgs e)
+        {
+            semestarOpadajuci = true;
+            SortBy();
+        }
         bool imeRastuce = false;
         private void SortAscendingIconIme_Click(object sender, MouseButtonEventArgs e)
         {
@@ -785,6 +865,121 @@ namespace GUI
         }
         private void SortBy()
         {
+            if (nazivRastuce)
+            {
+
+                var sortedList = Predmeti.OrderBy(p => p.NazivPredmeta).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                nazivRastuce = false;
+            }
+
+            if (nazivOpadajuce)
+            {
+                var sortedList = Predmeti.OrderByDescending(p => p.NazivPredmeta).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                nazivOpadajuce = false;
+            }
+
+            if (ESPBRastuci)
+            {
+
+                var sortedList = Predmeti.OrderBy(p => p.BrEspb).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                ESPBRastuci = false;
+            }
+
+            if (ESPBOpadajuci)
+            {
+                var sortedList = Predmeti.OrderByDescending(p => p.BrEspb).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                ESPBOpadajuci = false;
+            }
+
+            if (sifraRastuca)
+            {
+
+                var sortedList = Predmeti.OrderBy(p => p.PredmetID).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                sifraRastuca = false;
+            }
+
+            if (sifraOpadajuca)
+            {
+                var sortedList = Predmeti.OrderByDescending(p => p.PredmetID).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                sifraOpadajuca = false;
+            }
+
+
+            if (godinaRastuca)
+            {
+
+                var sortedList = Predmeti.OrderBy(p => p.GodinaStudiranja).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                godinaRastuca = false;
+            }
+
+            if (godinaOpadajuca)
+            {
+                var sortedList = Predmeti.OrderByDescending(p => p.GodinaStudiranja).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                godinaOpadajuca = false;
+            }
+
+            if (semestarRastuci)
+            {
+
+                var sortedList = Predmeti.OrderByDescending(p => p.SemestarStudija).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                semestarRastuci = false;
+            }
+
+            if (semestarOpadajuci)
+            {
+                var sortedList = Predmeti.OrderBy(p => p.SemestarStudija).ToList();
+                Predmeti.Clear();
+                foreach (var predmet in sortedList)
+                {
+                    Predmeti.Add(predmet);
+                }
+                semestarOpadajuci = false;
+            }
             if (imeRastuce)
             {
 
