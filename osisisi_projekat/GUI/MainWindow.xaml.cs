@@ -54,6 +54,8 @@ namespace GUI
         public ProfesorDTO SelectedProfesor { get; set; }
         private ProfesorController professorsController { get; set; }
 
+        public ICollectionView ProfesorCollectionView { get; set; }
+        public ICollectionView PredmetCollectionView { get; set; }
         public MainWindow()
         {
 
@@ -76,7 +78,13 @@ namespace GUI
             Predmeti = new ObservableCollection<PredmetDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Katedre = new ObservableCollection<KatedraDTO>();
-            Indeksi = new ObservableCollection<IndeksDTO>();    
+            Indeksi = new ObservableCollection<IndeksDTO>();
+
+            ProfesorCollectionView = CollectionViewSource.GetDefaultView(Profesori);
+            ProfesoriDataGrid.ItemsSource = ProfesorCollectionView;
+
+            PredmetCollectionView = CollectionViewSource.GetDefaultView(Predmeti);
+            PredmetiDataGrid.ItemsSource = PredmetCollectionView;
 
             adressaController = new AdresaController();
             professorsController = new ProfesorController();
@@ -123,10 +131,8 @@ namespace GUI
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
-
-            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
-            
-            
+            Profesori.Clear();
+            foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));   
         }
 
         // File NEW
@@ -333,10 +339,6 @@ namespace GUI
                 isEditIconClicked = false;
 
             }
-
-
-
-
         }
 
         private void EditProfesor()
@@ -868,207 +870,130 @@ namespace GUI
             if (nazivRastuce)
             {
 
-                var sortedList = Predmeti.OrderBy(p => p.NazivPredmeta).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("NazivPredmeta", ListSortDirection.Ascending));
                 nazivRastuce = false;
             }
 
             if (nazivOpadajuce)
             {
-                var sortedList = Predmeti.OrderByDescending(p => p.NazivPredmeta).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("NazivPredmeta", ListSortDirection.Descending));
                 nazivOpadajuce = false;
             }
 
             if (ESPBRastuci)
             {
-
-                var sortedList = Predmeti.OrderBy(p => p.BrEspb).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("BrEspb", ListSortDirection.Ascending));
                 ESPBRastuci = false;
             }
 
             if (ESPBOpadajuci)
             {
-                var sortedList = Predmeti.OrderByDescending(p => p.BrEspb).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("BrEspb", ListSortDirection.Descending));
                 ESPBOpadajuci = false;
             }
 
             if (sifraRastuca)
             {
-
-                var sortedList = Predmeti.OrderBy(p => p.PredmetID).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("PredmetID", ListSortDirection.Ascending));
                 sifraRastuca = false;
             }
 
             if (sifraOpadajuca)
             {
-                var sortedList = Predmeti.OrderByDescending(p => p.PredmetID).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("PredmetID", ListSortDirection.Descending));
                 sifraOpadajuca = false;
             }
 
 
             if (godinaRastuca)
             {
-
-                var sortedList = Predmeti.OrderBy(p => p.GodinaStudiranja).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("GodinaStudiranja", ListSortDirection.Ascending));
                 godinaRastuca = false;
             }
 
             if (godinaOpadajuca)
             {
-                var sortedList = Predmeti.OrderByDescending(p => p.GodinaStudiranja).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("GodinaStudiranja", ListSortDirection.Descending));
                 godinaOpadajuca = false;
             }
 
             if (semestarRastuci)
             {
-
-                var sortedList = Predmeti.OrderByDescending(p => p.SemestarStudija).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("SemestarStudija", ListSortDirection.Ascending));
                 semestarRastuci = false;
             }
 
             if (semestarOpadajuci)
             {
-                var sortedList = Predmeti.OrderBy(p => p.SemestarStudija).ToList();
-                Predmeti.Clear();
-                foreach (var predmet in sortedList)
-                {
-                    Predmeti.Add(predmet);
-                }
+                PredmetCollectionView.SortDescriptions.Clear();
+                PredmetCollectionView.SortDescriptions.Add(new SortDescription("SemestarStudija", ListSortDirection.Descending));
                 semestarOpadajuci = false;
             }
             if (imeRastuce)
             {
-
-                var sortedList = Profesori.OrderBy(p => p.Ime).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Ime", ListSortDirection.Ascending));
                 imeRastuce = false;
             }
-            
-            if(imeOpadajuce)
+
+            if (imeOpadajuce)
             {
-                var sortedList = Profesori.OrderByDescending(p => p.Ime).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Ime", ListSortDirection.Descending));
                 imeOpadajuce = false;
             }
 
+
             if (prezimeRastuce)
             {
-
-                var sortedList = Profesori.OrderBy(p => p.Prezime).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Prezime", ListSortDirection.Ascending));
                 prezimeRastuce = false;
+
             }
 
             if (prezimeOpadajuce)
             {
-                var sortedList = Profesori.OrderByDescending(p => p.Prezime).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Prezime", ListSortDirection.Descending));
                 prezimeOpadajuce = false;
             }
 
             if (emailRastuci)
-            {
-
-                var sortedList = Profesori.OrderBy(p => p.Email).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+            { 
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Email", ListSortDirection.Ascending));
                 emailRastuci = false;
             }
 
             if (emailOpadajuci)
             {
-                var sortedList = Profesori.OrderByDescending(p => p.Email).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Email", ListSortDirection.Descending));
                 emailOpadajuci = false;
             }
 
             if (zvanjeRastuce)
             {
 
-                var sortedList = Profesori.OrderBy(p => p.Zvanje).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Zvanje", ListSortDirection.Ascending));
                 zvanjeRastuce = false;
             }
 
             if (zvanjeOpadajuce)
             {
-                var sortedList = Profesori.OrderByDescending(p => p.Zvanje).ToList();
-                Profesori.Clear();
-                foreach (var profesor in sortedList)
-                {
-                    Profesori.Add(profesor);
-                }
+                ProfesorCollectionView.SortDescriptions.Clear();
+                ProfesorCollectionView.SortDescriptions.Add(new SortDescription("Zvanje", ListSortDirection.Descending));
                 zvanjeOpadajuce = false;
             }
         }
@@ -1088,38 +1013,55 @@ namespace GUI
             string searchText = SearchTextBox.Text.ToLower(); //pretraga je nezavisna od malih/velikih slova
             var words = searchText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); //splitovanje unetog stringa
 
+            ProfesoriDataGrid.ItemsSource = ProfesorCollectionView;
+
             if (isProfesorClicked)
             {
                 if (string.IsNullOrWhiteSpace(searchText))
                 {
-                    PreofesoriDataGrid.ItemsSource = Profesori;
-                    return;
+                    // Ako je pretraga prazna, prikazuje sve profesore
+                    ProfesorCollectionView.Filter = null; // brišemo sve filtere
                 }
 
-                if (words.Length == 1)
+
+                // Ako imamo samo jednu reč, tražimo je u prezimenu
+                else if (words.Length == 1)
                 {
-                    // Ako ima samo jedna reč, tražimo da bude u prezimenu
-                    var filteredProfesori = Profesori.Where(p =>
-                        p.Prezime.ToLower().Contains(words[0])
-                    ).ToList();
 
-                    // Ažuriraj DataGrid sa filtriranim podacima
-                    PreofesoriDataGrid.ItemsSource = filteredProfesori;
+                    ProfesorCollectionView.Filter = item =>
+                    {
+                        var profesor = item as ProfesorDTO;
+
+                        // Ako je profesor validan, proveravamo da li ime počinje sa 'A'
+                        if (profesor != null)
+                        {
+                            return profesor.Prezime.ToLower().Contains(words[0]);
+                        }
+
+                        return false;
+                    };
                 }
-                
-                if (words.Length == 2)
+                else if (words.Length == 2)
                 {
-                    // Ako su dve reči, prva u prezimenu, druga u imenu
-                    var filteredProfesori = Profesori.Where(p =>
-                        p.Prezime.ToLower().Contains(words[0]) &&
-                        p.Ime.ToLower().Contains(words[1])
-                    ).ToList();
+                    ProfesorCollectionView.Filter = item =>
+                    {
+                        var profesor = item as ProfesorDTO;
 
-                    // Ažuriraj DataGrid sa filtriranim podacima
-                    PreofesoriDataGrid.ItemsSource = filteredProfesori;
+                        // Ako je profesor validan, proveravamo da li ime počinje sa 'A'
+                        if (profesor != null)
+                        {
+                            return profesor.Prezime.ToLower().Contains(words[0]) && profesor.Ime.ToLower().Contains(words[1]);
+                        }
+
+                        return false;
+                    };
                 }
-                
+                else
+                {
+                    MessageBox.Show("Pretraga profesora može da bude samo za jednu ili dve reči.");
+                }
 
+                ProfesorCollectionView.Refresh();
                 isProfesorClicked = false;
 
             }
@@ -1128,35 +1070,50 @@ namespace GUI
             {
                 if (string.IsNullOrWhiteSpace(searchText))
                 {
-                    PredmetiDataGrid.ItemsSource = Predmeti;
-                    return;
+                    PredmetCollectionView.Filter = null;
                 }
 
-                if (words.Length == 1)
-                {
-                    // Ako ima samo jedna reč, tražimo da bude u nazivu predmeta
-                    var filteredPredmeti = Predmeti.Where(p =>
-                        p.NazivPredmeta.ToLower().Contains(words[0])
-                    ).ToList();
+               else if (words.Length == 1)
+                { 
+                    PredmetCollectionView.Filter = item =>
+                    {
+                        var p = item as PredmetDTO;
 
-                    // Ažuriraj DataGrid sa filtriranim podacima
-                    PredmetiDataGrid.ItemsSource = filteredPredmeti;
-                }
-                
-                if (words.Length == 2)
-                {
-                    // Ako su dve reči, prva u prezimenu, druga u imenu
-                    var filteredPredmeti = Predmeti.Where(p =>
-                        p.NazivPredmeta.ToLower().Contains(words[0]) &&
-                        p.PredmetID.ToLower().Contains(words[1])
-                    ).ToList();
+                        // Ako je profesor validan, proveravamo da li ime počinje sa 'A'
+                        if (p != null)
+                        {
+                            return p.NazivPredmeta.ToLower().Contains(words[0]);
+                        }
 
-                    // Ažuriraj DataGrid sa filtriranim podacima
-                    PredmetiDataGrid.ItemsSource = filteredPredmeti;
+                        return false;
+                    };
                 }
                 
+                else if (words.Length == 2)
+                { 
+                    PredmetCollectionView.Filter = item =>
+                    {
+                        var p = item as PredmetDTO;
+
+                        // Ako je profesor validan, proveravamo da li ime počinje sa 'A'
+                        if (p != null)
+                        {
+                            return p.NazivPredmeta.ToLower().Contains(words[0]) && p.PredmetID.ToLower().Contains(words[1]);
+                        }
+
+                        return false;
+                    };
+
+                }
+                else
+                {
+                    MessageBox.Show("Pretraga predmeta može da bude samo za jednu ili dve reči.");
+                }
+
+                PredmetCollectionView.Refresh();
                 isPredmetClicked = false;
             }
+        
         }
 
 
