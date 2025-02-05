@@ -1081,6 +1081,86 @@ namespace GUI
         }
 
 
+        //PRETRAGA 
+
+        private void SearchIcon_Click(object sender, MouseButtonEventArgs e)
+        {
+            string searchText = SearchTextBox.Text.ToLower(); //pretraga je nezavisna od malih/velikih slova
+            var words = searchText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); //splitovanje unetog stringa
+
+            if (isProfesorClicked)
+            {
+                if (string.IsNullOrWhiteSpace(searchText))
+                {
+                    PreofesoriDataGrid.ItemsSource = Profesori;
+                    return;
+                }
+
+                if (words.Length == 1)
+                {
+                    // Ako ima samo jedna reč, tražimo da bude u prezimenu
+                    var filteredProfesori = Profesori.Where(p =>
+                        p.Prezime.ToLower().Contains(words[0])
+                    ).ToList();
+
+                    // Ažuriraj DataGrid sa filtriranim podacima
+                    PreofesoriDataGrid.ItemsSource = filteredProfesori;
+                }
+                
+                if (words.Length == 2)
+                {
+                    // Ako su dve reči, prva u prezimenu, druga u imenu
+                    var filteredProfesori = Profesori.Where(p =>
+                        p.Prezime.ToLower().Contains(words[0]) &&
+                        p.Ime.ToLower().Contains(words[1])
+                    ).ToList();
+
+                    // Ažuriraj DataGrid sa filtriranim podacima
+                    PreofesoriDataGrid.ItemsSource = filteredProfesori;
+                }
+                
+
+                isProfesorClicked = false;
+
+            }
+
+            if (isPredmetClicked)
+            {
+                if (string.IsNullOrWhiteSpace(searchText))
+                {
+                    PredmetiDataGrid.ItemsSource = Predmeti;
+                    return;
+                }
+
+                if (words.Length == 1)
+                {
+                    // Ako ima samo jedna reč, tražimo da bude u nazivu predmeta
+                    var filteredPredmeti = Predmeti.Where(p =>
+                        p.NazivPredmeta.ToLower().Contains(words[0])
+                    ).ToList();
+
+                    // Ažuriraj DataGrid sa filtriranim podacima
+                    PredmetiDataGrid.ItemsSource = filteredPredmeti;
+                }
+                
+                if (words.Length == 2)
+                {
+                    // Ako su dve reči, prva u prezimenu, druga u imenu
+                    var filteredPredmeti = Predmeti.Where(p =>
+                        p.NazivPredmeta.ToLower().Contains(words[0]) &&
+                        p.PredmetID.ToLower().Contains(words[1])
+                    ).ToList();
+
+                    // Ažuriraj DataGrid sa filtriranim podacima
+                    PredmetiDataGrid.ItemsSource = filteredPredmeti;
+                }
+                
+                isPredmetClicked = false;
+            }
+        }
+
+
+
 
 
     }

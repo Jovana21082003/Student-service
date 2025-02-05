@@ -114,8 +114,8 @@
 
                     <StackPanel  Orientation="Horizontal">
                         <TextBlock Width="730" Margin="20,0,20,0"/>
-                        <TextBox Width="150" Height="20"  VerticalAlignment="Center" ToolTip="Search" />
-                        <Image Source="/Ikone/search_4398568.ico" Width="20" Height="20"/>
+                        <TextBox Name="SearchTextBox" Width="150" Height="20" VerticalAlignment="Center" ToolTip="Search"/>
+                        <Image Source="/Ikone/search_4398568.ico" Width="20" Height="20" MouseDown="SearchIcon_Click"/>
                     </StackPanel>
                     
                     
