@@ -129,6 +129,7 @@
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
             <MenuItem Header="Predmet" Padding="0" Margin="0" Click="Predmet_Clicked">
+              <StackPanel>
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
               x:Name="PredmetiDataGrid"
@@ -247,9 +248,47 @@
                         </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="PreviousPageButton" Content="Prethodna stranica" Width="150" Click="PreviousPagePredmet_Click" Margin="10">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button x:Name="NextPageButton" Content="Sledeća stranica" Width="150" Click="NextPagePredmet_Click" Margin="10">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+                </StackPanel>
             </MenuItem>
 
             <MenuItem Header="Profesor"  Click="Profesor_Clicked">
+                <StackPanel>
                 <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                 AutoGenerateColumns="False" 
                 x:Name="ProfesoriDataGrid"
@@ -348,6 +387,44 @@
 
                     </DataGrid.Columns>
                 </DataGrid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="PreviousPageButton1" Content="Prethodna stranica" Width="150" Click="PreviousPage_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="NextPageButton1" Content="Sledeća stranica" Width="150" Click="NextPage_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
             </MenuItem>
 
 
