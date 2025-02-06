@@ -55,9 +55,6 @@ namespace GUI
         public ProfesorDTO SelectedProfesor { get; set; }
         private ProfesorController professorsController { get; set; }
 
-        public ICollectionView ProfesorCollectionView { get; set; }
-        public ICollectionView PredmetCollectionView { get; set; }
-
         private List<ProfesorDTO> filteredProfesori = new List<ProfesorDTO>();
         private List<PredmetDTO> filteredPredmeti = new List<PredmetDTO>();
         public MainWindow()
@@ -83,12 +80,6 @@ namespace GUI
             Studenti = new ObservableCollection<StudentDTO>();
             Katedre = new ObservableCollection<KatedraDTO>();
             Indeksi = new ObservableCollection<IndeksDTO>();
-
-            ProfesorCollectionView = CollectionViewSource.GetDefaultView(Profesori);
-            ProfesoriDataGrid.ItemsSource = ProfesorCollectionView;
-
-            PredmetCollectionView = CollectionViewSource.GetDefaultView(Predmeti);
-            PredmetiDataGrid.ItemsSource = PredmetCollectionView;
 
             adressaController = new AdresaController();
             professorsController = new ProfesorController();
@@ -1151,7 +1142,6 @@ namespace GUI
                     MessageBox.Show("Pretraga profesora može da bude samo za jednu ili dve reči.");
                 }
 
-                ProfesorCollectionView.Refresh();
                 currentPageProfesor = 1;
                 isProfesorClicked = false;
                 
