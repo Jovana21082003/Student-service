@@ -49,6 +49,11 @@ namespace GUI.DTO
             }
         }
 
+        public string ImePrezime
+        {
+            get { return Ime + " " + Prezime; }
+        }
+
         private DateTime datumRodjenja;
         public DateTime DatumRodjenja
         {

@@ -38,9 +38,9 @@ namespace GUI.View
 
         public EditPredmet(PredmetController subjectsController, PredmetDTO predmetDTO)
         {
-            InitializeComponent(); // Always call InitializeComponent first
+            InitializeComponent(); 
             this.subjectsController = subjectsController;
-            this.Predmet = new PredmetDTO(); // Initialize Predmet
+            this.Predmet = new PredmetDTO();
             CopyProperties(predmetDTO, this.Predmet);
             subjectDTO = predmetDTO;
             DataContext = this;
@@ -67,7 +67,7 @@ namespace GUI.View
             this.Close();
         }
 
-        // not a deep copy, not a full fix
+        
         private static void CopyProperties<T>(T from, T to)
         {
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))

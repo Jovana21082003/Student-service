@@ -22,6 +22,7 @@ using GUI.DTO;
 using System.Collections.ObjectModel;
 using GUI.View;
 using System.Drawing.Printing;
+using System.Diagnostics;
 
 namespace GUI
 {
@@ -126,7 +127,14 @@ namespace GUI
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
 
             Predmeti.Clear();
-            foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
+            foreach (Predmet p in subjectsController.GetAllPredmeti())
+            {
+                Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
+                p.setNastavnik(profa);
+                Debug.WriteLine($"profesor: {p.getNastavnik().Ime} {p.getNastavnik().Prezime}");
+                Predmeti.Add(new PredmetDTO(p));
+
+            }
             filteredPredmeti = Predmeti.ToList();
             UpdatePredmetDataGrid();
 

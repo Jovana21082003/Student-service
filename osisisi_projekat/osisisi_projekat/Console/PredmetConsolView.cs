@@ -65,6 +65,7 @@ namespace osisisi_projekat.Console
             foreach (Predmet v in predmeti)
             {
                 System.Console.WriteLine(v);
+              
             }
         }
 
@@ -93,8 +94,8 @@ namespace osisisi_projekat.Console
             }
             else semestar1 = (Semestar)1;
 
-            System.Console.WriteLine("Unos imena i prezimena profesora");
-            string profesor = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unosite id od profesora");
+            int profesor = ClonsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unos godine studiranja");
             GodinaStudiranja godina = ClonsoleViewUtils.SafeGodina();

@@ -9,6 +9,7 @@ using osisisi_projekat.Model;
 using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Diagnostics;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace GUI.DTO
 {
@@ -69,22 +70,21 @@ namespace GUI.DTO
         }
 
         //PROVERITI
-        private string nastavnik;
-        public string Nastavnik
+        private Profesor nastavnik;
+        public Profesor getProfesor()
         {
-            get
-            {
-                return nastavnik;
-            }
-            set
-            {
-                if (value != nastavnik)
-                {
-                    nastavnik = value;
-                    OnPropertyChanged("Nastavnik");
-                }
-            }
+            return nastavnik;
         }
+        public void setProfesor(Profesor a)
+        {
+            nastavnik = a;
+        }
+
+        public string FullName
+        {
+            get { return nastavnik.Ime + " " + nastavnik.Prezime; }
+        }
+
 
         private GodinaStudiranja godinaStudiranja;
 
@@ -144,7 +144,7 @@ namespace GUI.DTO
 
         public PredmetDTO()
         {
-
+            nastavnik = new Profesor();
         }
 
         public PredmetDTO(Predmet p)
@@ -152,7 +152,7 @@ namespace GUI.DTO
             Id = p.Id;
             predmetID = p.PredmetID;
             nazivPredmeta = p.NazivPredmeta;
-            nastavnik = p.Profesor;
+            setProfesor(p.getNastavnik());
             semestar = p.Semestar1;
             brEspb = p.BrESPB;
             godinaStudiranja = p.GodStud;
@@ -164,7 +164,6 @@ namespace GUI.DTO
         public string Error => null;
         private Regex _NazivPredmetaRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
         private Regex _SifraPredmetaRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
-        private Regex _ProfesorPredmetaRegex = new Regex("[A-Za-z0-9]+ [A-Za-z0-9]+");
         public string this[string columnName]
         {
             get
@@ -189,16 +188,6 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije dobar. Pokusajte opet.";
                 }
-                else if (columnName == "Nastavnik")
-                {
-                    if (string.IsNullOrEmpty(Nastavnik))
-                        return "Unesite profesora koji predaje predmet.";
-
-                    Match match = _ProfesorPredmetaRegex.Match(Nastavnik);
-                    if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-                }
-                
                 else if (columnName == "BrEspb")
                 {
                     Console.WriteLine($"Validacija pokrenuta za svojstvo: {columnName}");
@@ -211,7 +200,7 @@ namespace GUI.DTO
             }
         }
 
-        private readonly string[] _validatedProperties = { "NazivPredmeta", "PredmetID", "Nastavnik", "SemestarStudija", "GodinaStudija", "BrEspb" };
+        private readonly string[] _validatedProperties = { "NazivPredmeta", "PredmetID", "SemestarStudija", "GodinaStudija", "BrEspb" };
 
         public bool IsValid
         {
@@ -229,7 +218,7 @@ namespace GUI.DTO
         
         public Predmet ToPredmet()
         {
-            return new Predmet(Id, predmetID, nazivPredmeta, semestar, nastavnik, godinaStudiranja, brEspb);
+            return new Predmet(Id, predmetID, nazivPredmeta, semestar, nastavnik.Id, godinaStudiranja, brEspb);
         }
 
 

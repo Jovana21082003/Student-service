@@ -210,7 +210,7 @@
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Profesor " Binding="{Binding Nastavnik}">
+                            <DataGridTextColumn Header="Profesor " Binding="{Binding FullName}">
                         <DataGridTextColumn.HeaderTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">

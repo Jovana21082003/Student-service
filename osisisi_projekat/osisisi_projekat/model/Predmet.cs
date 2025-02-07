@@ -42,13 +42,25 @@ namespace osisisi_projekat.Model
             set { _semestar = value; }
         }
 
-        //PROVERITI OVO ZA PROFERSORA, da li ovo ili objekat 
-        private string _profesor;
-        public String Profesor
+        private int _profesorId;
+        public int ProfesorId
         {
-            get { return _profesor; }
-            set { _profesor = value; }
+            get { return _profesorId; }
+            set { _profesorId = value; }
         }
+
+        private Profesor _profesorNaPredmetu;
+
+        public void setNastavnik(Profesor p)
+        {
+            _profesorNaPredmetu = p;
+        }
+
+        public Profesor getNastavnik()
+        {
+            return _profesorNaPredmetu;
+        }
+
         private GodinaStudiranja _godinaStudiranja;
 
         public GodinaStudiranja GodStud
@@ -88,13 +100,14 @@ namespace osisisi_projekat.Model
         }
 
 
-        public Predmet(String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE)
+        public Predmet(String predmetID, String naziv, Semestar s, int p, GodinaStudiranja gs, int brE)
         {
 
             _predmetID = predmetID;
             _nazivPredmeta = naziv;
             _semestar = s;
-            _profesor = p;
+            _profesorId = p;
+            _profesorNaPredmetu = new Profesor();
             _godinaStudiranja = gs;
             _brESPB = brE;
 
@@ -102,14 +115,16 @@ namespace osisisi_projekat.Model
             _spisakPolozenih = new List<Student>();
 
 
+
         }
-        public Predmet(int id, String predmetID, String naziv, Semestar s, String p, GodinaStudiranja gs, int brE)
+        public Predmet(int id, String predmetID, String naziv, Semestar s, int p, GodinaStudiranja gs, int brE)
         {
             Id = id;
             _predmetID = predmetID;
             _nazivPredmeta = naziv;
             _semestar = s;
-            _profesor = p;
+            _profesorId = p;
+            _profesorNaPredmetu = new Profesor();
             _godinaStudiranja = gs;
             _brESPB = brE;
 
@@ -121,12 +136,12 @@ namespace osisisi_projekat.Model
 
         public Predmet()
         {
-
+            _profesorNaPredmetu = new Profesor();
         }
 
         public override string ToString()
         {
-            string _recenica ="Predmet je: "+" \n id je: "+Id+"\n predmet ID je: "+_predmetID+"\n naziv predmeta je: "+_nazivPredmeta+"\n profesor je: "+_profesor+
+            string _recenica ="Predmet je: "+" \n id je: "+Id+"\n predmet ID je: "+_predmetID+"\n naziv predmeta je: "+_nazivPredmeta+"\n"+
                 "\n broj ESPB poena je: "+_brESPB.ToString() + "\n semestar je: ";
             if (_semestar.ToString() == "LETNJI")
             {
@@ -160,12 +175,9 @@ namespace osisisi_projekat.Model
                 _predmetID,
                 _nazivPredmeta,
                 _semestar.ToString(),
-                _profesor,
+                _profesorId.ToString(),
                 _godinaStudiranja.ToString(),
                 _brESPB.ToString()
-
-
-
         };
             return csvValues;
         }
@@ -176,7 +188,7 @@ namespace osisisi_projekat.Model
             _predmetID = values[1];
             _nazivPredmeta = values[2];
             _semestar = (Semestar) Enum.Parse(typeof(Semestar),values[3]);
-            _profesor=values[4];
+            _profesorId= int.Parse(values[4]);
             _godinaStudiranja = (GodinaStudiranja)Enum.Parse(typeof(GodinaStudiranja), values[5]);
             _brESPB= int.Parse(values[6]);
 
