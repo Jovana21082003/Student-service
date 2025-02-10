@@ -12,7 +12,7 @@ namespace osisisi_projekat.Controller
 {
     public class PredmetController
     {
-        private readonly PredmetDAO _predmeti;
+        public readonly PredmetDAO _predmeti;
 
         public PredmetController()
         {

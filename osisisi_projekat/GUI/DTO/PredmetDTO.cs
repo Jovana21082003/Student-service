@@ -78,11 +78,33 @@ namespace GUI.DTO
         public void setProfesor(Profesor a)
         {
             nastavnik = a;
+            OnPropertyChanged("FullName");
         }
+
+        private string _fullName;
 
         public string FullName
         {
             get { return nastavnik.Ime + " " + nastavnik.Prezime; }
+            set
+            {
+                _fullName = nastavnik.Ime + " " + nastavnik.Prezime;
+                    OnPropertyChanged("FullName");
+                
+            }
+        }
+
+
+
+        public void SetFullName(string fullName)
+        {
+            var names = fullName.Split(' ');
+            if (names.Length == 2)
+            {
+                nastavnik.Ime = names[0];
+                nastavnik.Prezime = names[1];
+                OnPropertyChanged("FullName");
+            }
         }
 
 
@@ -153,6 +175,7 @@ namespace GUI.DTO
             predmetID = p.PredmetID;
             nazivPredmeta = p.NazivPredmeta;
             setProfesor(p.getNastavnik());
+            _fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
             semestar = p.Semestar1;
             brEspb = p.BrESPB;
             godinaStudiranja = p.GodStud;

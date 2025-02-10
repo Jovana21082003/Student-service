@@ -3,6 +3,7 @@ using osisisi_projekat.Controller;
 using osisisi_projekat.Model;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -15,6 +16,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace GUI.View
 {
@@ -24,6 +27,8 @@ namespace GUI.View
     public partial class EditPredmet : Window
     {
         private PredmetController subjectsController;
+
+        private ProfesorController professorsController;
         public PredmetDTO Predmet { get; set; }
 
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
@@ -36,22 +41,40 @@ namespace GUI.View
             InitializeComponent();
         }
 
-        public EditPredmet(PredmetController subjectsController, PredmetDTO predmetDTO)
+        public EditPredmet(PredmetController subjectsController, ProfesorController professorsController,PredmetDTO predmetDTO)
         {
-            InitializeComponent(); 
+           
+            this.professorsController = professorsController;
             this.subjectsController = subjectsController;
             this.Predmet = new PredmetDTO();
             CopyProperties(predmetDTO, this.Predmet);
+            string s = predmetDTO.getProfesor().Ime +" "+ predmetDTO.getProfesor().Prezime;
+         
+            this.Predmet.SetFullName(s);
             subjectDTO = predmetDTO;
             DataContext = this;
+    
+            InitializeComponent();
+            UpdateButtonState();
 
         }
-
+        private void UpdateButtonState()
+        {
+            if (Predmet.getProfesor() == null)
+            {
+                PlusButton.IsEnabled = true;
+                MinusButton.IsEnabled = false;
+            }
+            else
+            {
+                PlusButton.IsEnabled = false;
+                MinusButton.IsEnabled = true;
+            }
+        }
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Predmet.IsValid)
             {
-                System.Diagnostics.Debug.WriteLine("");
                 subjectsController.Update(Predmet.ToPredmet());
                 Close();
             }
@@ -73,6 +96,53 @@ namespace GUI.View
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
                 property.SetValue(to, property.GetValue(from, null), null);
         }
+
+        private void MinusButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Predmet.getProfesor() != null)
+            {
+                Predmet.setProfesor(null);
+                Predmet p = subjectsController._predmeti.GetPredmetById(Predmet.Id);
+                p.setNastavnik(null);
+                
+                UpdateButtonState();
+
+            }
+
+        }
+       
+        private void PlusButton_Click(object sender, RoutedEventArgs e) {
+
+            DodavanjeProfesoraNaPredmet window = new DodavanjeProfesoraNaPredmet();
+            window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
+            window.Owner = this;
+            window.Show();
+
+        }
+
+        private void ProfesorWindow_ProfesorSelected(ProfesorDTO selectedProfesor)
+        {
+            Predmet.setProfesor(selectedProfesor.ToProfesor());
+           
+        }
     }
+    public class BooleanToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value == null)
+                return Visibility.Collapsed;
+            else if (parameter != null && value.ToString() == parameter.ToString())
+                return Visibility.Visible;
+            else
+                return Visibility.Collapsed;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return null; // ne treba za ovu funkcionalnost
+        }
+    }
+
 }
 

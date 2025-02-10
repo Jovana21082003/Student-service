@@ -15,9 +15,16 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-       // private string id_katedra;
+        // private string id_katedra;
 
+        private string _fullName;
 
+        public string FullName
+        {
+
+            get { return _fullName; }
+            set { _fullName = value; }
+        }
         private String _brLicne;
 
         public string BrLicne {

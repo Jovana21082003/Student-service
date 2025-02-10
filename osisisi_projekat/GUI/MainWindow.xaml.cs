@@ -131,7 +131,6 @@ namespace GUI
             {
                 Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
                 p.setNastavnik(profa);
-                Debug.WriteLine($"profesor: {p.getNastavnik().Ime} {p.getNastavnik().Prezime}");
                 Predmeti.Add(new PredmetDTO(p));
 
             }
@@ -315,7 +314,15 @@ namespace GUI
         {
             if (isEditIconClicked && SelectedPredmet != null)
             {
-                EditPredmet editPredmet = new EditPredmet(subjectsController, SelectedPredmet);
+                int broj = SelectedPredmet.Id;
+                Predmet p = subjectsController._predmeti.GetPredmetById(broj);
+                Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
+                SelectedPredmet.setProfesor(profa);
+                SelectedPredmet.getProfesor().Ime = profa.Ime;
+                SelectedPredmet.getProfesor().Prezime = profa.Prezime;
+                string s = profa.Ime + " " + profa.Prezime;
+                SelectedPredmet.SetFullName(s);
+                EditPredmet editPredmet = new EditPredmet(subjectsController, professorsController, SelectedPredmet);
                 editPredmet.Show();
                 Update();
                 isEditIconClicked = false;
@@ -601,8 +608,11 @@ namespace GUI
             }//EDITOVANJE
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.E && SelectedPredmet != null)
             {
-                //moras izmeniti 
-                EditPredmet editPredmet = new EditPredmet(subjectsController, SelectedPredmet);
+                int broj = SelectedPredmet.Id;
+                Predmet p = subjectsController._predmeti.GetPredmetById(broj);
+                Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
+                SelectedPredmet.setProfesor(profa);
+                EditPredmet editPredmet = new EditPredmet(subjectsController, professorsController, SelectedPredmet);
                 editPredmet.Show();
                 Update();
                 isEditIconClicked = false;

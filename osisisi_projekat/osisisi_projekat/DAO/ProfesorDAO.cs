@@ -88,6 +88,7 @@ namespace osisisi_projekat.DAO
             oldProfesor.Id = p.Id;
             oldProfesor.Ime= p.Ime;
             oldProfesor.Prezime = p.Prezime;
+            oldProfesor.FullName = p.FullName;
             oldProfesor.DatumRodjenja = p.DatumRodjenja;
             oldProfesor.KontaktTelefon= p.KontaktTelefon;
             oldProfesor.Email = p.Email;

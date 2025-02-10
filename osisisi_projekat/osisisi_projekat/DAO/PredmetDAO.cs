@@ -42,7 +42,7 @@ using System.Linq;
             return p;
         }
 
-        private Predmet GetPredmetById(int id)
+        public Predmet GetPredmetById(int id)
         {
             return _predmeti.Find(v => v.Id == id);
         }

@@ -34,14 +34,13 @@ namespace GUI.View
         }
 
        public EditProfesor(ProfesorController professorsController, AdresaController adressController, ProfesorDTO profesorDTO) {
-            //InitializeComponent(); // Always call InitializeComponent first
             this.adressController = adressController;
             this.professorsController = professorsController;
-            this.Profesor = new ProfesorDTO(); // Initialize Profesor
+            this.Profesor = new ProfesorDTO(); 
             CopyProperties(profesorDTO, this.Profesor);
             teacherDTO = profesorDTO;
             DataContext = this;
-            InitializeComponent(); // Always call InitializeComponent first
+            InitializeComponent(); 
 
         }
 

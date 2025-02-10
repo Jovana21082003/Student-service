@@ -18,6 +18,18 @@
                            VerticalAlignment="Top"/>
             </StackPanel>
         </ControlTemplate>
+        <!-- Stil za dugmadi -->
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="1" />
+                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid>

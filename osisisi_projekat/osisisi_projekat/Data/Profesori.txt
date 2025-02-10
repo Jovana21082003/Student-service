@@ -1,2 +1,3 @@
-0|Jovana |Vlaskalic|21.08.2003. 00:00:00|111111111|jovana@gmail.com|8|12341111111|profa|12
 1|Teodora|Milicevic|01.01.0001. 00:00:00|1211111|a@gmail.com|9|123333333|pr|1
+2|Aleksandar|Kupusinac|01.01.0001. 00:00:00|1233333|aca.kupuscic@gmail.com|10|111111111|redovni profesor|16
+4|Aleksandra|Vlaskalic|01.01.0001. 00:00:00|11111111|joca@gmail.com|12|122222222|demonstartor|2
