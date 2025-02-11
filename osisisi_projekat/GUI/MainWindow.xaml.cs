@@ -58,6 +58,7 @@ namespace GUI
 
         private List<ProfesorDTO> filteredProfesori = new List<ProfesorDTO>();
         private List<PredmetDTO> filteredPredmeti = new List<PredmetDTO>();
+        private List<KatedraDTO> filteredKatedre = new List<KatedraDTO>();
         public MainWindow()
         {
 
@@ -125,7 +126,8 @@ namespace GUI
 
             Katedre.Clear();
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
-
+            filteredKatedre = Katedre.ToList();
+            UpdateKatedraDataGrid();
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti())
             {
@@ -1191,6 +1193,7 @@ namespace GUI
         //PAGINACIJA
         private int currentPageProfesor = 1;
         private int currentPagePredmet = 1;
+        private int currentPageKatedra = 1;
         private const int itemsPerPage = 2; // Broj stavki po stranici
         private void NextPage_Click(object sender, RoutedEventArgs e)
         {
@@ -1229,7 +1232,27 @@ namespace GUI
                 UpdatePredmetDataGrid();
             }
         }
-        private void UpdateProfesorDataGrid()
+
+        private void PreviousPageKatedra_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentPageKatedra > 1)
+            {
+                currentPageKatedra--;
+                UpdateKatedraDataGrid();
+            }
+        }
+
+        private void NextPageKatedra_Click(object sender, RoutedEventArgs e)
+        {
+            int totalPages = (int)Math.Ceiling((double)filteredKatedre.Count / itemsPerPage);
+            if (currentPageKatedra < totalPages)
+            {
+                currentPageKatedra++;
+                UpdateKatedraDataGrid();
+            }
+        }
+
+            private void UpdateProfesorDataGrid()
         {
             var paginatedData = filteredProfesori.Skip((currentPageProfesor - 1) * itemsPerPage).Take(itemsPerPage).ToList();
             ProfesoriDataGrid.ItemsSource = paginatedData;     
@@ -1239,6 +1262,12 @@ namespace GUI
         {
             var paginatedData = filteredPredmeti.Skip((currentPagePredmet - 1) * itemsPerPage).Take(itemsPerPage).ToList();
             PredmetiDataGrid.ItemsSource = paginatedData;
+        }
+
+        private void UpdateKatedraDataGrid() 
+        {
+            var paginatedData = filteredKatedre.Skip((currentPageKatedra - 1) * itemsPerPage).Take(itemsPerPage).ToList();
+            KatedreDataGrid.ItemsSource = paginatedData;
         }
 
 

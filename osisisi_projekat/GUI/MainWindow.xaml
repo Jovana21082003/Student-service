@@ -428,10 +428,11 @@
             </MenuItem>
 
 
-            
 
-                <MenuItem Header="Katedra" Click ="Katedra_Clicked">
-                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+
+            <MenuItem Header="Katedra" Click ="Katedra_Clicked">
+                
+                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
             AutoGenerateColumns="False"
            x:Name="KatedreDataGrid"
            ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
@@ -506,7 +507,46 @@
                         </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="PreviousPageButton2" Content="Prethodna stranica" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="NextPageButton2" Content="Sledeća stranica" Width="150" Click="NextPageKatedra_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    
+                </StackPanel>
             </MenuItem>
+
 
 
             <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">

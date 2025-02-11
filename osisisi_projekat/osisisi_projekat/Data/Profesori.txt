@@ -1,4 +1,4 @@
-1|Teodora|Milicevic|01.01.0001. 00:00:00|1211111|a@gmail.com|9|123333333|pr|1
+1|Teodora|Milicevic|01.01.0001. 00:00:00|1211111|a@gmail.com|9|123333333|profa|1
 2|Aleksandar|Kupusinac|01.01.0001. 00:00:00|1233333|aca.kupuscic@gmail.com|10|111111111|redovni profesor|16
 4|Jovana|Vlaskalic|01.01.0001. 00:00:00|11111111|joca@gmail.com|12|122222222|demonstartor|2
 5|Rade|Doroslovacki|01.01.0001. 00:00:00|0891111|rade@gmail.com|13|111111111|redovni profa|18
