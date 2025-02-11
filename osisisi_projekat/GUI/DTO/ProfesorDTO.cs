@@ -29,7 +29,6 @@ namespace GUI.DTO
                 {
                     ime = value;
                     OnPropertyChanged("Ime");
-                    OnPropertyChanged("FullName");
                 }
             }
         }
@@ -46,15 +45,11 @@ namespace GUI.DTO
                 {
                     prezime = value;
                     OnPropertyChanged("Prezime");
-                    OnPropertyChanged("FullName");
                 }
             }
         }
 
-        public string FullName
-        {
-            get { return Ime + " " + Prezime; }
-        }
+        
         public string ImePrezime
         {
             get { return Ime + " " + Prezime; }

@@ -318,10 +318,6 @@ namespace GUI
                 Predmet p = subjectsController._predmeti.GetPredmetById(broj);
                 Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
                 SelectedPredmet.setProfesor(profa);
-                SelectedPredmet.getProfesor().Ime = profa.Ime;
-                SelectedPredmet.getProfesor().Prezime = profa.Prezime;
-                string s = profa.Ime + " " + profa.Prezime;
-                SelectedPredmet.SetFullName(s);
                 EditPredmet editPredmet = new EditPredmet(subjectsController, professorsController, SelectedPredmet);
                 editPredmet.Show();
                 Update();
