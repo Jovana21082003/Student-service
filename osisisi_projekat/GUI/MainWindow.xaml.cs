@@ -1,4 +1,5 @@
 ﻿
+using System.IO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,8 @@ using System.Collections.ObjectModel;
 using GUI.View;
 using System.Drawing.Printing;
 using System.Diagnostics;
+using Newtonsoft.Json;
+
 
 namespace GUI
 {
@@ -180,6 +183,39 @@ namespace GUI
 
         }
 
+        private void DeleteIcon_Click(object sender, RoutedEventArgs e) { 
+            
+            isDeleteIconClicked = true;
+            DeletePredmet();
+            DeleteProfesor();
+            DeleteStudent();
+            DeleteKatedra();
+        
+        }
+
+        private void EditIcon_Click(object sender, RoutedEventArgs e) { 
+            
+            isEditIconClicked = true;
+            EditKatedra();
+            EditStudent();
+            EditPredmet();
+            EditProfesor();
+
+        }
+
+        private void AddIcon_Click(object sender, RoutedEventArgs e)
+        {
+            isAddIconClicked = true;
+            NewPredmet();
+            NewProfesor();
+            NewStudent();
+            NewKatedra();
+
+
+        }
+
+
+
         private bool isAddIconClicked = false;
         private void AddIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -245,35 +281,66 @@ namespace GUI
         }
 
 
-        private void NewStudent_Click(object sender, RoutedEventArgs e)
-        {
-            AddStudent addStudent = new AddStudent(studentsController);
-            addStudent.Show();
-            Update();
-        }
+        /*    private void NewStudent_Click(object sender, RoutedEventArgs e)
+            {
+                AddStudent addStudent = new AddStudent(studentsController);
+                addStudent.Show();
+                Update();
+            }
 
-        private void NewPredmet_Click(object sender, RoutedEventArgs e)
-        {
-            AddPredmet addPredmet = new AddPredmet(subjectsController);
-            addPredmet.Show();
-            Update();
-        }
+            private void NewPredmet_Click(object sender, RoutedEventArgs e)
+            {
+                AddPredmet addPredmet = new AddPredmet(subjectsController);
+                addPredmet.Show();
+                Update();
+            }
 
-        private void NewProfesor_Click(object sender, RoutedEventArgs e)
-        {
-            AddProfesor addProfesor = new AddProfesor(professorsController);
-            addProfesor.Show();
-            Update();
-            System.Diagnostics.Debug.WriteLine("POSLE UPDATE");
-        }
-        
-        private void NewKatedra_Click(object sender, RoutedEventArgs e)
-        {
+            private void NewProfesor_Click(object sender, RoutedEventArgs e)
+            {
+                AddProfesor addProfesor = new AddProfesor(professorsController);
+                addProfesor.Show();
+                Update();
+                System.Diagnostics.Debug.WriteLine("POSLE UPDATE");
+            }
 
-        }
+            private void NewKatedra_Click(object sender, RoutedEventArgs e)
+            {
+
+            }*/
         //FILE SAVE
+
+        public void SaveData()
+        {
+            try
+            {
+                var podaci = new
+                {
+                    Predmeti = Predmeti,
+                    Katedre = Katedre,
+                    Studenti = Studenti,
+                    Profesori = Profesori,
+                    Indeksi = Indeksi,
+                    Adrese = Adrese
+                };
+
+                // Serijalizacija u JSON format
+                string json = JsonConvert.SerializeObject(podaci, Formatting.Indented);
+
+                // Sačuvaj u fajl
+                File.WriteAllText("podaci.json", json);
+                MessageBox.Show("Podaci su uspešno sačuvani!", "Sačuvano", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Greška pri čuvanju: " + ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+
+
+            SaveData();
+
 
         }
         //FILE OPEN
@@ -388,7 +455,7 @@ namespace GUI
             }
 
         }
-
+        /*
         private void EditStudent_Click(object sender, RoutedEventArgs e)
         {
             EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
@@ -414,9 +481,56 @@ namespace GUI
 
         }
 
-        //EDIT DELETE
+        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPredmet == null)
+            {
+                MessageBox.Show("Odaberite predmet za brisanje");
+            }
+            else
+            {
+                subjectsController.Delete(SelectedPredmet.Id);
+            }
+        }
+        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedStudent == null)
+            {
+                MessageBox.Show("Odaberite studenta za brisanje");
+            }
+            else
+            {
+                studentsController.Delete(SelectedStudent.Id);
+            }
 
-       
+        }
+        private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedProfesor == null)
+            {
+                MessageBox.Show("Odaberite profesora za brisanje");
+            }
+            else
+            {
+                professorsController.Delete(SelectedProfesor.Id);
+            }
+        }
+
+        private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedKatedra == null)
+            {
+                MessageBox.Show("Odaberite katedru za brisanje");
+            }
+            else
+            {
+                katedraController.Delete(SelectedKatedra.Id);
+            }
+
+        }
+
+        */
+
         private bool isDeleteIconClicked = false;
         private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -427,7 +541,9 @@ namespace GUI
             DeleteKatedra();
         }
 
-        private void  DeletePredmet()
+     
+        
+        private void DeletePredmet()
         {
             if (isDeleteIconClicked && SelectedPredmet != null)
             {
@@ -447,18 +563,6 @@ namespace GUI
                 isDeleteIconClicked = false;
             }
         }
-        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedPredmet == null)
-            {
-                MessageBox.Show("Odaberite predmet za brisanje");
-            }
-            else
-            {
-                subjectsController.Delete(SelectedPredmet.Id);
-            }
-        }
-
         private void DeleteStudent()
         {
             if (isDeleteIconClicked && SelectedStudent != null)
@@ -481,18 +585,7 @@ namespace GUI
             }
         }
 
-        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
-            {
-                if (SelectedStudent == null)
-                {
-                    MessageBox.Show("Odaberite studenta za brisanje");
-                }
-                else
-                {
-                    studentsController.Delete(SelectedStudent.Id);
-                }
-
-            }
+       
 
         private void DeleteProfesor()
         {
@@ -537,30 +630,7 @@ namespace GUI
                 isDeleteIconClicked = false;
             }
         }
-        private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedProfesor == null)
-            {
-                MessageBox.Show("Odaberite profesora za brisanje");
-            }
-            else
-            {
-                professorsController.Delete(SelectedProfesor.Id);
-            }
-        }
-
-        private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedKatedra == null)
-            {
-                MessageBox.Show("Odaberite katedru za brisanje");
-            }
-            else
-            {
-                katedraController.Delete(SelectedKatedra.Id);
-            }
-
-        }
+      
 
         //HELP ABOUT
         private void About_Click(object sender, RoutedEventArgs e)
