@@ -1,0 +1,9 @@
+2|kdokd|10|dkok|okdo
+5|bvk|1a|ns|srb
+6|Partizanska|11|NS|SRB
+7|jj|11|vs|srb
+9|a|1|a|a
+10|Novo Naselje|11|NS|SRB
+12|bvk|22|vs|srb
+13|Rumenacka|11|ns|srb
+14|Dalmatinska|16a|Novi Sad|Srbija

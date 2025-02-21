@@ -19,7 +19,7 @@
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
             
                 <MenuItem Header="File">
-                <MenuItem Header="New" InputGestureText="Ctrl + N" MouseDown="AddIcon_MouseDown">
+                <MenuItem Header="New" InputGestureText="Ctrl + N" Click="AddIcon_Click">
                         <MenuItem.Icon>
                             <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
                         </MenuItem.Icon>
@@ -39,7 +39,7 @@
                         <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
                         <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
                     </MenuItem>
-                    <MenuItem Header="Close" Click="Close_Click" InputGestureText="Alt + F4">
+                    <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + C">
                         <MenuItem.Icon>
                             <Image Source="/Ikone/close.ico" Width="16" Height="18"/>
                         </MenuItem.Icon>
@@ -47,26 +47,18 @@
                 </MenuItem>
                 <MenuItem Header="Edit" >
 
-                    <MenuItem Header="Edit" InputGestureText="Ctrl + E">
+                    <MenuItem Header="Edit" InputGestureText="Ctrl + E" Click="EditIcon_Click">
                         <MenuItem.Icon>
                             <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="16"/>
                         </MenuItem.Icon>
 
-                        <MenuItem Header="Studenti" Click="EditStudent_Click" />
-                        <MenuItem Header="Predmeti" Click="EditPredmet_Click" />
-                        <MenuItem Header="Profesori" Click="EditProfesor_Click" />
-                        <MenuItem Header="Katedre" Click="EditKatedra_Click" />
+                   
                     </MenuItem>
-                    <MenuItem Header="Delete" InputGestureText="Del">
-                        <MenuItem.Icon>
-                            <Image Source="/Ikone/icons8-delete-50.ico" Width="16" Height="18"/>
-                        </MenuItem.Icon>
-
-                        <MenuItem Header="Studenti" Click="DeleteStudent_Click" />
-                        <MenuItem Header="Predmeti" Click="DeletePredmet_Click" />
-                        <MenuItem Header="Profesori" Click="DeleteProfesor_Click" />
-                        <MenuItem Header="Katedre" Click="DeleteKatedra_Click" />
-                    </MenuItem>
+                    <MenuItem Header="Delete" InputGestureText="Del" Click="DeleteIcon_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Ikone/icons8-delete-50.ico" Width="16" Height="18"/>
+                    </MenuItem.Icon>
+                </MenuItem>
                 </MenuItem>
                 <MenuItem Header="Help">
                     <MenuItem Header="About" Click="About_Click" InputGestureText="F1">
