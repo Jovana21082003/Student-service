@@ -57,6 +57,7 @@
     <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="DAO\AdresaDAO.cs" />
     <Compile Include="Model\Adresa.cs" />
+    <Compile Include="Model\StudentPredmet.cs" />
     <Compile Include="Model\Indeks.cs" />
     <Compile Include="Model\Katedra.cs" />
     <Compile Include="Model\OcenaNaIspitu.cs" />
