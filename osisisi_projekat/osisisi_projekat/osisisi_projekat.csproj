@@ -56,6 +56,7 @@
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="DAO\AdresaDAO.cs" />
+    <Compile Include="DAO\StudentPredmetDAO.cs" />
     <Compile Include="Model\Adresa.cs" />
     <Compile Include="Model\Indeks.cs" />
     <Compile Include="Model\Katedra.cs" />
@@ -64,6 +65,7 @@
     <Compile Include="Model\Predmet.cs" />
     <Compile Include="Model\Profesor.cs" />
     <Compile Include="Model\Student.cs" />
+    <Compile Include="Model\StudentPredmet.cs" />
     <Compile Include="Observer\IObserver.cs" />
     <Compile Include="Observer\Subject.cs" />
     <Compile Include="Program\Program.cs" />
