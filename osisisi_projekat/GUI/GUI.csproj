@@ -63,6 +63,7 @@
     <Compile Include="DTO\AdresaDTO.cs" />
     <Compile Include="DTO\IndeksDTO.cs" />
     <Compile Include="DTO\KatedraDTO.cs" />
+    <Compile Include="DTO\OcenaDTO.cs" />
     <Compile Include="View\AddKatedra.xaml.cs">
       <DependentUpon>AddKatedra.xaml</DependentUpon>
     </Compile>

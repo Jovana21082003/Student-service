@@ -14,9 +14,20 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-        public int StudentId { get; set; }
+        private int _studentId;
+        public int StudentId
+        {
+            get { return _studentId ; }
+            set { _studentId = value; }
+        }
 
-        public int PredmetId { get; set; }
+
+        private int _predmetId;
+        public int PredmetId
+        {
+            get { return _predmetId; ; }
+            set { _predmetId = value; }
+        }
 
         private int _ocena;
         public int Ocena
