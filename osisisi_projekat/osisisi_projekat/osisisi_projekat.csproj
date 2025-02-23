@@ -49,6 +49,7 @@
     <Compile Include="Controller\PredmetController.cs" />
     <Compile Include="Controller\ProfesorController.cs" />
     <Compile Include="Controller\StudentController.cs" />
+    <Compile Include="Controller\StudentPredmetController.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />
     <Compile Include="DAO\KatedraDAO.cs" />
     <Compile Include="DAO\OcenaDAO.cs" />
