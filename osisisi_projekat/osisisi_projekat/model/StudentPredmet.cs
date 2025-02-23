@@ -20,6 +20,12 @@ namespace osisisi_projekat.Model
 
         public StudentPredmet() { }
 
+        public StudentPredmet(int s, int p)
+        {
+            StudentId = s;
+            PredmetId = p;
+        }
+
         public StudentPredmet(int id, int s, int p)
         {
             Id = id;

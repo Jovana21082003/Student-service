@@ -16,6 +16,7 @@ namespace osisisi_projekat.DAO
 
         private readonly PredmetDAO _predmetDAO;
         private readonly StudentDao _studentDao;
+        private readonly OcenaDAO _ocenaDAO;
 
         public Subject _subject;
 
@@ -27,6 +28,7 @@ namespace osisisi_projekat.DAO
 
             _predmetDAO = new PredmetDAO();
             _studentDao = new StudentDao();
+            _ocenaDAO = new OcenaDAO();
             _subject = new Subject();
 
         }
@@ -147,7 +149,7 @@ namespace osisisi_projekat.DAO
         }
 
         //Situacija kada student polozi ispit
-        public void UkloniNepolozeni(Student s, Predmet p)
+        public void UkloniNepolozeni(Student s, Predmet p, int o, DateTime d)
         {
             StudentPredmet odnos = dobaviOdnos(s, p);
 
@@ -164,7 +166,7 @@ namespace osisisi_projekat.DAO
             List<Student> studenti = dobaviStudenteZaPredmet(p);
 
             //dodavanje novog spoja u OcenaNaIspitu
-
+            _ocenaDAO.polozio(s, p, o, d);
 
         }
 
