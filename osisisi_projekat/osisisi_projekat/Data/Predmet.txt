@@ -1,1 +1,3 @@
-0|E2134|Metode optimizacije|LETNJI|6|PRVA|12
+0|E2341|Metode optimizacije|LETNJI|0|TRECA|12
+1|e23141|Arhitektura racunara|LETNJI|0|PRVA|9
+2|12344|OISISI|LETNJI|0|TRECA|5

@@ -175,7 +175,9 @@ namespace GUI.DTO
             predmetID = p.PredmetID;
             nazivPredmeta = p.NazivPredmeta;
             setProfesor(p.getNastavnik());
-            _fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
+            
+             _fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
+            
             semestar = p.Semestar1;
             brEspb = p.BrESPB;
             godinaStudiranja = p.GodStud;

@@ -98,7 +98,7 @@ namespace GUI.View
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
             
-            AddStudentNaPredmet addWindow = new AddStudentNaPredmet();
+            AddStudentNaPredmet addWindow = new AddStudentNaPredmet(Student);
             addWindow.Show(); 
         }
 
