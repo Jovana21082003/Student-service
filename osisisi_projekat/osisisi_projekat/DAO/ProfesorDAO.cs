@@ -13,13 +13,15 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Profesor> _profesori;
         private readonly Storage<Profesor> _storage;
+        private readonly KatedraDAO _katedraDAO;
         public Subject ProfesorSubject;
 
 
         public ProfesorDAO()
         {
             _storage = new Storage<Profesor>("Profesori.txt");
-           _profesori = _storage.Load();
+            _profesori = _storage.Load();
+            _katedraDAO = new KatedraDAO();
             ProfesorSubject = new Subject();
         }
 
@@ -43,6 +45,8 @@ namespace osisisi_projekat.DAO
             _adrese = _storage_pom.Load();
             _adrese.Add(p.getAdresa());
             _storage_pom.Save(_adrese);
+
+            p.setKatedra(_katedraDAO.GetKatedraById(p.KatedraId));
 
             _storage.Save(_profesori);
             return p;
@@ -100,6 +104,8 @@ namespace osisisi_projekat.DAO
             oldProfesor.setAdresa(a);
             oldProfesor.GodineStaza = p.GodineStaza;
             oldProfesor.setSpisakPredmeta(p.getSpisakPredmeta());
+            oldProfesor.KatedraId = p.KatedraId;
+            oldProfesor.setKatedra(p.getKatedra());
             _storage.Save(_profesori);
 
             return oldProfesor;

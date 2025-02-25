@@ -246,9 +246,19 @@ namespace GUI.DTO
             return spisakPredmeta;
         }
 
+        private Katedra _katedra;
+        public Katedra getKatedraFakulteta()
+        {
+            return _katedra;
+        }
+        public void setKatedraFakulteta(Katedra a)
+        {
+            _katedra = a;
+            
+        }
         public ProfesorDTO()
         {
-
+            _katedra = new Katedra();
         }
         
 
@@ -276,9 +286,10 @@ namespace GUI.DTO
                 setAdresaStanovanja(new Adresa());
             }
 
-           
-           
-           
+
+
+            setKatedraFakulteta(p.getKatedra());
+
             brLicne = p.BrLicne;
             email = p.Email;
             godineStaza = p.GodineStaza;
@@ -430,7 +441,7 @@ namespace GUI.DTO
         public Profesor ToProfesor()
         {
             
-            return new Profesor(Id,ime, prezime, datumRodjenja, kontaktTelefon, email, ulica, broj,grad,drzava, brLicne, zvanje, godineStaza);
+            return new Profesor(Id,ime, prezime, datumRodjenja, kontaktTelefon, email, ulica, broj,grad,drzava, brLicne, zvanje, godineStaza, _katedra.Id);
 
         }
 

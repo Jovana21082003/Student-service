@@ -117,10 +117,10 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos godina staza profesora");
             int godine = ClonsoleViewUtils.SafeInputInt();
 
-           // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
+            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
 
-
-          return new Profesor(ime, prezime, datumR, telefon, email,  ulica, broj, grad, drzava,licna, zvanje, godine);
+            int i = ClonsoleViewUtils.SafeInputInt();
+            return new Profesor(ime, prezime, datumR, telefon, email,  ulica, broj, grad, drzava,licna, zvanje, godine, i);
         }
 
         private void IzmenitiProfesora()

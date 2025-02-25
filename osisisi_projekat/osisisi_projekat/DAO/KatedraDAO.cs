@@ -39,7 +39,7 @@ namespace osisisi_projekat.DAO
             return k;
         }
 
-        private Katedra GetKatedraById(int id)
+        public Katedra GetKatedraById(int id)
         {
             return _katedre.Find(k => k.Id == id);
         }

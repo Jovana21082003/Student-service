@@ -29,7 +29,7 @@ namespace osisisi_projekat.DAO
 
             _predmetDAO = new PredmetDAO();
             _studentDao = new StudentDao();
-            _studentpredmetDAO = new StudentPredmetDAO();
+            
             OcenaSubject = new Subject();
         }
         private int GenerateId()
@@ -201,8 +201,8 @@ namespace osisisi_projekat.DAO
             List<OcenaNaIspitu> j = dobaviPolozeneIspite(s);
             List<Student> n =dobaviStudenteZaPredmet(p);
 
-            //dodaj u odnos StudentPredmet -evidenciju nepolozenih
-             _studentpredmetDAO.AddNepolozeni(s, p);
+            //dodaj posle ovaj odnos StudentPredmet u evidenciju nepolozenih
+             
             
         }
 

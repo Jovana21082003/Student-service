@@ -27,17 +27,20 @@ namespace GUI.View
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
-
+        private StudentPredmetController studentpredmetController { get; set; }
         private StudentDTO studentDTO { get; set; }
 
+        private StudentPredmetDTO studentpredmet { get; set; }
         public AddStudentNaPredmet(StudentDTO s)
         {
             InitializeComponent();
             DataContext = this;
             studentDTO = new StudentDTO();
+            studentpredmet = new StudentPredmetDTO();
             CopyProperties(s, studentDTO);
             Predmeti = new ObservableCollection<PredmetDTO>();
             subjectsController = new PredmetController();
+            studentpredmetController = new StudentPredmetController();
             subjectsController.Subscribe(this);
             Update();
         }
@@ -106,8 +109,8 @@ namespace GUI.View
 
             if (SelectedPredmet!=null)
             {
+                studentpredmetController.Add(studentDTO.ToStudent(), SelectedPredmet.ToPredmet());
                
-
             }
            
         }
