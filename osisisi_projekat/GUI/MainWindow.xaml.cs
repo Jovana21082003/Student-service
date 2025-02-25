@@ -435,7 +435,10 @@ namespace GUI
                 SelectedProfesor.Grad = a.Grad;
                 SelectedProfesor.Drzava = a.Drzava;
 
-                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController ,SelectedProfesor);
+                Katedra k = katedraController._katedre.GetKatedraById(p.KatedraId);
+                SelectedProfesor.setKatedraFakulteta(k);
+
+                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, katedraController,SelectedProfesor);
                 editProfesor.Show();
                 Update();
                 isEditIconClicked = false;
@@ -697,7 +700,7 @@ namespace GUI
                 SelectedProfesor.Grad = a.Grad;
                 SelectedProfesor.Drzava = a.Drzava;
 
-                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, SelectedProfesor);
+                EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, katedraController, SelectedProfesor);
                 editProfesor.Show();
                 Update();
             }

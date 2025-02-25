@@ -12,7 +12,7 @@ namespace osisisi_projekat.Controller
 {
     public class KatedraController
     {
-        private readonly KatedraDAO _katedre;
+       public readonly KatedraDAO _katedre;
 
         public KatedraController()
         {

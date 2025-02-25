@@ -95,6 +95,9 @@
     <Compile Include="View\DodavanjeProfesoraNaPredmet.xaml.cs">
       <DependentUpon>DodavanjeProfesoraNaPredmet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\DodeljivanjeKatedreProfesoru.xaml.cs">
+      <DependentUpon>DodeljivanjeKatedreProfesoru.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\EditKatedra.xaml.cs">
       <DependentUpon>EditKatedra.xaml</DependentUpon>
     </Compile>
@@ -159,6 +162,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DodavanjeProfesoraNaPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DodeljivanjeKatedreProfesoru.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

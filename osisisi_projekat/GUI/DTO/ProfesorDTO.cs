@@ -254,13 +254,42 @@ namespace GUI.DTO
         public void setKatedraFakulteta(Katedra a)
         {
             _katedra = a;
-            
+            OnPropertyChanged("KatedraName");
+
         }
+
+        private string _katedraName;
+
+        public string KatedraName
+        {
+            get { return _katedra.NazivKatedre ; }
+            set
+            {
+                _katedraName = _katedra.NazivKatedre;
+                OnPropertyChanged("KatedraName");
+
+            }
+        }
+
+
+
+        public void SetKatedraName(string Name)
+        {
+            var names = Name.Split(' ');
+            if (names.Length == 1)
+            {
+                _katedra.NazivKatedre = names[0];
+                
+                OnPropertyChanged("KatedraName");
+            }
+        }
+
         public ProfesorDTO()
         {
             _katedra = new Katedra();
         }
         
+
 
  
     public ProfesorDTO(Profesor p)
@@ -297,6 +326,8 @@ namespace GUI.DTO
             zvanje = p.Zvanje;
             datumRodjenja = p.DatumRodjenja;
             setSpisakPredmeta(p.getSpisakPredmeta());
+
+            _katedraName = p.getKatedra().NazivKatedre;
         }
         public string Error => null;
         private Regex _imeProfesoraRegex = new Regex("[A-Za-z]+");

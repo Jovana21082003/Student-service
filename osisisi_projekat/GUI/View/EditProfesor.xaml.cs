@@ -3,6 +3,7 @@ using osisisi_projekat.Controller;
 using osisisi_projekat.Model;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -15,6 +16,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace GUI.View
 {
@@ -25,6 +28,7 @@ namespace GUI.View
     {
         private ProfesorController professorsController;
         private AdresaController adressController;
+        private KatedraController katedraController;
         public ProfesorDTO Profesor { get; set; }
 
         private readonly ProfesorDTO teacherDTO;
@@ -33,15 +37,35 @@ namespace GUI.View
             InitializeComponent();
         }
 
-       public EditProfesor(ProfesorController professorsController, AdresaController adressController, ProfesorDTO profesorDTO) {
+       public EditProfesor(ProfesorController professorsController, AdresaController adressController, KatedraController katedraController,ProfesorDTO profesorDTO) {
             this.adressController = adressController;
+            this.katedraController = katedraController;
             this.professorsController = professorsController;
             this.Profesor = new ProfesorDTO(); 
             CopyProperties(profesorDTO, this.Profesor);
+
+            string s = profesorDTO.getKatedraFakulteta().NazivKatedre;
+            this.Profesor.SetKatedraName(s);
+
             teacherDTO = profesorDTO;
             DataContext = this;
-            InitializeComponent(); 
+            InitializeComponent();
+            UpdateButtonState();
 
+        }
+
+        private void UpdateButtonState()
+        {
+            if (Profesor.getKatedraFakulteta() == null)
+            {
+                PlusButton.IsEnabled = true;
+                MinusButton.IsEnabled = false;
+            }
+            else
+            {
+                PlusButton.IsEnabled = false;
+                MinusButton.IsEnabled = true;
+            }
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
@@ -66,11 +90,42 @@ namespace GUI.View
             this.Close();
         }
 
-        // not a deep copy, not a full fix
         private static void CopyProperties<T>(T from, T to)
         {
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
                 property.SetValue(to, property.GetValue(from, null), null);
         }
+
+        private void MinusButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Profesor.getKatedraFakulteta() != null)
+            {
+                Profesor.setKatedraFakulteta(null);
+                Profesor p = professorsController._profesori.GetProfesorById(Profesor.Id);
+                p.setKatedra(null);
+                UpdateButtonState();
+
+            }
+
+        }
+
+        private void PlusButton_Click(object sender, RoutedEventArgs e)
+        {
+            DodeljivanjeKatedreProfesoru window = new DodeljivanjeKatedreProfesoru();
+            window.KatedraSelected += KatedraWindow_KatedraSelected;
+            window.Owner = this;
+            window.Show();
+            window.Topmost = true;
+            window.Activate();
+
+        }
+
+        private void KatedraWindow_KatedraSelected(KatedraDTO selectedKatedra)
+        {
+            Profesor.setKatedraFakulteta(selectedKatedra.ToKatedra());
+
+        }
     }
+   
 }
+
