@@ -266,7 +266,12 @@
              VerticalAlignment="Center" 
              Width="310" 
              Height="24" >
-
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
 
@@ -292,6 +297,13 @@
                     Width="310" 
                     Height="24" >
 
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                    
                 </ComboBox>
 
 

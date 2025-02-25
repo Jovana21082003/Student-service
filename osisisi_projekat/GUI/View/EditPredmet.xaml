@@ -190,8 +190,13 @@
              VerticalAlignment="Center" 
              Width="310" 
             Height="24 " >
-
-            </ComboBox>
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Background" Value="#FFFFE6E6"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
         </StackPanel>
 
         <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
@@ -214,8 +219,13 @@
              VerticalAlignment="Center" 
              Width="310" 
              Height="24" >
-
-                   </ComboBox>
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Background" Value="#FFFFE6E6"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
             </StackPanel>
 
 

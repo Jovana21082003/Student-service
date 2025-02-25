@@ -262,14 +262,20 @@
                 </Label>
 
                 <!-- ComboBox za izbor godine studiranja -->
-                <ComboBox x:Name="godinaComboBox"
+                        <ComboBox x:Name="godinaComboBox"
              ItemsSource="{Binding GodinaStudiranjaValues}" 
              SelectedItem="{Binding Path=Student.TrenutnaGod, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
              VerticalAlignment="Center" 
              Width="310" 
              Height="24" >
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="#FFFFE6E6"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
 
-                </ComboBox>
+                        </ComboBox>
 
 
 
@@ -293,8 +299,13 @@
                     VerticalAlignment="Center" 
                     Width="310" 
                     Height="24" >
-
-                </ComboBox>
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="#FFFFE6E6"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
 
 
             </StackPanel>

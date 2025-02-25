@@ -134,6 +134,12 @@
           BorderBrush="#FF724879" FontFamily="Bahnschrift Light" DisplayMemberPath="ImePrezime" 
           SelectedItem="{Binding Path=SelectedProfesorDTO, Mode=TwoWay}" 
           SelectionChanged="ProfessorComboBox_SelectionChanged">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
             </StackPanel>
 
@@ -155,7 +161,13 @@
                      VerticalAlignment="Center" 
                      Width="310" 
                     Height="24 " >
-
+                    
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
             </StackPanel>
             
@@ -179,7 +191,12 @@
                      VerticalAlignment="Center" 
                      Width="310" 
                      Height="24" >
-                  
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
            

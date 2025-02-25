@@ -306,10 +306,17 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0
                 </Label>
                 
                 <ComboBox x:Name="KatedraComboBox" HorizontalAlignment="Center" Height="26" Width="310" 
-                 VerticalAlignment="Top" VerticalContentAlignment="Center" Background="#FFFFF3F3" 
+                 VerticalAlignment="Top" VerticalContentAlignment="Center" Background="#FFFFBDBD" 
                  BorderBrush="#FF724879" FontFamily="Bahnschrift Light" DisplayMemberPath="NazivKatedre" 
                  SelectedItem="{Binding Path=SelectedKatedraDTO, Mode=TwoWay}" 
                 SelectionChanged="KatedraComboBox_SelectionChanged">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="#FFFFE6E6"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                   
                 </ComboBox>
 
             </StackPanel>
