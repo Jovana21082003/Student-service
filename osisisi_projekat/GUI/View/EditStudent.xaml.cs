@@ -85,15 +85,7 @@ namespace GUI.View
                 property.SetValue(to, property.GetValue(from, null), null);
         }
 
-        private void Nepolozeni_Click(object sender, RoutedEventArgs e)
-        {
-            // Toggle the visibility of the buttons stack panel
-            if (buttonsStackPanel.Visibility == Visibility.Collapsed)
-            {
-                buttonsStackPanel.Visibility = Visibility.Visible;
-            }
-            
-        }
+       
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
