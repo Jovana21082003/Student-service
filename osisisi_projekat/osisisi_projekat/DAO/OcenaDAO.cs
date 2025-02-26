@@ -19,7 +19,6 @@ namespace osisisi_projekat.DAO
 
         private readonly PredmetDAO _predmetDAO;
         private readonly StudentDao _studentDao;
-        private readonly StudentPredmetDAO _studentpredmetDAO;
         public Subject OcenaSubject;
 
         public OcenaDAO()

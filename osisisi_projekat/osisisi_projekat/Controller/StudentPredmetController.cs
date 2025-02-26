@@ -51,9 +51,9 @@ namespace osisisi_projekat.Controller
             _studentpredmet._subject.NotifyObservers();
         }
 
-        public void DeleteNepolozeni(Student s, Predmet p, int o, DateTime d)
+        public void DeleteNepolozeni(Student s, Predmet p)
         {
-            _studentpredmet.UkloniNepolozeni(s, p, o, d);
+            _studentpredmet.UkloniNepolozeni(s, p);
             _studentpredmet._subject.NotifyObservers();
         }
 

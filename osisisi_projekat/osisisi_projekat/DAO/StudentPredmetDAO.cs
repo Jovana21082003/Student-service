@@ -148,8 +148,8 @@ namespace osisisi_projekat.DAO
             return s;
         }
 
-        //Situacija kada student polozi ispit
-        public void UkloniNepolozeni(Student s, Predmet p, int o, DateTime d)
+        //Situacija kada student prestane da slusa predmet
+        public void UkloniNepolozeni(Student s, Predmet p)
         {
             StudentPredmet odnos = dobaviOdnos(s, p);
 
@@ -165,10 +165,8 @@ namespace osisisi_projekat.DAO
             List<Predmet> predemti = dobaviNepolozenePredmete(s);
             List<Student> studenti = dobaviStudenteZaPredmet(p);
 
-            //dodavanje novog spoja u OcenaNaIspitu
-            _ocenaDAO.polozio(s, p, o, d);
-
         }
+
 
         
     }

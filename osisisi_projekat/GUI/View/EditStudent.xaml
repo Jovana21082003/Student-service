@@ -322,39 +322,85 @@
 
             </MenuItem>
             <MenuItem Header="Polozeni"/>
-            <MenuItem Header="Nepolozeni" >
-                <StackPanel VerticalAlignment="Top">
-                <StackPanel x:Name="buttonsStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10">
-                    <Button x:Name="dodajBtn" Content="Dodaj" Width="100" Height="30" Margin="5,0" Click="Dodaj_Click">
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="Black" Offset="1"/>
-                                <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                                <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
-                    <Button x:Name="obrisiBtn" Content="Obriši" Width="100" Height="30" Margin="5,0" >
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="Black" Offset="1"/>
-                                <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                                <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
-                    <Button x:Name="polaganjeBtn" Content="Polaganje" Width="100" Height="30" Margin="5,0">
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="Black" Offset="1"/>
-                                <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                                <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
+            <MenuItem Header="Nepolozeni">
+                <Grid>
+                    <!-- Definišemo dva reda u Grid-u: jedan za dugmad i jedan za tabelu -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Automatska visina za dugmad -->
+                        <RowDefinition Height="*"/>
+                        <!-- Ostatak prostora za DataGrid -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Dugmad za akcije -->
+                    <StackPanel x:Name="buttonsStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10" Grid.Row="0">
+                        <Button x:Name="dodajBtn" Content="Dodaj" Width="100" Height="30" Margin="5,0" Click="Dodaj_Click">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
                         </Button>
-                </StackPanel>
-                </StackPanel>
+                        <Button x:Name="obrisiBtn" Content="Obriši" Width="100" Height="30" Margin="5,0" Click="Obrisi_Click">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                        <Button x:Name="polaganjeBtn" Content="Polaganje" Width="100" Height="30" Margin="5,0">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- DataGrid sa predmetima -->
+                    <DataGrid Height="300" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                  AutoGenerateColumns="False"
+                  x:Name="PredmetiDataGrid"
+                  ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
+                  SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+                  SelectionMode="Single" IsReadOnly="True"
+                  Grid.Row="1">
+                        <!-- Postavljamo tabelu u drugi red Grid-a -->
+
+                        <!-- Stilovi zaglavlja -->
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding NazivPredmeta}"/>
+                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding PredmetID}"/>
+                            <DataGridTextColumn Header="Broj ESPB poena" Binding="{Binding BrEspb}"/>
+                            <DataGridTextColumn Header="Semestar slušanja" Binding="{Binding SemestarStudija}"/>
+                            <DataGridTextColumn Header="Godina slušanja" Binding="{Binding GodinaStudiranja}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
             </MenuItem>
+
         </Menu>
 
 
