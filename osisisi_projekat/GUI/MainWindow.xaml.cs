@@ -60,6 +60,7 @@ namespace GUI
         private ProfesorController professorsController { get; set; }
 
         private List<ProfesorDTO> filteredProfesori = new List<ProfesorDTO>();
+        private List<StudentDTO> filteredStudenti = new List <StudentDTO>();
         private List<PredmetDTO> filteredPredmeti = new List<PredmetDTO>();
         private List<KatedraDTO> filteredKatedre = new List<KatedraDTO>();
         public MainWindow()
@@ -126,7 +127,8 @@ namespace GUI
                 
                 Studenti.Add(studentDTO);
             }
-
+            filteredStudenti = Studenti.ToList();
+            UpdateStudentDataGrid();
             Katedre.Clear();
             foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
             filteredKatedre = Katedre.ToList();
@@ -346,10 +348,17 @@ namespace GUI
         //FILE OPEN
         private void OpenStudentiTab_Click(object sender, RoutedEventArgs e)
         {
+      
+        }
 
+        private void ShowStudents()
+        {
+           
         }
         private void OpenPredmetiTab_Click(object sender, RoutedEventArgs e)
         {
+
+            PredmetiDataGrid.Visibility = Visibility.Visible;
 
         }
 
@@ -366,7 +375,7 @@ namespace GUI
         //FILE CLOSE
         private void Close_Click(object sender, RoutedEventArgs e)
         {
-
+            this.Close();
         }
 
         //EDIT EDIT
@@ -730,11 +739,17 @@ namespace GUI
                     editStudent.Show();
                     Update();
                 }
+               
                 else
                 {
                     // Prikazivanje odgovarajuće greške ako su podaci nevalidni
                     Console.WriteLine("Invalid data for student, address, or index.");
                 }
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && e.Key == Key.C)
+            {
+                this.Close();
+
             }
             //BRISANJE
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
@@ -944,7 +959,53 @@ namespace GUI
             zvanjeOpadajuce = true;
             SortBy();
         }
+
+        bool indeksRastuci = false;
+
+        private void SortAscendingIconIndex_Click(object sender, MouseButtonEventArgs e)
+        { 
+            indeksRastuci =true;
+            SortBy();
+        }
+
+        bool indeksOpadajuci = false;
+
+        private void SortDescendingIconIndex_Click(object sender, MouseButtonEventArgs e) {
+            indeksOpadajuci = true;
+            SortBy() ;
+        }
+
+        bool statusRastuci = false;
+        private void SortAscendingIconStatus_Click(object sender, MouseButtonEventArgs e) {
+
+            statusRastuci = true;
+            SortBy();
+        }
+
+        bool statusOpadajuci = false;
         
+        private void SortDescendingIconStatus_Click(object sender, MouseButtonEventArgs e)
+        {
+            statusOpadajuci = true;
+            SortBy();
+        }
+
+        bool prosekRastuci = false;
+        private void SortAscendingIconProsek_Click (object sender, MouseButtonEventArgs e) 
+        
+        {
+            prosekRastuci = true;
+            SortBy();
+        }
+
+        bool prosekOpadajuci = false;
+
+        private void SortDescendingIconProsek_Click(object sender, MouseButtonEventArgs e) 
+        {
+            prosekOpadajuci = true;
+            SortBy();
+        }
+
         private void SortBy()
         {
             if (nazivRastuce)
@@ -1037,6 +1098,14 @@ namespace GUI
                 {
                     filteredPredmeti = Predmeti.OrderBy(p => p.GodinaStudiranja).ToList();
                 }
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderBy(s => s.TrenutnaGod).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderBy(s => s.TrenutnaGod).ToList();
+                }
                 godinaRastuca = false;
             }
 
@@ -1049,6 +1118,14 @@ namespace GUI
                 else
                 {
                     filteredPredmeti = Predmeti.OrderByDescending(p => p.GodinaStudiranja).ToList();
+                }
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.TrenutnaGod).ToList();
+                }
+                else
+                { 
+                    filteredStudenti = Studenti.OrderByDescending(s => s.TrenutnaGod).ToList();
                 }
                 godinaOpadajuca = false;
             }
@@ -1088,6 +1165,15 @@ namespace GUI
                 {
                     filteredProfesori = Profesori.OrderBy(p => p.Ime).ToList();
                 }
+
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderBy(s => s.Ime).ToList();
+
+                }
+                else { 
+                    filteredStudenti = Studenti.OrderBy(s => s.Ime).ToList();   
+                }
                 imeRastuce = false;
             }
 
@@ -1100,6 +1186,14 @@ namespace GUI
                 else
                 {
                     filteredProfesori = Profesori.OrderByDescending(p => p.Ime).ToList();
+                }
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.Ime).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderByDescending(s => s.Ime).ToList();
                 }
                 imeOpadajuce = false;
             }
@@ -1115,6 +1209,16 @@ namespace GUI
                 {
                     filteredProfesori = Profesori.OrderBy(p => p.Prezime).ToList();
                 }
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderBy(s => s.Prezime).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderBy(s => s.Prezime).ToList();
+                }
+
+
                 prezimeRastuce = false;
 
             }
@@ -1128,6 +1232,14 @@ namespace GUI
                 else
                 {
                     filteredProfesori = Profesori.OrderByDescending(p => p.Prezime).ToList();
+                }
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.Prezime).ToList();
+                }
+                else 
+                {
+                    filteredStudenti = Studenti.OrderByDescending(s => s.Prezime).ToList();
                 }
                 prezimeOpadajuce = false;
             }
@@ -1185,6 +1297,90 @@ namespace GUI
                 zvanjeOpadajuce = false;
             }
 
+            if (indeksRastuci)
+            { 
+                if(filteredStudenti.Count() != 0) 
+                {
+                    filteredStudenti = filteredStudenti.OrderBy (s => s.IndeksString).ToList(); 
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderBy(s => s.IndeksString).ToList();
+                }
+                indeksRastuci = false;
+
+            }
+
+            if (indeksOpadajuci)
+            {
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.IndeksString).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderByDescending(s => s.IndeksString).ToList();
+                }
+                indeksOpadajuci = false;
+
+            }
+
+            if (statusRastuci)
+            {
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderBy(s => s.StatusStudiranja).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderBy(s => s.StatusStudiranja).ToList();
+                }
+                statusRastuci = false;
+            }
+
+            if (statusOpadajuci)
+            {
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.StatusStudiranja).ToList();
+                }
+                else
+                {
+                    filteredStudenti = Studenti.OrderByDescending(s => s.StatusStudiranja).ToList();
+                }
+                statusOpadajuci = false;
+            
+            }
+
+            if (prosekRastuci)
+            {
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderBy(s => s.Prosek).ToList();
+                }
+                else 
+                {
+                    filteredStudenti = Studenti.OrderBy(s => s.Prosek).ToList();
+                }
+                prosekRastuci = false;    
+            }
+
+            if (prosekOpadajuci) 
+            {
+                if (filteredStudenti.Count() != 0)
+                {
+                    filteredStudenti = filteredStudenti.OrderByDescending(s => s.Prosek).ToList();
+
+                }
+                else 
+                {
+                    filteredStudenti = Studenti.OrderByDescending(s => s.Prosek).ToList();
+                }
+                prosekOpadajuci = false;
+            }
+
+
+            UpdateStudentDataGrid();
             UpdateProfesorDataGrid();
             UpdatePredmetDataGrid();
             
@@ -1261,6 +1457,7 @@ namespace GUI
         }
 
         //PAGINACIJA
+        private int currentPageStudent = 1;
         private int currentPageProfesor = 1;
         private int currentPagePredmet = 1;
         private int currentPageKatedra = 1;
@@ -1322,6 +1519,26 @@ namespace GUI
             }
         }
 
+
+        private void PreviousPageStudnet_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentPageStudent > 1)
+            {
+                currentPageStudent--;
+                UpdateStudentDataGrid();
+            }
+        } 
+
+        private void NextPageStudent_Click(object sender, RoutedEventArgs e) 
+        {
+            int totalPages = (int)Math.Ceiling((double)filteredStudenti.Count / itemsPerPage);
+            if(currentPageStudent < totalPages)
+            {
+                currentPageStudent++;
+                UpdateStudentDataGrid();
+            }
+        }
+
             private void UpdateProfesorDataGrid()
         {
             var paginatedData = filteredProfesori.Skip((currentPageProfesor - 1) * itemsPerPage).Take(itemsPerPage).ToList();
@@ -1340,11 +1557,16 @@ namespace GUI
             KatedreDataGrid.ItemsSource = paginatedData;
         }
 
+        private void UpdateStudentDataGrid() 
+        {
 
+            var paginatedData = filteredStudenti.Skip((currentPageStudent - 1) * itemsPerPage).Take(itemsPerPage).ToList();
+            StudentiDataGrid.ItemsSource = paginatedData;
+        }
 
+        private void PreviousPageButton3_Click(object sender, RoutedEventArgs e)
+        {
 
-
-
-
+        }
     }
 }

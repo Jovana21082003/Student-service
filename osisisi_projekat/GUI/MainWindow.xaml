@@ -1,4 +1,5 @@
-﻿<Window x:Class ="GUI.MainWindow"
+﻿<Window x:Class ="GUI.MainWindow" 
+       
    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,7 +8,9 @@
        mc:Ignorable="d"
        Title="Studentska sluzba" 
        WindowStartupLocation="Manual"
-       KeyDown="Akcelerator">
+       KeyDown="Akcelerator"
+       
+        >
     
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
@@ -120,268 +123,268 @@
 
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
-            <MenuItem Header="Predmet" Padding="0" Margin="0" Click="Predmet_Clicked">
-              <StackPanel>
-                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+            <MenuItem Header="Predmet" Name="PredmetiTab" Padding="0" Margin="0" Click="Predmet_Clicked">
+                <StackPanel >
+                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
               x:Name="PredmetiDataGrid"
               ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
               SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
               SelectionMode="Single" IsReadOnly="True"  Sorting="DataGrid_Sorting">
-                    <DataGrid.ColumnHeaderStyle>
-                        <Style TargetType="DataGridColumnHeader">
-                            <Setter Property="Background">
-                                <Setter.Value>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="Black" Offset="1" />
-                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
-                            </Setter>
-                            <Setter Property="Foreground" Value="Black" />
-                            <!-- Tekst u zaglavljima -->
-                            <Setter Property="FontWeight" Value="Bold" />
-                            <!-- Podebljan font -->
-                        </Style>
-                    </DataGrid.ColumnHeaderStyle>
-                    
-                    <DataGrid.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background">
-                                <Setter.Value>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="Black" Offset="1" />
-                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-                    </DataGrid.CellStyle>
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <!-- Tekst u zaglavljima -->
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <!-- Podebljan font -->
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
 
 
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Naziv predmeta " Binding="{Binding NazivPredmeta}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Naziv predmeta " Margin="0,0,6,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconNaziv_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconNaziv_Click"/>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Naziv predmeta " Binding="{Binding NazivPredmeta}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Naziv predmeta " Margin="0,0,6,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconNaziv_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconNaziv_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Sifra predmeta " Binding="{Binding PredmetID}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Sifra predmeta " Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSifra_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSifra_Click"/>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Sifra predmeta " Binding="{Binding PredmetID}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Sifra predmeta " Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSifra_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSifra_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
-                        <DataGridTextColumn Header="Broj ESPB poena " Binding="{Binding BrEspb}">
-                        <DataGridTextColumn.HeaderTemplate>
-                            <DataTemplate>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="Broj ESPB poena " Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconESPB_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconESPB_Click"/>
+                            <DataGridTextColumn Header="Broj ESPB poena " Binding="{Binding BrEspb}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Broj ESPB poena " Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconESPB_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconESPB_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                            </DataTemplate>
-                        </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
                             <DataGridTextColumn Header="Profesor " Binding="{Binding FullName}">
-                        <DataGridTextColumn.HeaderTemplate>
-                            <DataTemplate>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                    <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
-                                    <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
-                                </StackPanel>
-                            </DataTemplate>
-                        </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Semestar slusanja " Binding="{Binding SemestarStudija}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Semestar slusanja" Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                         <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSemestar_Click"/>
-                                         <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSemestar_Click"/>
-                                    </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudiranja}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Godina slusanja" Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconGodina_Click"/>
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
+                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button x:Name="PreviousPageButton" Content="Prethodna stranica" Width="150" Click="PreviousPagePredmet_Click" Margin="10">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background">
-                                    <Setter.Value>
-                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                            <GradientStop Color="Black" Offset="1" />
-                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                        </LinearGradientBrush>
-                                    </Setter.Value>
-                                </Setter>
-                                <Setter Property="Foreground" Value="Black" />
-                                <Setter Property="FontWeight" Value="Bold" />
-                            </Style>
-                        </Button.Style>
-                    </Button>
-                    <Button x:Name="NextPageButton" Content="Sledeća stranica" Width="150" Click="NextPagePredmet_Click" Margin="10">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background">
-                                    <Setter.Value>
-                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                            <GradientStop Color="Black" Offset="1" />
-                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                        </LinearGradientBrush>
-                                    </Setter.Value>
-                                </Setter>
-                                <Setter Property="Foreground" Value="Black" />
-                                <Setter Property="FontWeight" Value="Bold" />
-                            </Style>
-                        </Button.Style>
-                    </Button>
-                </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Semestar slusanja " Binding="{Binding SemestarStudija}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Semestar slusanja" Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSemestar_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSemestar_Click"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Godina slusanja " Binding="{Binding GodinaStudiranja}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Godina slusanja" Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconGodina_Click"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="PreviousPageButton" Content="Prethodna stranica" Width="150" Click="PreviousPagePredmet_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="NextPageButton" Content="Sledeća stranica" Width="150" Click="NextPagePredmet_Click" Margin="10">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="Black" Offset="1" />
+                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
             </MenuItem>
 
             <MenuItem Header="Profesor"  Click="Profesor_Clicked">
                 <StackPanel>
-                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                 AutoGenerateColumns="False" 
                 x:Name="ProfesoriDataGrid"
                 ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
                 SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
                 SelectionMode="Single" IsReadOnly="True"  Sorting="DataGrid_Sorting">
-                    <DataGrid.ColumnHeaderStyle>
-                        <Style TargetType="DataGridColumnHeader">
-                            <Setter Property="Background">
-                                <Setter.Value>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="Black" Offset="1" />
-                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
-                            </Setter>
-                            <Setter Property="Foreground" Value="Black" />
-                            <!-- Tekst u zaglavljima -->
-                            <Setter Property="FontWeight" Value="Bold" />
-                            <!-- Podebljan font -->
-                        </Style>
-                    </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <!-- Tekst u zaglavljima -->
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <!-- Podebljan font -->
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
 
-                    <DataGrid.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background">
-                                <Setter.Value>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="Black" Offset="1" />
-                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-                    </DataGrid.CellStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
 
 
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIme_Click"/>
-                                    </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-                        <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Prezime profesora" Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconPrezime_Click"/>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIme_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
-
-
-                        <DataGridTextColumn Header="Email " Binding="{Binding Email}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Email profesora" Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconEmail_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconEmail_Click"/>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Prezime profesora" Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconPrezime_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
-                        <DataGridTextColumn Header="Zvanje " Binding="{Binding  Zvanje}">
-                            <DataGridTextColumn.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Zvanje profesora " Margin="0,0,5,0" />
-                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconZvanje_Click"/>
-                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconZvanje_Click"/>
+
+                            <DataGridTextColumn Header="Email " Binding="{Binding Email}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Email profesora" Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconEmail_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconEmail_Click"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTextColumn.HeaderTemplate>
-                        </DataGridTextColumn>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
-                    </DataGrid.Columns>
-                </DataGrid>
+                            <DataGridTextColumn Header="Zvanje " Binding="{Binding  Zvanje}">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Zvanje profesora " Margin="0,0,5,0" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconZvanje_Click"/>
+                                                <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconZvanje_Click"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button x:Name="PreviousPageButton1" Content="Prethodna stranica" Width="150" Click="PreviousPage_Click" Margin="10">
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="PreviousPageButton1" Content="Prethodna stranica" Width="150" Click="PreviousPage_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -423,13 +426,13 @@
 
 
             <MenuItem Header="Katedra" Click ="Katedra_Clicked">
-                
-                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
-            AutoGenerateColumns="False"
-           x:Name="KatedreDataGrid"
-           ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
-          SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
-        SelectionMode="Single" IsReadOnly="True">
+
+                <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+    AutoGenerateColumns="False"
+   x:Name="KatedreDataGrid"
+   ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
+  SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
+SelectionMode="Single" IsReadOnly="True">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader">
                             <Setter Property="Background">
@@ -500,56 +503,10 @@
                     </DataGrid.Columns>
                 </DataGrid>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button x:Name="PreviousPageButton2" Content="Prethodna stranica" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="Background">
-                                        <Setter.Value>
-                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                                <GradientStop Color="Black" Offset="1" />
-                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                            </LinearGradientBrush>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Foreground" Value="Black" />
-                                    <Setter Property="FontWeight" Value="Bold" />
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                        <Button x:Name="NextPageButton2" Content="Sledeća stranica" Width="150" Click="NextPageKatedra_Click" Margin="10">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="Background">
-                                        <Setter.Value>
-                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                                <GradientStop Color="Black" Offset="1" />
-                                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                            </LinearGradientBrush>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Foreground" Value="Black" />
-                                    <Setter Property="FontWeight" Value="Bold" />
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                    
-                </StackPanel>
-            </MenuItem>
-
-
-
-            <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">
-                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
-                       AutoGenerateColumns="False"
-                             x:Name="StudentiDataGrid"
-                             ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
-                            SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
-                            SelectionMode="Single" IsReadOnly="True">
-                        <DataGrid.ColumnHeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="PreviousPageButton2" Content="Prethodna stranica" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
+                        <Button.Style>
+                            <Style TargetType="Button">
                                 <Setter Property="Background">
                                     <Setter.Value>
                                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -560,14 +517,13 @@
                                     </Setter.Value>
                                 </Setter>
                                 <Setter Property="Foreground" Value="Black" />
-                                <!-- Tekst u zaglavljima -->
                                 <Setter Property="FontWeight" Value="Bold" />
-                                <!-- Podebljan font -->
                             </Style>
-                        </DataGrid.ColumnHeaderStyle>
-
-                        <DataGrid.CellStyle>
-                            <Style TargetType="DataGridCell">
+                        </Button.Style>
+                    </Button>
+                    <Button x:Name="NextPageButton2" Content="Sledeća stranica" Width="150" Click="NextPageKatedra_Click" Margin="10">
+                        <Button.Style>
+                            <Style TargetType="Button">
                                 <Setter Property="Background">
                                     <Setter.Value>
                                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -577,79 +533,191 @@
                                         </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
                             </Style>
-                        </DataGrid.CellStyle>
+                        </Button.Style>
+                    </Button>
+
+                </StackPanel>
+            </MenuItem>
+
+            <MenuItem Header="Student" Padding="0" Margin="0" Click="Student_Clicked">
+                <DataGrid  Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                       AutoGenerateColumns="False"
+                             x:Name="StudentiDataGrid"
+                             ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
+                            SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                            SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" Value="Black" />
+                            <!-- Tekst u zaglavljima -->
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <!-- Podebljan font -->
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.CellStyle>
 
 
-                        <DataGrid.Columns>
+                    <DataGrid.Columns>
                         <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}">
-                                <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Indeks " Margin="0,0,6,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Indeks " Margin="0,0,6,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                            
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIndex_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIndex_Click"/>
                                         </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
-                            <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
-                                <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Ime " Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="18" Height="16" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Ime " Binding="{Binding Ime}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Ime " Margin="0,0,5,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
-                            <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
-                                <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Prezime " Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIme_Click"/>
                                         </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
-                            <DataGridTextColumn Header="Godina studija " Binding="{Binding TrenutnaGod}">
-                                <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                            <TextBlock Text="Godina studija" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
 
-                            <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatusStudiranja}">
+                        <DataGridTextColumn Header="Prezime " Binding="{Binding Prezime}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Prezime " Margin="0,0,5,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
-                                
-                                    <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="StatusStudiranja" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconPrezime_Click"/>
                                         </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
-                            <DataGridTextColumn Header="Prosek " Binding="{Binding Prosek}">
-                                <DataGridTextColumn.HeaderTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Prosek" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Godina studija " Binding="{Binding TrenutnaGod}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="Godina studija" Margin="0,0,5,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconGodina_Click"/>
                                         </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTextColumn.HeaderTemplate>
-                            </DataGridTextColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </MenuItem>
-            
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Status finansiranja " Binding="{Binding StatusStudiranja}">
+
+
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="StatusStudiranja" Margin="0,0,5,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconStatus_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconStatus_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Prosek " Binding="{Binding Prosek}">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Prosek" Margin="0,0,5,0" />
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                            <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconProsek_Click"/>
+                                            <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconProsek_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="PreviousPageButton3" Content="Prethodna stranica" Width="150" Click="PreviousPageStudnet_Click" Margin="10,0,20,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button x:Name="NextPageButton3" Content="Sledeća stranica" Width="150" Click="NextPageStudent_Click" Margin="10,0,20,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+                
+          
+
+
+
+
+            </MenuItem>
+
         </Menu>
     </DockPanel>
     
