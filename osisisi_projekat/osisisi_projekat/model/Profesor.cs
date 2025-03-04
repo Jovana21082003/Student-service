@@ -15,7 +15,26 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-        // private string id_katedra;
+        private int _katedraId;
+
+        public int KatedraId
+        {
+
+            get { return _katedraId; }
+            set { _katedraId = value; }
+        }
+
+        private Katedra _katedra;
+
+        public void setKatedra(Katedra k)
+        {
+            _katedra = k;
+        }
+
+        public Katedra getKatedra()
+        {
+            return _katedra;
+        }
 
         private string _fullName;
 
@@ -59,23 +78,10 @@ namespace osisisi_projekat.Model
         {
             return _spisakPredmeta;
         }
-        /*    public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, Adresa adresa, String brLicne, String zvanje, int godStaza) {
-
-                _ime = ime;
-                _prezime = prz;
-                _datumRodjenja = datR;
-                _kontaktTelefon = kontTelefon;
-                _email = email;
-                _adresa = adresa;
-                _brLicne = brLicne;
-                _zvanje = zvanje;
-                _godineStaza = godStaza;
-                _spisakPredmeta = new List<Predmet>();
-            }
-        */
+       
 
 
-        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
+        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza, int k)
         {
 
 
@@ -91,17 +97,15 @@ namespace osisisi_projekat.Model
             _zvanje = zvanje;
             _godineStaza = godStaza;
             _spisakPredmeta = new List<Predmet>();
+            _katedraId = k;
+            _katedra = new Katedra();
 
 
         }
         
 
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza)
+        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza, int k)
         {
-            
-
-
-
             _ime = ime;
             _prezime = prz;
             _datumRodjenja = datR;
@@ -112,12 +116,15 @@ namespace osisisi_projekat.Model
             _zvanje = zvanje;
             _godineStaza = godStaza;
             _spisakPredmeta = new List<Predmet>();
+            _katedraId = k;
+            _katedra = new Katedra();
 
 
         }
 
         public Profesor() {
-            
+
+            _katedra = new Katedra();
         }
 
         public override string ToString()
@@ -143,7 +150,8 @@ namespace osisisi_projekat.Model
                 _adresaId.ToString(),
                 _brLicne,
                  _zvanje,
-                 _godineStaza.ToString()
+                 _godineStaza.ToString(),
+                 _katedraId.ToString()
                 
 
 
@@ -163,7 +171,8 @@ namespace osisisi_projekat.Model
             _brLicne = values[7];
             _zvanje = values[8];
             _godineStaza = int.Parse(values[9]);
-          
+            _katedraId = int.Parse(values[10]);
+
 
         }
 

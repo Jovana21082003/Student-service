@@ -43,6 +43,8 @@ namespace osisisi_projekat.Program
            OcenaDAO ocene= new OcenaDAO();
             OcenaConsoleView view6 = new OcenaConsoleView(ocene);
             view6.RunMenu();
+
+            StudentPredmetDAO studentPredmet = new StudentPredmetDAO();
         
             }
     }

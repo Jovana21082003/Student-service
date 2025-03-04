@@ -63,6 +63,8 @@
     <Compile Include="DTO\AdresaDTO.cs" />
     <Compile Include="DTO\IndeksDTO.cs" />
     <Compile Include="DTO\KatedraDTO.cs" />
+    <Compile Include="DTO\OcenaDTO.cs" />
+    <Compile Include="DTO\StudentPredmetDTO.cs" />
     <Compile Include="View\AddKatedra.xaml.cs">
       <DependentUpon>AddKatedra.xaml</DependentUpon>
     </Compile>
@@ -93,6 +95,9 @@
     <Compile Include="View\DodavanjeProfesoraNaPredmet.xaml.cs">
       <DependentUpon>DodavanjeProfesoraNaPredmet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\DodeljivanjeKatedreProfesoru.xaml.cs">
+      <DependentUpon>DodeljivanjeKatedreProfesoru.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\EditKatedra.xaml.cs">
       <DependentUpon>EditKatedra.xaml</DependentUpon>
     </Compile>
@@ -104,6 +109,9 @@
     </Compile>
     <Compile Include="View\EditStudent.xaml.cs">
       <DependentUpon>EditStudent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UklanjanjeStudentaSaPredmeta.xaml.cs">
+      <DependentUpon>UklanjanjeStudentaSaPredmeta.xaml</DependentUpon>
     </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -160,6 +168,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\DodeljivanjeKatedreProfesoru.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\EditKatedra.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -173,6 +185,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\EditStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UklanjanjeStudentaSaPredmeta.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

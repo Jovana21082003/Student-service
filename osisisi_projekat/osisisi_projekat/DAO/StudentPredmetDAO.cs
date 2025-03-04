@@ -1,0 +1,173 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
+using osisisi_projekat.Storage;
+
+namespace osisisi_projekat.DAO
+{
+    public class StudentPredmetDAO
+    {
+        private readonly List<StudentPredmet> _nepolozeni;
+        private readonly Storage<StudentPredmet> _storage;
+
+        private readonly PredmetDAO _predmetDAO;
+        private readonly StudentDao _studentDao;
+        private readonly OcenaDAO _ocenaDAO;
+
+        public Subject _subject;
+
+        public StudentPredmetDAO()
+        {
+
+            _storage = new Storage<StudentPredmet>("Nepolozeni.txt");
+            _nepolozeni = _storage.Load();
+
+            _predmetDAO = new PredmetDAO();
+            _studentDao = new StudentDao();
+            _ocenaDAO = new OcenaDAO();
+            _subject = new Subject();
+
+        }
+
+
+        private int GenerateId()
+        {
+            if (_nepolozeni.Count == 0) return 0;
+            return _nepolozeni[_nepolozeni.Count - 1].Id + 1;
+        }
+
+        public List<StudentPredmet> GetAllNepolozeni()
+        {
+            return _nepolozeni;
+        }
+
+        public StudentPredmet GetStudentPredmetById(int id)
+        {
+            return _nepolozeni.Find(s => s.Id == id);
+        }
+
+        //Dobavljanje svih nepolozenih predmeta za odredjenog studenta
+
+        public List<Predmet> dobaviNepolozenePredmete(Student s)
+        {
+            List<Predmet> sviNepolozeni = new List<Predmet>();
+
+            foreach (StudentPredmet odnos in _nepolozeni){
+
+                if (odnos.StudentId == s.Id)
+                {
+                    Predmet p = _predmetDAO.GetPredmetById(odnos.PredmetId);
+                   
+                    if(p!= null)
+                    {
+                        sviNepolozeni.Add(p);   
+
+                    }
+                }
+            }
+
+            s.setSpisakNepolozenihOcena(sviNepolozeni);
+            return sviNepolozeni;
+        }
+        
+        // Dobavljanje svih studenata koji nisu polozili predmet
+
+        public List<Student>dobaviStudenteZaPredmet(Predmet p)
+        {
+            List<Student> sviNepolozeni = new List<Student>();
+
+            foreach (StudentPredmet odnos in _nepolozeni)
+            {
+
+                if (odnos.PredmetId == p.Id)
+                {
+                    Student s = _studentDao.GetStudentById(odnos.StudentId);
+
+                    if (s != null)
+                    {
+                        sviNepolozeni.Add(s);
+
+                    }
+                }
+            }
+
+            p.setSpisakPali(sviNepolozeni);
+            return sviNepolozeni;
+        }
+
+        // Provera da li se nalazi u spisku nepolozenih odgovarajuci odnos student-predmet
+
+        public StudentPredmet dobaviOdnos(Student s, Predmet p)
+        {
+            StudentPredmet odnos = new StudentPredmet();
+
+            foreach (StudentPredmet o in _nepolozeni)
+            {
+
+                if (o.PredmetId == p.Id && o.StudentId == s.Id)
+                {
+                    return o;
+                }
+                
+            }
+            return null;
+
+        }
+
+        //Dodavanje spoja student-predmet
+        public void AddNepolozeni(Student  s, Predmet p)
+        {
+            int id = GenerateId();
+
+            StudentPredmet odnos = dobaviOdnos(s, p);
+
+            if (odnos == null)
+            {
+                StudentPredmet polaganje = new StudentPredmet(id, s.Id, p.Id);
+                _nepolozeni.Add(polaganje);
+                _storage.Save(_nepolozeni);
+                return;
+            }
+
+            return;
+            
+        }
+
+        //Uklanjanje spoja student-predmet
+
+        public StudentPredmet RemoveStudentPredmet(int id)
+        {
+            StudentPredmet s = GetStudentPredmetById(id);
+            if (s == null) return null;
+            _nepolozeni.Remove(s);
+            _storage.Save(_nepolozeni);
+            return s;
+        }
+
+        //Situacija kada student prestane da slusa predmet
+        public void UkloniNepolozeni(Student s, Predmet p)
+        {
+            StudentPredmet odnos = dobaviOdnos(s, p);
+
+            if(odnos == null)
+            {
+                return;
+            }
+            
+            //uklanjanje iz odnosa
+            RemoveStudentPredmet(odnos.Id);
+
+            //azuriranje lista
+            List<Predmet> predemti = dobaviNepolozenePredmete(s);
+            List<Student> studenti = dobaviStudenteZaPredmet(p);
+
+        }
+
+
+        
+    }
+}

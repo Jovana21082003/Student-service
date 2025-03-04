@@ -15,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Collections.ObjectModel;
 
 namespace GUI.View
 {
@@ -27,6 +28,9 @@ namespace GUI.View
         private StudentController studentsController;
         private AdresaController adressController;
         private IndeksController indeksController;
+        private StudentPredmetController studentPredmetController;
+        public ObservableCollection<PredmetDTO> Predmeti { get; set; }
+        public PredmetDTO SelectedPredmet { get; set; }
 
 
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
@@ -50,9 +54,26 @@ namespace GUI.View
            
             studentsDTO = studentDTO;
             DataContext = this;
+
+            LoadNepolozeniPredmeti();
+
+
             InitializeComponent();
 
         }
+
+        private void LoadNepolozeniPredmeti()
+        {
+            studentPredmetController = new StudentPredmetController();
+            List<Predmet> nepolozeni = studentPredmetController.GetAllNepolozeniPredmeti(Student.ToStudent());
+            Predmeti = new ObservableCollection<PredmetDTO>();
+            Predmeti.Clear(); 
+            foreach (var predmet in nepolozeni)
+            {
+                Predmeti.Add(new PredmetDTO(predmet));
+            }
+        }
+    
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
@@ -85,21 +106,44 @@ namespace GUI.View
                 property.SetValue(to, property.GetValue(from, null), null);
         }
 
-        private void Nepolozeni_Click(object sender, RoutedEventArgs e)
-        {
-            // Toggle the visibility of the buttons stack panel
-            if (buttonsStackPanel.Visibility == Visibility.Collapsed)
-            {
-                buttonsStackPanel.Visibility = Visibility.Visible;
-            }
-            
-        }
+       
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
             
-            AddStudentNaPredmet addWindow = new AddStudentNaPredmet();
+            AddStudentNaPredmet addWindow = new AddStudentNaPredmet(Student);
             addWindow.Show(); 
+        }
+
+        //Brisanje
+
+        bool isDeleted = false;
+        private void Obrisi_Click(object sender, RoutedEventArgs e)
+        {
+            isDeleted = true;
+            DeletePredmetStudent();
+            
+        }
+        private void DeletePredmetStudent()
+        {
+            if (isDeleted && SelectedPredmet != null)
+            {
+                UklanjanjeStudentaSaPredmeta dialog = new UklanjanjeStudentaSaPredmeta();
+                dialog.ShowDialog();
+
+                if (dialog.IsConfirmed)
+                {
+                    studentPredmetController.DeleteNepolozeni(Student.ToStudent(),SelectedPredmet.ToPredmet());
+                    MessageBox.Show("Predmet je uspešno uklonjen.");
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje je otkazano.");
+                }
+                LoadNepolozeniPredmeti();
+
+                isDeleted = false;
+            }
         }
 
     }

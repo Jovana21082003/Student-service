@@ -93,7 +93,7 @@ namespace GUI.View
                 Predmet.getProfesor().BrLicne = SelectedProfesorDTO.BrLicne;
                 Predmet.getProfesor().KontaktTelefon = SelectedProfesorDTO.KontaktTelefon;
                 Predmet.getProfesor().GodineStaza = SelectedProfesorDTO.GodineStaza;
-                Debug.WriteLine($"Selektovan profesor: {Predmet.getProfesor().Ime} {Predmet.getProfesor().Prezime}");
+                
             }
         }
     }

@@ -45,6 +45,18 @@ namespace osisisi_projekat.Controller
             _ocene.OcenaSubject.NotifyObservers();
         }
 
+        public void Pass(Student s, Predmet p, int ocena, DateTime d)
+        {
+            _ocene.polozio(s, p,ocena,d);
+            _ocene.OcenaSubject.NotifyObservers();
+        }
+
+        public void Undo(Student s, Predmet p)
+        {
+            _ocene.ponisti(s,p);
+            _ocene.OcenaSubject.NotifyObservers();
+        }
+
         public void Subscribe(IObserver observer)
         {
             _ocene.OcenaSubject.Subscribe(observer);

@@ -82,10 +82,10 @@ namespace osisisi_projekat.Console
         private OcenaNaIspitu UnosOcene()
         {
             System.Console.WriteLine("Unesi studenta:");
-            string studenti = System.Console.ReadLine() ?? string.Empty;
+            int studenti = ClonsoleViewUtils.SafeGradeInput();
 
             System.Console.WriteLine("Unesi predmet");
-            string predmet = System.Console.ReadLine() ?? string.Empty;
+            int predmet = ClonsoleViewUtils.SafeGradeInput();
 
             System.Console.WriteLine("Unesi ocenu");
             int ocena = ClonsoleViewUtils.SafeGradeInput();
