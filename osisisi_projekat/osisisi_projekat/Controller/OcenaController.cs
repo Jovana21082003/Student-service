@@ -57,6 +57,11 @@ namespace osisisi_projekat.Controller
             _ocene.OcenaSubject.NotifyObservers();
         }
 
+        public OcenaNaIspitu Odnos(Student s, Predmet p)
+        {
+           return  _ocene.dobaviOdnos(s, p);
+        }
+
         public void Subscribe(IObserver observer)
         {
             _ocene.OcenaSubject.Subscribe(observer);

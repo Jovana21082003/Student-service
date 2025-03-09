@@ -28,6 +28,8 @@ namespace GUI.View
         public PredmetDTO SelectedPredmet { get; set; }
         private PredmetController subjectsController { get; set; }
         private StudentPredmetController studentpredmetController { get; set; }
+
+        private OcenaController ocenaController { get; set; }
         private StudentDTO studentDTO { get; set; }
 
         private StudentPredmetDTO studentpredmet { get; set; }
@@ -41,6 +43,7 @@ namespace GUI.View
             Predmeti = new ObservableCollection<PredmetDTO>();
             subjectsController = new PredmetController();
             studentpredmetController = new StudentPredmetController();
+            ocenaController = new OcenaController();
             subjectsController.Subscribe(this);
             Update();
         }
@@ -65,19 +68,11 @@ namespace GUI.View
         {
             bool nalazi_se = false;
 
-           
-                if (studentDTO.getSpisakNepolozenihOcena()!=null)
-                {
-                    foreach (Predmet n in studentDTO.getSpisakNepolozenihOcena())
-                    {
 
-                        if (p.Id == n.Id)
-                        {
-                            nalazi_se = true;
-                        }
-
-                    }
-                }
+            if (studentpredmetController.Odnos(studentDTO.ToStudent(), p) != null)
+            {
+                nalazi_se = true;
+            }
 
            
             return nalazi_se;
@@ -88,17 +83,9 @@ namespace GUI.View
             bool nalazi_se = false;
 
 
-            if (studentDTO.getSpisakPolozenihOcena() != null)
+            if (ocenaController.Odnos(studentDTO.ToStudent(), p) != null)
             {
-                foreach (OcenaNaIspitu n in studentDTO.getSpisakPolozenihOcena())
-                {
-                    
-                        if (p.Id == n.PredmetId)
-                        {
-                            nalazi_se = true;
-                        }
-                    
-                }
+                nalazi_se = true;
             }
 
             return nalazi_se;
