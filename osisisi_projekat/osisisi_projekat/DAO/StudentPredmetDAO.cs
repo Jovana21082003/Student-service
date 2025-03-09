@@ -167,6 +167,24 @@ namespace osisisi_projekat.DAO
 
         }
 
+        //Situacija kada student polozi predmet
+
+        public void PolozioPredmet(Student s, Predmet p, int ocena, DateTime datum)
+        {
+            StudentPredmet odnos = dobaviOdnos(s, p);
+
+            if(odnos == null)
+            {
+                return;
+
+            }
+            RemoveStudentPredmet(odnos.Id);
+            List<Predmet> predemti = dobaviNepolozenePredmete(s);
+            List<Student> studenti = dobaviStudenteZaPredmet(p);
+            _ocenaDAO.polozio(s,p,ocena,datum);
+
+        }
+
 
         
     }

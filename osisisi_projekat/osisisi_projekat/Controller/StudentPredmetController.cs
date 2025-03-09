@@ -57,6 +57,12 @@ namespace osisisi_projekat.Controller
             _studentpredmet._subject.NotifyObservers();
         }
 
+        public void Polaganje(Student s,Predmet p, int ocena, DateTime datum)
+        {
+            _studentpredmet.PolozioPredmet(s, p, ocena, datum);
+           _studentpredmet._subject.NotifyObservers();
+        }
+
         public void Subscribe(IObserver observer)
         {
             _studentpredmet._subject.Subscribe(observer);

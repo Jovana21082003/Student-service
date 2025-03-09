@@ -1,2 +1,2 @@
-0|Filip|Kulic|17.01.0001. 00:00:00|11111111|kula@gmail.com|2|111111111|redovni profesor|13|1
-1|Milan|Rapajic|01.01.0001. 00:00:00|1111111|rapaja@uns.ac.rs|3|111111111|profa|12|0
+0|Miodrag|Djukic|01.01.0001. 00:00:00|12222222|misa@gmail.com|0|1111111111|redovni profesor|17|0
+1|Zeljko|Vukovic|01.01.0001. 00:00:00|111111111|zeljko@gmail.com|1|111111111|redovni profesor|12|0

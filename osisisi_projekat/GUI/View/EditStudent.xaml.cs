@@ -106,7 +106,7 @@ namespace GUI.View
                 property.SetValue(to, property.GetValue(from, null), null);
         }
 
-       
+       //Dodavanje
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
@@ -124,6 +124,9 @@ namespace GUI.View
             DeletePredmetStudent();
             
         }
+
+ 
+
         private void DeletePredmetStudent()
         {
             if (isDeleted && SelectedPredmet != null)
@@ -143,6 +146,28 @@ namespace GUI.View
                 LoadNepolozeniPredmeti();
 
                 isDeleted = false;
+            }
+        }
+
+        //Polaganje
+        bool isPolaganje = false;
+        private void Polaganje_Click(object sender, RoutedEventArgs e)
+        {
+            isPolaganje = true;
+            Polaganje();
+
+        }
+
+        private void Polaganje()
+        {
+            if (isPolaganje && SelectedPredmet != null)
+            {
+                PolaganjePredmetaStudenta addWindow = new PolaganjePredmetaStudenta(Student, SelectedPredmet);
+                addWindow.Owner = this;
+                addWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                addWindow.Show();
+
+                isPolaganje = false;
             }
         }
 

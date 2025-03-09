@@ -1,2 +1,2 @@
-0|Jovana|Paldrmic|01.01.0001. 00:00:00|316262626|joca@gmail.com|1|0|BUDZET|TRECA|0
-1|kdo|kos|01.01.0001. 00:00:00|0239000|jdsia@gmail.com|4|1|BUDZET|PRVA|0
+0|Jovana|Vlasaklic|01.01.0001. 00:00:00|12122222|joca@gmail.com|2|0|BUDZET|TRECA|0
+1|Teodora|Milicevic|01.01.0001. 00:00:00|1111111|tea@gmail.com|3|1|BUDZET|TRECA|0
