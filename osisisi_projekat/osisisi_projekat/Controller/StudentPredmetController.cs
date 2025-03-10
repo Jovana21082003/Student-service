@@ -23,6 +23,7 @@ namespace osisisi_projekat.Controller
         public List<StudentPredmet> GetAllOdnosi()
         {
             return _studentpredmet.GetAllNepolozeni();
+            
         }
 
         public List<Student> GetAllPaliStudenti(Predmet p)

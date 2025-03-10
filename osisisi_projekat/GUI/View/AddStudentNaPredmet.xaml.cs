@@ -26,9 +26,18 @@ namespace GUI.View
     {
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public PredmetDTO SelectedPredmet { get; set; }
+
+        public PredmetDTO pomocniPredmet;
+
+        public PredmetDTO PomocniPredmet
+        {
+            get { return pomocniPredmet; }
+            set { pomocniPredmet = value; }
+        }
         private PredmetController subjectsController { get; set; }
         private StudentPredmetController studentpredmetController { get; set; }
 
+        public bool IsSuccess { get; private set; } = false;
         private OcenaController ocenaController { get; set; }
         private StudentDTO studentDTO { get; set; }
 
@@ -97,7 +106,10 @@ namespace GUI.View
             if (SelectedPredmet!=null)
             {
                 studentpredmetController.Add(studentDTO.ToStudent(), SelectedPredmet.ToPredmet());
-               
+                IsSuccess = true;
+                PomocniPredmet = new PredmetDTO();
+                CopyProperties(SelectedPredmet,PomocniPredmet);
+                Update();
             }
            
         }
@@ -105,6 +117,7 @@ namespace GUI.View
         // Klik za dugme Odustani
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
+            IsSuccess = false;
             this.Close();
         }
     }

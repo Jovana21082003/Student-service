@@ -16,6 +16,7 @@ using System.Windows.Shapes;
 using System.Reflection;
 using osisisi_projekat.Controller;
 using System.ComponentModel;
+using System.Windows.Forms;
 
 
 namespace GUI.View
@@ -27,6 +28,8 @@ namespace GUI.View
     {
         public StudentDTO Student { get; set; }
         public PredmetDTO Predmet { get; set; }
+
+        public bool IsSuccess { get; private set; } = false;
 
         private int _izabranaOcena;
         public int IzabranaOcena
@@ -85,9 +88,11 @@ namespace GUI.View
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             studentPredmetController.Polaganje(Student.ToStudent(), Predmet.ToPredmet(), _izabranaOcena, _datumpolaganja);
+            IsSuccess = true;
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
+            IsSuccess=false;
             this.Close();
         }
 

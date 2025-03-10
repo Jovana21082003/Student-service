@@ -112,7 +112,14 @@ namespace GUI.View
         {
             
             AddStudentNaPredmet addWindow = new AddStudentNaPredmet(Student);
-            addWindow.Show(); 
+            addWindow.ShowDialog();
+
+            if (addWindow.IsSuccess && addWindow.PomocniPredmet != null)
+            {
+
+                Predmeti.Add(addWindow.PomocniPredmet);
+            }
+            
         }
 
         //Brisanje
@@ -122,7 +129,8 @@ namespace GUI.View
         {
             isDeleted = true;
             DeletePredmetStudent();
-            
+           
+
         }
 
  
@@ -137,14 +145,16 @@ namespace GUI.View
                 if (dialog.IsConfirmed)
                 {
                     studentPredmetController.DeleteNepolozeni(Student.ToStudent(),SelectedPredmet.ToPredmet());
+                    Predmeti.Remove(SelectedPredmet);
+                    SelectedPredmet = null;
                     MessageBox.Show("Predmet je uspešno uklonjen.");
                 }
                 else
                 {
                     MessageBox.Show("Brisanje je otkazano.");
                 }
-                LoadNepolozeniPredmeti();
-
+               
+                
                 isDeleted = false;
             }
         }
@@ -165,8 +175,16 @@ namespace GUI.View
                 PolaganjePredmetaStudenta addWindow = new PolaganjePredmetaStudenta(Student, SelectedPredmet);
                 addWindow.Owner = this;
                 addWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                addWindow.Show();
+                addWindow.ShowDialog();
 
+
+                if (addWindow.IsSuccess)  
+                {
+                    
+                    Predmeti.Remove(SelectedPredmet);
+                    SelectedPredmet = null;
+                }
+                
                 isPolaganje = false;
             }
         }

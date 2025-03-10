@@ -1,2 +1,3 @@
 0|Jovana|Vlasaklic|01.01.0001. 00:00:00|12122222|joca@gmail.com|2|0|BUDZET|TRECA|0
 1|Teodora|Milicevic|01.01.0001. 00:00:00|1111111|tea@gmail.com|3|1|BUDZET|TRECA|0
+2|Janko|Jankovic|01.01.0001. 00:00:00|1222122|janka@gmail.com|4|2|BUDZET|TRECA|0

@@ -130,9 +130,11 @@ namespace osisisi_projekat.DAO
                 StudentPredmet polaganje = new StudentPredmet(id, s.Id, p.Id);
                 _nepolozeni.Add(polaganje);
                 _storage.Save(_nepolozeni);
+                List<Predmet> predemti = dobaviNepolozenePredmete(s);
+                List<Student> studenti = dobaviStudenteZaPredmet(p);
                 return;
             }
-
+           
             return;
             
         }
