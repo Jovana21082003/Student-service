@@ -23,6 +23,7 @@ namespace osisisi_projekat.Controller
         public List<StudentPredmet> GetAllOdnosi()
         {
             return _studentpredmet.GetAllNepolozeni();
+            
         }
 
         public List<Student> GetAllPaliStudenti(Predmet p)
@@ -55,6 +56,12 @@ namespace osisisi_projekat.Controller
         {
             _studentpredmet.UkloniNepolozeni(s, p);
             _studentpredmet._subject.NotifyObservers();
+        }
+
+        public void Polaganje(Student s,Predmet p, int ocena, DateTime datum)
+        {
+            _studentpredmet.PolozioPredmet(s, p, ocena, datum);
+           _studentpredmet._subject.NotifyObservers();
         }
 
         public void Subscribe(IObserver observer)

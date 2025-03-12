@@ -1,16 +1,6 @@
-0|Partizanska |12|NS|SRB
-1|BVK|22|VS|SRB
-3|bvk|12|vs|srb
-4|jjij|213|sji|jis
-5||||
-6||||
-7||||
-8||||
-9||||
-10||||
-11||||
-12||||
-13||||
-14||||
-15||||
-16|djok|2|djo|jodj
+0|BSK|11|VS|SRB
+1|BVK|11|VS|SRB
+2|BVK|22|VS|SRB
+3|jna|11|bdp|srb
+4|BVK|11|VS|SRB
+5|bsk|11|vs|srb

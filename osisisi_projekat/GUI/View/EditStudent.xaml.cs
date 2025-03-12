@@ -106,13 +106,20 @@ namespace GUI.View
                 property.SetValue(to, property.GetValue(from, null), null);
         }
 
-       
+       //Dodavanje
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
             
             AddStudentNaPredmet addWindow = new AddStudentNaPredmet(Student);
-            addWindow.Show(); 
+            addWindow.ShowDialog();
+
+            if (addWindow.IsSuccess && addWindow.PomocniPredmet != null)
+            {
+
+                Predmeti.Add(addWindow.PomocniPredmet);
+            }
+            
         }
 
         //Brisanje
@@ -122,8 +129,12 @@ namespace GUI.View
         {
             isDeleted = true;
             DeletePredmetStudent();
-            
+           
+
         }
+
+ 
+
         private void DeletePredmetStudent()
         {
             if (isDeleted && SelectedPredmet != null)
@@ -134,15 +145,47 @@ namespace GUI.View
                 if (dialog.IsConfirmed)
                 {
                     studentPredmetController.DeleteNepolozeni(Student.ToStudent(),SelectedPredmet.ToPredmet());
+                    Predmeti.Remove(SelectedPredmet);
+                    SelectedPredmet = null;
                     MessageBox.Show("Predmet je uspešno uklonjen.");
                 }
                 else
                 {
                     MessageBox.Show("Brisanje je otkazano.");
                 }
-                LoadNepolozeniPredmeti();
-
+               
+                
                 isDeleted = false;
+            }
+        }
+
+        //Polaganje
+        bool isPolaganje = false;
+        private void Polaganje_Click(object sender, RoutedEventArgs e)
+        {
+            isPolaganje = true;
+            Polaganje();
+
+        }
+
+        private void Polaganje()
+        {
+            if (isPolaganje && SelectedPredmet != null)
+            {
+                PolaganjePredmetaStudenta addWindow = new PolaganjePredmetaStudenta(Student, SelectedPredmet);
+                addWindow.Owner = this;
+                addWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                addWindow.ShowDialog();
+
+
+                if (addWindow.IsSuccess)  
+                {
+                    
+                    Predmeti.Remove(SelectedPredmet);
+                    SelectedPredmet = null;
+                }
+                
+                isPolaganje = false;
             }
         }
 

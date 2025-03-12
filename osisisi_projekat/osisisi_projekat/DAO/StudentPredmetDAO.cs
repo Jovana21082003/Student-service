@@ -130,9 +130,11 @@ namespace osisisi_projekat.DAO
                 StudentPredmet polaganje = new StudentPredmet(id, s.Id, p.Id);
                 _nepolozeni.Add(polaganje);
                 _storage.Save(_nepolozeni);
+                List<Predmet> predemti = dobaviNepolozenePredmete(s);
+                List<Student> studenti = dobaviStudenteZaPredmet(p);
                 return;
             }
-
+           
             return;
             
         }
@@ -164,6 +166,24 @@ namespace osisisi_projekat.DAO
             //azuriranje lista
             List<Predmet> predemti = dobaviNepolozenePredmete(s);
             List<Student> studenti = dobaviStudenteZaPredmet(p);
+
+        }
+
+        //Situacija kada student polozi predmet
+
+        public void PolozioPredmet(Student s, Predmet p, int ocena, DateTime datum)
+        {
+            StudentPredmet odnos = dobaviOdnos(s, p);
+
+            if(odnos == null)
+            {
+                return;
+
+            }
+            RemoveStudentPredmet(odnos.Id);
+            List<Predmet> predemti = dobaviNepolozenePredmete(s);
+            List<Student> studenti = dobaviStudenteZaPredmet(p);
+            _ocenaDAO.polozio(s,p,ocena,datum);
 
         }
 

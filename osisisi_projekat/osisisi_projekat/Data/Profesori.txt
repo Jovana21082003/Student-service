@@ -1,13 +1,3 @@
-1|Milan|Rapajic|01.01.0001. 00:00:00|1111111|rapaja@uns.ac.rs|3|111111111|profa|12|0
-2|Marko|Marković|01.01.0001. 00:00:00|0641234567|marko.markovic@example.com|5|123456789|Vanredni profesor|10|0
-3|Marko|Marković|01.01.0001. 00:00:00|0641234567|marko.markovic@example.com|6|123456789|Vanredni profesor|10|0
-4|Marko|Marković|01.01.0001. 00:00:00|0641234567|marko.markovic@example.com|7|123456789|Vanredni profesor|10|0
-5|Marko|Marković|01.01.0001. 00:00:00|0641234567|marko.markovic@example.com|8|123456789|Vanredni profesor|10|0
-6|Marko|Markovic|01.01.0001. 00:00:00|||9|||0|0
-7|Marko|Markovic|01.01.0001. 00:00:00|||10|||0|0
-8|Marko|Markovic|01.01.0001. 00:00:00|||11|||0|0
-9|Marko|Markovic|01.01.0001. 00:00:00|||12|||0|0
-10|Marko|Markovic|01.01.0001. 00:00:00|||13|||0|0
-11|Marko|Markovic|01.01.0001. 00:00:00|||14|||0|0
-12|Marko|Markovic|01.01.0001. 00:00:00|||15|||0|0
-13|sajmka|mskam|01.01.0001. 00:00:00|808430284|dml@gmail.com|16|2121212121|jd|10|0
+0|Miodrag|Djukic|01.01.0001. 00:00:00|12222222|misa@gmail.com|0|1111111111|redovni profesor|17|0
+1|Zeljko|Vukovic|01.01.0001. 00:00:00|111111111|zeljko@gmail.com|1|111111111|redovni profesor|12|0
+2|Nebojsa|Ralevic|01.01.0001. 00:00:00|1212122|nebojsa@gmail.com|5|121212121|profa|16|0
