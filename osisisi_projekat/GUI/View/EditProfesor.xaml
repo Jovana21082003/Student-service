@@ -349,8 +349,87 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
                 </StackPanel>
 
             </MenuItem>
-            <MenuItem Header="Polozeni"/>
-            <MenuItem Header="Nepolozeni"/>
+
+            <MenuItem Header="Predmeti">
+
+                <Grid>
+                    
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        
+                        <RowDefinition Height="*"/>
+                        
+                    </Grid.RowDefinitions>
+
+                    <!-- Dugmad za akcije -->
+                    <StackPanel x:Name="buttonsStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10" Grid.Row="0">
+                        <Button x:Name="dodajBtn" Content="Dodaj predmet" Width="100" Height="30" Margin="5,0" Click="DodajPredmet_Click">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                        <Button x:Name="obrisiBtn" Content="Ukloni predmet" Width="100" Height="30" Margin="5,0" Click="UkloniPredmet_Click">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                       
+                    </StackPanel>
+
+
+                    <!-- DataGrid sa predmetima -->
+                    <DataGrid Height="300" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                         AutoGenerateColumns="False"
+                         x:Name="PredmetiDataGrid"
+                         ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+                     SelectionMode="Single" IsReadOnly="True"
+                         Grid.Row="1" GridLinesVisibility="Vertical" 
+          HorizontalGridLinesBrush="Transparent"
+          VerticalGridLinesBrush="Black">
+                        
+
+                        <!-- Stilovi zaglavlja -->
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding PredmetID}" Width=" 100" MinWidth="80"/>
+
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding NazivPredmeta}"  Width=" 100" MinWidth="80"/>
+
+
+                            <DataGridTextColumn Header="Semestar" Binding="{Binding SemestarStudija}"  Width=" 100" MinWidth="80"/>
+
+                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodinaStudiranja}"  Width=" 100" MinWidth="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+
+
+
+            </MenuItem>
         </Menu>
     </Grid>
 </Window>

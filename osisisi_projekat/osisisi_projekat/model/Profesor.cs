@@ -76,6 +76,12 @@ namespace osisisi_projekat.Model
 
         public List<Predmet> getSpisakPredmeta()
         {
+            //
+            if (_spisakPredmeta == null)
+            {
+                _spisakPredmeta = new List<Predmet>();
+            }
+
             return _spisakPredmeta;
         }
        

@@ -29,6 +29,8 @@ namespace GUI.View
         private ProfesorController professorsController;
         private AdresaController adressController;
         private KatedraController katedraController;
+
+        private readonly int _profesorId;
         public ProfesorDTO Profesor { get; set; }
 
         private readonly ProfesorDTO teacherDTO;
@@ -67,6 +69,33 @@ namespace GUI.View
                 MinusButton.IsEnabled = true;
             }
         }
+
+        private void DodajPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            DodajPredmetProfesoru addWindow = new DodajPredmetProfesoru(_profesorId);
+
+
+            
+
+            addWindow.Show();
+
+        }
+
+      /* private void DodajPredmeteNaProfesoru(List<PredmetDTO> dodatiPredmeti)
+        {
+            // Dodeljujemo predmete profesoru ili nešto drugo po potrebi
+            foreach (var predmet in dodatiPredmeti)
+            {
+                // Dodaj predmet profesoru ili ažuriraj spisak
+                getSpisakPredmeta().Add(predmet); // Na primer, dodeljujemo predmet
+            }
+
+            // Onda možeš da osvežiš prikaz ili nešto drugo
+            MessageBox.Show("Predmet je uspešno dodeljen profesoru.");
+        }*/
+
+        private void UkloniPredmet_Click(object sender, RoutedEventArgs e) { }  
+
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {

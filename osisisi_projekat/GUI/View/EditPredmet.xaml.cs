@@ -112,12 +112,17 @@ namespace GUI.View
         }
        
         private void PlusButton_Click(object sender, RoutedEventArgs e) {
-
-            DodavanjeProfesoraNaPredmet window = new DodavanjeProfesoraNaPredmet();
-            window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
-            window.Owner = this;
-            window.Show();
-
+            if (DataContext is PredmetDTO predmet && predmet != null)
+            {
+                DodavanjeProfesoraNaPredmet window = new DodavanjeProfesoraNaPredmet();
+                window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
+                window.Owner = this;
+                window.Show();
+            }
+            else
+            {
+                MessageBox.Show("Nije izabran predmet!", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void ProfesorWindow_ProfesorSelected(ProfesorDTO selectedProfesor)

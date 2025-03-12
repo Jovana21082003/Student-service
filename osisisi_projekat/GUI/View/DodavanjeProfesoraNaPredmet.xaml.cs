@@ -19,7 +19,7 @@ using osisisi_projekat.Model;
 
 namespace GUI.View
 {
-  
+
     public partial class DodavanjeProfesoraNaPredmet : Window, IObserver
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }

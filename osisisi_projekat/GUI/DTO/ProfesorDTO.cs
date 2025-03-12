@@ -232,7 +232,10 @@ namespace GUI.DTO
             }
 
         }
+        //DODATO
+        public List<PredmetDTO> Predmeti { get; set; } = new List<PredmetDTO>();
 
+        //
 
         private List<Predmet> spisakPredmeta;
 
@@ -284,6 +287,8 @@ namespace GUI.DTO
             }
         }
 
+        
+
         public ProfesorDTO()
         {
             _katedra = new Katedra();
@@ -316,7 +321,7 @@ namespace GUI.DTO
             }
 
 
-
+            
             setKatedraFakulteta(p.getKatedra());
 
             brLicne = p.BrLicne;

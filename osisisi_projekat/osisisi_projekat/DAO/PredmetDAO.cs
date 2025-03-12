@@ -79,7 +79,12 @@ using System.Linq;
         {
             return _predmeti;
         }
+        // dodato 
+        public void SavePredmeti()
+        {
+            _storage.Save(_predmeti);
+        }
 
-     }
+    }
 
 }

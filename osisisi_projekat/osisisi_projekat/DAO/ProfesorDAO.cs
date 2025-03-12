@@ -37,6 +37,11 @@ namespace osisisi_projekat.DAO
             AdresaDAO adresaDAO = new AdresaDAO();
             p.AdresaId = adresaDAO.GenerateId();
             _profesori.Add(p);
+            //
+            if (p.getAdresa() == null)
+            {
+                p.setAdresa(new Adresa());  // Kreiraj praznu adresu ako je null
+            }
             p.getAdresa().Id = p.AdresaId;
              List<Adresa> _adrese;
              Storage<Adresa> _storage_pom;
@@ -110,6 +115,54 @@ namespace osisisi_projekat.DAO
 
             return oldProfesor;
         }
+
+        //dodavanje predmeta profesoru
+
+        //NOVO
+        public void DodajPredmeteProfesoru(int profesorId, List<int> predmetIds)
+        {
+            Profesor profesor = GetProfesorById(profesorId);
+            if (profesor == null)
+            {
+                System.Console.WriteLine("Profesor nije pronađen");
+                return;
+            }
+
+            PredmetDAO predmetDAO = new PredmetDAO();
+            List<Predmet> predmetiZaDodavanje = predmetDAO.GetAllPredmeti()
+                .Where(p => predmetIds.Contains(p.Id))
+                .ToList();
+
+            if (predmetiZaDodavanje.Count == 0)
+            {
+                System.Console.WriteLine("Nema validnih predmeta za dodavanje");
+                return;
+            }
+
+            
+            if (profesor.getSpisakPredmeta() == null)
+            {
+                profesor.setSpisakPredmeta(new List<Predmet>());
+            }
+
+            profesor.getSpisakPredmeta().AddRange(predmetiZaDodavanje);
+
+            // Dodavanje predmeta profesoru
+            foreach (var predmet in predmetiZaDodavanje)
+            {
+                predmet.ProfesorId = profesor.Id;
+                predmet.setNastavnik(profesor);
+            }
+
+            
+            _storage.Save(_profesori);
+
+
+        
+        }
+
+
+
 
     }
 }

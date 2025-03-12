@@ -1,2 +1,16 @@
 0|e2e1|Matematicka analiza 1|ZIMSKI|0|DRUGA|9
 1|122|OISIS|LETNJI|0|TRECA|12
+2||Matematika|LETNJI|2|TRECA|6
+3||Matematika|LETNJI|3|TRECA|6
+4||Matematika|LETNJI|4|TRECA|6
+5||Matematika|LETNJI|5|TRECA|6
+6||Matematika|LETNJI|0|PRVA|0
+7||Matematika|LETNJI|0|PRVA|0
+8||Matematika|LETNJI|0|PRVA|0
+9||Matematika|LETNJI|0|PRVA|0
+10||Matematika|LETNJI|0|PRVA|0
+11||oisisi|LETNJI|0|PRVA|0
+12||Matematika|LETNJI|0|PRVA|0
+13||oisisi|LETNJI|0|PRVA|0
+14||Matematika|LETNJI|0|PRVA|0
+15||oisisi|LETNJI|0|PRVA|0

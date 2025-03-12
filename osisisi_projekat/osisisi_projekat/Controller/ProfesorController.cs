@@ -8,23 +8,30 @@ using osisisi_projekat.Model;
 using osisisi_projekat.DAO;
 using osisisi_projekat.Observer;
 
+
 namespace osisisi_projekat.Controller
 {
     public class ProfesorController
     {
         public readonly ProfesorDAO _profesori;
+        public readonly PredmetDAO _predmeti;
 
         public ProfesorController()
         {
             
             _profesori = new ProfesorDAO();
+            _predmeti = new PredmetDAO();
             _profesori.ProfesorSubject = new Subject();
         }
 
         public List<Profesor> GetAllProfesori()
         {
             return _profesori.GetAllProfesori();
+                //
+
         }
+
+       
 
         public void Add(Profesor profesor)
         {
@@ -44,6 +51,20 @@ namespace osisisi_projekat.Controller
             _profesori.ProfesorSubject.NotifyObservers();
             return retVal;
         }
+        //NOVO
+        public void DodajPredmeteProfesoru(int profesorId, List<int> predmetIds) 
+        {
+            _profesori.DodajPredmeteProfesoru(profesorId, predmetIds);
+            _profesori.ProfesorSubject.NotifyObservers();
+        
+        }
+        //NOVO
+        public Profesor GetProfesorById(int profesorId)
+        {
+            return GetAllProfesori().FirstOrDefault(p => p.Id == profesorId);
+        }
+
+
         public void Subscribe(IObserver observer)
         {
             _profesori.ProfesorSubject.Subscribe(observer);
