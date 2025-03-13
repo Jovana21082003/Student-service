@@ -12,12 +12,16 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using osisisi_projekat.Observer;
+using System.Collections.ObjectModel;
+
 
 namespace GUI.View
 {
@@ -29,6 +33,8 @@ namespace GUI.View
         private ProfesorController professorsController;
         private AdresaController adressController;
         private KatedraController katedraController;
+        private PredmetController predmetController;
+        public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
 
         private readonly int _profesorId;
         public ProfesorDTO Profesor { get; set; }
@@ -43,6 +49,7 @@ namespace GUI.View
             this.adressController = adressController;
             this.katedraController = katedraController;
             this.professorsController = professorsController;
+            predmetController = new PredmetController();
             this.Profesor = new ProfesorDTO(); 
             CopyProperties(profesorDTO, this.Profesor);
 
@@ -50,6 +57,8 @@ namespace GUI.View
             this.Profesor.SetKatedraName(s);
 
             teacherDTO = profesorDTO;
+            DostupniPredmeti = new ObservableCollection<PredmetDTO>();
+            LoadPredmeti();
             DataContext = this;
             InitializeComponent();
             UpdateButtonState();
@@ -81,18 +90,43 @@ namespace GUI.View
 
         }
 
-      /* private void DodajPredmeteNaProfesoru(List<PredmetDTO> dodatiPredmeti)
+        /* private void DodajPredmeteNaProfesoru(List<PredmetDTO> dodatiPredmeti)
+          {
+              // Dodeljujemo predmete profesoru ili nešto drugo po potrebi
+              foreach (var predmet in dodatiPredmeti)
+              {
+                  // Dodaj predmet profesoru ili ažuriraj spisak
+                  getSpisakPredmeta().Add(predmet); // Na primer, dodeljujemo predmet
+              }
+
+              // Onda možeš da osvežiš prikaz ili nešto drugo
+              MessageBox.Show("Predmet je uspešno dodeljen profesoru.");
+          }*/
+
+        private void LoadPredmeti()
         {
-            // Dodeljujemo predmete profesoru ili nešto drugo po potrebi
-            foreach (var predmet in dodatiPredmeti)
+
+            DostupniPredmeti.Clear();
+
+            // Pronalazimo profesora
+            Profesor profesor = professorsController.GetProfesorById(Profesor.Id);
+            if (profesor == null)
             {
-                // Dodaj predmet profesoru ili ažuriraj spisak
-                getSpisakPredmeta().Add(predmet); // Na primer, dodeljujemo predmet
+                
+                Close();
+                return;
             }
 
-            // Onda možeš da osvežiš prikaz ili nešto drugo
-            MessageBox.Show("Predmet je uspešno dodeljen profesoru.");
-        }*/
+            // Pronalazimo predmete koje još ne predaje
+            List<Predmet> predmetiKojeNePredaje = predmetController.GetPredaje(profesor);
+
+            foreach (var predmet in predmetiKojeNePredaje)
+            {
+                DostupniPredmeti.Add(new PredmetDTO(predmet));
+            }
+
+            
+        }
 
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e) { }  
 
@@ -110,7 +144,7 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Profesor ne moze biti azuriran. Nisu validna sva polja.");
+                System.Windows.MessageBox.Show("Profesor ne moze biti azuriran. Nisu validna sva polja.");
             }
 
         }

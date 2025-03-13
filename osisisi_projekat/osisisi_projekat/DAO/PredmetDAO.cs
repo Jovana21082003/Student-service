@@ -80,7 +80,7 @@ using System.Linq;
             return _predmeti;
         }
 
-        //Dodavanje-za prosledjenog profesora dobaviti listu predmeta koju ne predaje
+        //Za prosledjenog profesora dobaviti listu predmeta koju ne predaje
         public List<Predmet> GetAllNepredaje(Profesor p)
         {
             List<Predmet> _nepredaje = new List<Predmet>();
@@ -88,6 +88,23 @@ using System.Linq;
             foreach(Predmet _predmet in _predmeti)
             {
                 if (_predmet.ProfesorId != p.Id)
+                {
+                    _nepredaje.Add(_predmet);
+                }
+            }
+
+            return _nepredaje;
+
+        }
+
+        //Za prosledjenog profesora dobaviti listu predmeta koje predaje
+        public List<Predmet> GetAllPredaje(Profesor p)
+        {
+            List<Predmet> _nepredaje = new List<Predmet>();
+
+            foreach (Predmet _predmet in _predmeti)
+            {
+                if (_predmet.ProfesorId == p.Id)
                 {
                     _nepredaje.Add(_predmet);
                 }
