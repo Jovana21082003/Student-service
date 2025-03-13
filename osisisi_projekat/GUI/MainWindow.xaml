@@ -41,7 +41,8 @@
                         <MenuItem Header="Predmeti" Click="OpenPredmetiTab_Click" />
                         <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
                         <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
-                    </MenuItem>
+                    <MenuItem Header="Student_Profesori" Click="OpenStudentProfesori_Click"/>
+                </MenuItem>
                     <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + C">
                         <MenuItem.Icon>
                             <Image Source="/Ikone/close.ico" Width="16" Height="18"/>
