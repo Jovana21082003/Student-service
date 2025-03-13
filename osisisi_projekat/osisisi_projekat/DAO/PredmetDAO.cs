@@ -93,8 +93,8 @@ using System.Linq;
                 }
             }
 
-            return _nepredaje;
 
+            return _nepredaje;
         }
 
         //Za prosledjenog profesora dobaviti listu predmeta koje predaje

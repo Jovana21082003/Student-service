@@ -81,6 +81,21 @@ namespace osisisi_projekat.DAO
             return _profesori;
         }
 
+        public List<Profesor> getAllNaKatedri(Katedra k)
+        {
+            List<Profesor> profesori = new List<Profesor>();
+
+            foreach (Profesor p in _profesori)
+            {
+                if (p.KatedraId == k.Id)
+                {
+                    profesori.Add(p);
+                }
+            }
+
+            return profesori;
+        }
+
         public Profesor UpdateProfesor(Profesor p)
         {
             Storage<Adresa> _storage_pom;
@@ -161,7 +176,9 @@ namespace osisisi_projekat.DAO
         
         }
 
+        
 
+       
 
 
     }

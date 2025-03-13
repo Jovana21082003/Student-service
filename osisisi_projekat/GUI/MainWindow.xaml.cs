@@ -237,7 +237,7 @@ namespace GUI
                 addKatedra.Show();
                 Update();
                 isAddIconClicked = false;
-                isStudentClicked = false;
+                isKatedraClicked = false;
             }
 
         }
@@ -1571,5 +1571,23 @@ namespace GUI
         {
 
         }
-    }
+
+        bool isPrikazClicked = false;
+        private void Predmeti_na_Katedri_Click(object sender, RoutedEventArgs e)
+        {
+            isPrikazClicked = true;
+            prikaziPredmete();
+        }
+
+        private void prikaziPredmete()
+        {
+            if (isPrikazClicked && SelectedKatedra != null)
+            {
+
+                PredmetiNaKatedri k = new PredmetiNaKatedri(SelectedKatedra);
+                k.Show();
+                isPrikazClicked = false;
+            }
+        }
+}
 }

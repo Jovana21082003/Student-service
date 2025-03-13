@@ -51,6 +51,11 @@ namespace osisisi_projekat.Controller
             _profesori.ProfesorSubject.NotifyObservers();
             return retVal;
         }
+
+        public List<Profesor> GetAllProfesoriNaKatedri (Katedra k)
+        {
+            return _profesori.getAllNaKatedri(k);
+        }
         //NOVO
         public void DodajPredmeteProfesoru(int profesorId, List<int> predmetIds) 
         {
