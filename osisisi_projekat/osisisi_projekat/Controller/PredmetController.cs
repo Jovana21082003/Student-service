@@ -25,6 +25,11 @@ namespace osisisi_projekat.Controller
             return _predmeti.GetAllPredmeti();
         }
 
+        public List<Predmet>GetNePredaje(Profesor p)
+        {
+            return _predmeti.GetAllNepredaje(p);
+        }
+
         public void Add(Predmet predmet)
         {
             _predmeti.AddPredmet(predmet);

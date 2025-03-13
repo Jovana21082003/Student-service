@@ -61,8 +61,7 @@ namespace GUI.View
             }
 
             // Pronalazimo predmete koje još ne predaje
-            var sviPredmeti = _predmetController.GetAllPredmeti();
-            var predmetiKojeNePredaje = sviPredmeti.Where(p => !profesor.getSpisakPredmeta().Any(pp => pp.Id == p.Id));
+            List<Predmet> predmetiKojeNePredaje = _predmetController.GetNePredaje(profesor);
 
             foreach (var predmet in predmetiKojeNePredaje)
             {
@@ -74,7 +73,7 @@ namespace GUI.View
         
 
         private void Dodaj_Click(object sender, RoutedEventArgs e) {
-
+            /*
             if (SelectedPredmet != null)
             {
                 List<int> predmetIds = new List<int> { SelectedPredmet.Id };
@@ -89,6 +88,7 @@ namespace GUI.View
             {
                 MessageBox.Show("Morate izabrati predmet", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);   
             }
+            */
         
         }
 
