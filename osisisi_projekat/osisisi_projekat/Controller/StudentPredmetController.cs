@@ -36,6 +36,8 @@ namespace osisisi_projekat.Controller
             return _studentpredmet.dobaviNepolozenePredmete(s);
         }
 
+
+
         public StudentPredmet Odnos(Student s, Predmet p)
         {
             return _studentpredmet.dobaviOdnos(s, p);

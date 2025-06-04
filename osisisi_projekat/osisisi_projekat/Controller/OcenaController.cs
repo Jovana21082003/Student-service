@@ -51,6 +51,14 @@ namespace osisisi_projekat.Controller
             _ocene.OcenaSubject.NotifyObservers();
         }
 
+        public List<OcenaNaIspitu> SviPolozeniStudent(Student s) 
+        
+        {
+                return  _ocene.dobaviPolozeneIspite(s);
+            
+        }
+
+
         public void Undo(Student s, Predmet p)
         {
             _ocene.ponisti(s,p);

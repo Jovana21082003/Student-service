@@ -119,6 +119,9 @@ namespace GUI
                 StudentDTO studentDTO = new StudentDTO(s);
                 // Assuming ProfesorDTO has a property for Address Id
                 var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
+
+                //dodati za indeks kao sto je za profora
+
                 if (adresa != null)
                 {
                     studentDTO.setAdresaStanovanja(adresa.ToAdresa());
@@ -1457,6 +1460,10 @@ namespace GUI
                 UpdatePredmetDataGrid();
             }
         
+            //dodati slicno za studenta
+
+
+
         }
 
         //PAGINACIJA
@@ -1475,7 +1482,7 @@ namespace GUI
             }
         }
 
-     
+
         private void PreviousPage_Click(object sender, RoutedEventArgs e)
         {
             if (currentPageProfesor > 1)

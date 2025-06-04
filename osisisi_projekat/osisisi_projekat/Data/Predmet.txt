@@ -7,3 +7,5 @@
 6|12|Fizika|LETNJI|1|TRECA|12
 7|12211|Sociologija|LETNJI|2|TRECA|3
 8|122112|engleski|LETNJI|2|PRVA|12
+9||Matematika|LETNJI|0|PRVA|0
+10||oisisi|LETNJI|0|PRVA|0

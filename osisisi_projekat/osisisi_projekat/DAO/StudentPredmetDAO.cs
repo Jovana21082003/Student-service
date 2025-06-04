@@ -15,6 +15,7 @@ namespace osisisi_projekat.DAO
         private readonly Storage<StudentPredmet> _storage;
 
         private readonly PredmetDAO _predmetDAO;
+        private readonly ProfesorDAO _profesorDAO;
         private readonly StudentDao _studentDao;
         private readonly OcenaDAO _ocenaDAO;
 
@@ -29,7 +30,9 @@ namespace osisisi_projekat.DAO
             _predmetDAO = new PredmetDAO();
             _studentDao = new StudentDao();
             _ocenaDAO = new OcenaDAO();
+            _profesorDAO = new ProfesorDAO();
             _subject = new Subject();
+
 
         }
 
@@ -44,6 +47,40 @@ namespace osisisi_projekat.DAO
         {
             return _nepolozeni;
         }
+
+        //profesorStudent tacka
+        public List<Student> GetSviStudenti(List<Predmet> p)
+        {
+            List<int> studentiIds = new List<int>();
+
+            List<StudentPredmet> nepolozeni = GetAllNepolozeni();
+
+            foreach (Predmet predmet in p)
+            {
+                foreach (StudentPredmet sp in nepolozeni)
+                {
+                    if (sp.PredmetId == predmet.Id && !studentiIds.Contains(sp.StudentId))
+                    {
+                        studentiIds.Add(sp.StudentId);
+                    }
+                }
+            }
+
+            List<Student>studenti = _studentDao.GetAllStudenti();
+            List<Student> trazeni = new List<Student>();
+
+            foreach (Student s in studenti)
+            {
+                if (studentiIds.Contains(s.Id))
+                {
+                    trazeni.Add(s);
+                }
+            }
+            return trazeni;
+
+        }
+
+
 
         public StudentPredmet GetStudentPredmetById(int id)
         {

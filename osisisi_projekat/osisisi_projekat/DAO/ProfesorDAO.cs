@@ -131,6 +131,19 @@ namespace osisisi_projekat.DAO
             return oldProfesor;
         }
 
+        // dobavvljanje svih predmeta koje profesor predaje 
+        public List<Predmet> GetSviPredmeti(int profesorId) 
+        {
+            PredmetDAO predmetDAO = new PredmetDAO();
+            List<Predmet> predmetiZaDodavanje = predmetDAO.GetAllPredmeti()
+                .Where(p => p.ProfesorId == profesorId)
+                .ToList();
+
+            return predmetiZaDodavanje;
+
+        }
+
+
         //dodavanje predmeta profesoru
 
         //NOVO

@@ -73,6 +73,16 @@ namespace GUI.View
                 Predmeti.Add(new PredmetDTO(predmet));
             }
         }
+
+        //   realizovatiii funkciju za prikaz 
+
+        private void LoadPolozeniPredmeti() 
+        
+        { 
+        
+        
+        
+        }
     
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

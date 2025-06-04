@@ -184,6 +184,7 @@ namespace osisisi_projekat.DAO
         }
 
         //Situacija kada student zeli da ponisti ocenu
+        //8.14 
 
         public void ponisti(Student s, Predmet p)
         {
