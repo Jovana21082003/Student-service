@@ -50,7 +50,8 @@ namespace GUI.View
             this.katedraController = katedraController;
             this.professorsController = professorsController;
             predmetController = new PredmetController();
-            this.Profesor = new ProfesorDTO(); 
+            this.Profesor = new ProfesorDTO();
+            _profesorId = profesorDTO.Id;
             CopyProperties(profesorDTO, this.Profesor);
 
             string s = profesorDTO.getKatedraFakulteta().NazivKatedre;
@@ -117,10 +118,10 @@ namespace GUI.View
                 return;
             }
 
-            // Pronalazimo predmete koje još ne predaje
-            List<Predmet> predmetiKojeNePredaje = predmetController.GetPredaje(profesor);
+            // Pronalazimo predmete koje još predaje
+            List<Predmet> predmetiKojePredaje = predmetController.GetPredaje(profesor);
 
-            foreach (var predmet in predmetiKojeNePredaje)
+            foreach (var predmet in predmetiKojePredaje)
             {
                 DostupniPredmeti.Add(new PredmetDTO(predmet));
             }

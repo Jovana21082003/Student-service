@@ -24,7 +24,7 @@ namespace GUI.View
     public partial class DodajPredmetProfesoru : Window
     {
 
-        public ObservableCollection<PredmetDTO> DostupniPredmeti {  get; set; } 
+        public List<Predmet> DostupniPredmeti {  get; set; } 
         public PredmetDTO SelectedPredmet {  get; set; }
 
         private readonly int _profesorId;
@@ -41,7 +41,7 @@ namespace GUI.View
             _profesorController = new ProfesorController();
             _predmetController = new PredmetController();
 
-            DostupniPredmeti = new ObservableCollection<PredmetDTO>();
+            DostupniPredmeti = new List<Predmet>();
             LoadPredmeti();
         
 
@@ -65,7 +65,7 @@ namespace GUI.View
 
             foreach (var predmet in predmetiKojeNePredaje)
             {
-                DostupniPredmeti.Add(new PredmetDTO(predmet));
+                DostupniPredmeti.Add(predmet);
             }
 
             listBox.ItemsSource = DostupniPredmeti;
@@ -73,22 +73,7 @@ namespace GUI.View
         
 
         private void Dodaj_Click(object sender, RoutedEventArgs e) {
-            /*
-            if (SelectedPredmet != null)
-            {
-                List<int> predmetIds = new List<int> { SelectedPredmet.Id };
-                _profesorController.DodajPredmeteProfesoru(_profesorId, predmetIds);
-
-                PredmetiDodati?.Invoke(new List<PredmetDTO> { SelectedPredmet });
-
-                this.Close();
-
-            }
-            else 
-            {
-                MessageBox.Show("Morate izabrati predmet", "Greska", MessageBoxButton.OK, MessageBoxImage.Warning);   
-            }
-            */
+           
         
         }
 

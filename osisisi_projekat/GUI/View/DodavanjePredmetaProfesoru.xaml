@@ -19,7 +19,7 @@
                    Margin="10" VerticalAlignment="Center"/>
 
         <ListBox x:Name="listBox" Grid.Row="1" Margin="10"
-                 ItemsSource="{Binding Predmeti}" DisplayMemberPath="NazivPredmeta"
+                 ItemsSource="{Binding DostupniPredmeti}" DisplayMemberPath="NazivPredmeta"
                  SelectedItem="{Binding SelectedPredmet, Mode=TwoWay}"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">

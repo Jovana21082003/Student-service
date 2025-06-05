@@ -14,8 +14,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using osisisi_projekat.Controller;
 using osisisi_projekat.Model;
-using System.Diagnostics;
-
 namespace GUI.View
 {
     /// <summary>
