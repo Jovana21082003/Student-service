@@ -1616,5 +1616,11 @@ namespace GUI
             }
 
         }
+
+        private void OpenStudentUslovPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            StudentUslov k = new StudentUslov();
+            k.Show();
+        }
 }
 }
