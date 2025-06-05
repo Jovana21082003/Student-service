@@ -36,7 +36,10 @@ namespace osisisi_projekat.Controller
             return _studentpredmet.dobaviNepolozenePredmete(s);
         }
 
-
+        public List<Student> SlusajuObaPredmeta(Predmet p1, Predmet p2)
+        {
+            return _studentpredmet.NijePolozioOba(p1, p2);
+        }
 
         public StudentPredmet Odnos(Student s, Predmet p)
         {

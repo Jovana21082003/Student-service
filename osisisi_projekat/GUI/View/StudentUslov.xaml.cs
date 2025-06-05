@@ -49,7 +49,8 @@ namespace GUI.View
 
         private void BtnSlusajuOba_Click(object sender, RoutedEventArgs e)
         {
-            // Ovde ide logika za studente koji slušaju oba predmeta
+            StudentiNisuPoloziliObaPredmeta k = new StudentiNisuPoloziliObaPredmeta(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet());
+            k.Show(); 
         }
 
         private void BtnPoloziliJedanNisuDrugi_Click(object sender, RoutedEventArgs e)

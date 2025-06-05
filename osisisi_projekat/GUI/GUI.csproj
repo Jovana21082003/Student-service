@@ -122,6 +122,9 @@
     <Compile Include="View\ProfesoriZaStudenta.xaml.cs">
       <DependentUpon>ProfesoriZaStudenta.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\StudentiNisuPoloziliObaPredmeta.xaml.cs">
+      <DependentUpon>StudentiNisuPoloziliObaPredmeta.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\StudentUslov.xaml.cs">
       <DependentUpon>StudentUslov.xaml</DependentUpon>
     </Compile>
@@ -216,6 +219,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ProfesoriZaStudenta.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\StudentiNisuPoloziliObaPredmeta.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
