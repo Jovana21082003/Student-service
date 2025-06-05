@@ -7,6 +7,7 @@ using osisisi_projekat.Model;
 using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 
+
 namespace osisisi_projekat.DAO
 {
     public class StudentPredmetDAO
@@ -140,7 +141,6 @@ namespace osisisi_projekat.DAO
 
         public StudentPredmet dobaviOdnos(Student s, Predmet p)
         {
-            StudentPredmet odnos = new StudentPredmet();
 
             foreach (StudentPredmet o in _nepolozeni)
             {
@@ -222,6 +222,87 @@ namespace osisisi_projekat.DAO
             List<Student> studenti = dobaviStudenteZaPredmet(p);
             _ocenaDAO.polozio(s,p,ocena,datum);
 
+        }
+
+
+        //Trazenje studentaa koji nisu polozili oba predmeta
+
+        public List<Student> NijePolozioOba(Predmet p1, Predmet p2)
+        {
+            List<Student> studenti = new List<Student>();
+
+            if (p1 == null || p2 == null)
+                return studenti;
+
+            // Skupovi studenata koji nisu položili p1 i p2
+            List<int> nepoloziliP1 = new List<int>();
+            List<int> nepoloziliP2 = new List<int>();
+            List<int> zajednickiIds = new List<int>();
+
+            foreach (StudentPredmet o in _nepolozeni)
+            {
+                if (o.PredmetId == p1.Id)
+                    nepoloziliP1.Add(o.StudentId);
+                else if (o.PredmetId == p2.Id)
+                    nepoloziliP2.Add(o.StudentId);
+            }
+
+            foreach (int id in nepoloziliP1)
+            {
+                if (nepoloziliP2.Contains(id))
+                {
+                    zajednickiIds.Add(id);
+                }
+            }
+
+            foreach (int id in zajednickiIds)
+            {
+                Student s = _studentDao.GetStudentById(id);
+                if (s != null)
+                    studenti.Add(s);
+            }
+
+            return studenti;
+        }
+
+
+        //Nije polozio jedan ali jeste drugi - nije polozio drugi, ali jeste prvi
+        public List<Student> NijePolozioDrugi(Predmet p1, Predmet p2)
+        {
+            List<Student> studenti = new List<Student>();
+            HashSet<int> nepoloziliDrugiIds = new HashSet<int>();
+
+            // Pronađi studente koji nisu položili drugi predmet (p2)
+            if (p2 != null)
+            {
+                foreach (StudentPredmet o in _nepolozeni)
+                {
+                    if (o.PredmetId == p2.Id)
+                    {
+                        nepoloziliDrugiIds.Add(o.StudentId);
+                    }
+                }
+            }
+
+            // Pronađi ocene (položeni predmeti) i proveri da li je neko položio p1, a nije p2
+            if (p1 != null)
+            {
+                List<OcenaNaIspitu> ocene = _ocenaDAO.GetAllOcene();
+
+                foreach (OcenaNaIspitu o in ocene)
+                {
+                    if (o.PredmetId == p1.Id && nepoloziliDrugiIds.Contains(o.StudentId))
+                    {
+                        Student s = _studentDao.GetStudentById(o.StudentId);
+                        if (s != null && !studenti.Any(st => st.Id == s.Id))
+                        {
+                            studenti.Add(s);
+                        }
+                    }
+                }
+            }
+
+            return studenti;
         }
 
 
