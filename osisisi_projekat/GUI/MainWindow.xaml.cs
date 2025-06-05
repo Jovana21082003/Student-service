@@ -1597,6 +1597,24 @@ namespace GUI
             }
         }
 
+        bool isPrikazProfesoraClicked = false;
+        private void Profesori_na_Katedri_Click(object sender, RoutedEventArgs e)
+        {
+            isPrikazProfesoraClicked = true;
+            prikaziProfesora();
+        }
+
+        private void prikaziProfesora()
+        {
+            if (isPrikazProfesoraClicked && SelectedKatedra != null)
+            {
+
+                ProfesoriNaKatedri k = new ProfesoriNaKatedri(SelectedKatedra);
+                k.Show();
+                isPrikazClicked = false;
+            }
+        }
+
         bool openstudentprofesor = false;
 
         private void OpenStudentProfesori_Click(object sender, RoutedEventArgs e)

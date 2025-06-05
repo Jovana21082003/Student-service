@@ -43,8 +43,8 @@ namespace osisisi_projekat.DAO
                 p.setAdresa(new Adresa());  // Kreiraj praznu adresu ako je null
             }
             p.getAdresa().Id = p.AdresaId;
-             List<Adresa> _adrese;
-             Storage<Adresa> _storage_pom;
+            List<Adresa> _adrese;
+            Storage<Adresa> _storage_pom;
 
             _storage_pom = new Storage<Adresa>("Adresa.txt");
             _adrese = _storage_pom.Load();
@@ -57,7 +57,7 @@ namespace osisisi_projekat.DAO
             return p;
         }
 
-        
+
         public Profesor GetProfesorById(int id)
         {
             return _profesori.Find(v => v.Id == id);
@@ -106,15 +106,15 @@ namespace osisisi_projekat.DAO
             Profesor oldProfesor = GetProfesorById(p.Id);
             oldProfesor.setAdresa(adresaDAO.GetAdresaById(oldProfesor.AdresaId));
 
-            
+
             if (oldProfesor is null) return null;
 
             oldProfesor.Id = p.Id;
-            oldProfesor.Ime= p.Ime;
+            oldProfesor.Ime = p.Ime;
             oldProfesor.Prezime = p.Prezime;
             oldProfesor.FullName = p.FullName;
             oldProfesor.DatumRodjenja = p.DatumRodjenja;
-            oldProfesor.KontaktTelefon= p.KontaktTelefon;
+            oldProfesor.KontaktTelefon = p.KontaktTelefon;
             oldProfesor.Email = p.Email;
             oldProfesor.BrLicne = p.BrLicne;
             oldProfesor.Zvanje = p.Zvanje;
@@ -132,7 +132,7 @@ namespace osisisi_projekat.DAO
         }
 
         // dobavvljanje svih predmeta koje profesor predaje 
-        public List<Predmet> GetSviPredmeti(int profesorId) 
+        public List<Predmet> GetSviPredmeti(int profesorId)
         {
             PredmetDAO predmetDAO = new PredmetDAO();
             List<Predmet> predmetiZaDodavanje = predmetDAO.GetAllPredmeti()
@@ -167,7 +167,7 @@ namespace osisisi_projekat.DAO
                 return;
             }
 
-            
+
             if (profesor.getSpisakPredmeta() == null)
             {
                 profesor.setSpisakPredmeta(new List<Predmet>());
@@ -182,17 +182,16 @@ namespace osisisi_projekat.DAO
                 predmet.setNastavnik(profesor);
             }
 
-            
+
             _storage.Save(_profesori);
 
 
-        
+
         }
 
+
         
 
-       
-
-
     }
+
 }

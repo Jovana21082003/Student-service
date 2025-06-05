@@ -69,6 +69,9 @@ namespace osisisi_projekat.Controller
             return GetAllProfesori().FirstOrDefault(p => p.Id == profesorId);
         }
 
+        //svi profesori na katedri
+
+
 
         public void Subscribe(IObserver observer)
         {
