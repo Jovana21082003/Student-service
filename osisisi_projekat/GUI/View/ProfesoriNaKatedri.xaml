@@ -8,7 +8,8 @@
         Title="ProfesoriNaKatedri" Height="450" Width="800">
     <Grid Margin="10">
         <DataGrid 
-            ItemsSource="{Binding Profesori}" 
+            ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}" 
+            SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
             AutoGenerateColumns="False" 
             IsReadOnly="True" 
             SelectionMode="Single"
@@ -56,5 +57,25 @@
                 <DataGridTextColumn Header="Godine staza" Binding="{Binding GodineStaza}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
+
+        
+
+        <Button Content="Postavljanje sefa katedre" Width="150" Height="40" Margin="0,300,0,40" Click="Sef_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Black" Offset="1" />
+                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                <GradientStop Color="#FFF7FAFF" Offset="0.2" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="Black" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Style>
+            </Button.Style>
+        </Button>
     </Grid>
 </Window>

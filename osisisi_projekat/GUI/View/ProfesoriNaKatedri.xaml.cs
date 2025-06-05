@@ -27,6 +27,7 @@ namespace GUI.View
         private ProfesorController professorsController;
         public ObservableCollection<ProfesorDTO> Profesori  { get; set; }
 
+        public ProfesorDTO SelectedProfesor { get; set; }
         public KatedraDTO Katedra { get; set; }
         public ProfesoriNaKatedri()
         {
@@ -40,6 +41,7 @@ namespace GUI.View
             this.Katedra = new KatedraDTO();
             CopyProperties(katedraDTO, Katedra);
             Profesori = new ObservableCollection<ProfesorDTO>();
+            SelectedProfesor = new ProfesorDTO();
             DataContext = this;
             LoadPredmeti();
             
@@ -64,6 +66,23 @@ namespace GUI.View
         {
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
                 property.SetValue(to, property.GetValue(from, null), null);
+        }
+
+        private void Sef_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedProfesor == null)
+            {
+                MessageBox.Show("Morate izabrati profesora.", "Upozorenje", MessageBoxButton.OK);
+            }
+
+            else
+            {
+                if(SelectedProfesor.GodineStaza >= 5 && (SelectedProfesor.Zvanje=="redovni profesor" || SelectedProfesor.Zvanje == "vanredni profesor"))
+                {
+                   //Mora se resiti uvezivanje sefa katedre, u memoriji cuvati samo id profesora koji je sef
+                    
+                }
+            }
         }
     }
 }
