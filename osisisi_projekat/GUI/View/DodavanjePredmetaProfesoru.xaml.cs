@@ -73,33 +73,39 @@ namespace GUI.View
 
             listBox.ItemsSource = DostupniPredmeti;
         }
-        
 
-        private void Dodaj_Click(object sender, RoutedEventArgs e) {
 
-            if (SelectedPredmet == null)
+        private void Dodaj_Click(object sender, RoutedEventArgs e)
+        {
+            var selektovaniPredmeti = listBox.SelectedItems.Cast<PredmetDTO>().ToList();
+
+            if (selektovaniPredmeti.Count == 0)
             {
-                MessageBox.Show("Morate izabrati predmet koji želite da dodate profesoru", "Upozorenje", MessageBoxButton.OK);
+                MessageBox.Show("Morate izabrati bar jedan predmet koji želite da dodate profesoru", "Upozorenje", MessageBoxButton.OK);
+                return;
+            }
 
+            var customMsgBox = new CustomMessageBoxIzmenaProfesora();
+            customMsgBox.ShowDialog();
+
+            if (customMsgBox.IsConfirmed)
+            {
+                foreach (var predmet in selektovaniPredmeti)
+                {
+                    predmet.setProfesor(_profesor);
+                    _predmetController.Update(predmet.ToPredmet());
+                }
+
+                PredmetiDodati?.Invoke(selektovaniPredmeti);
+                LoadPredmeti();
+                Close();
             }
             else
             {
-                var customMsgBox = new CustomMessageBoxIzmenaProfesora();
-                customMsgBox.ShowDialog();
-
-                if (customMsgBox.IsConfirmed)
-                {
-                    SelectedPredmet.setProfesor(_profesor);
-                    _predmetController.Update(SelectedPredmet.ToPredmet());
-                    PredmetiDodati?.Invoke(new List<PredmetDTO> { SelectedPredmet });
-                    LoadPredmeti();
-                    Close();
-                }
-                else Close();
-
+                Close();
             }
-
         }
+
 
         private void Odustani_Click(object sender, RoutedEventArgs e) {
             this.Close();

@@ -20,7 +20,7 @@
 
         <ListBox x:Name="listBox" Grid.Row="1" Margin="10"
                  ItemsSource="{Binding DostupniPredmeti}" DisplayMemberPath="NazivPredmeta"
-                 SelectedItem="{Binding SelectedPredmet, Mode=TwoWay}"/>
+                 SelectionMode="Multiple"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
             <Button Content="Potvrdi" Width="100" Margin="5" Click="Dodaj_Click"/>
