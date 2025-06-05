@@ -24,10 +24,11 @@ namespace GUI.View
     public partial class DodajPredmetProfesoru : Window
     {
 
-        public List<Predmet> DostupniPredmeti {  get; set; } 
+        public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
         public PredmetDTO SelectedPredmet {  get; set; }
 
         private readonly int _profesorId;
+        public Profesor _profesor { get; set; }
         private readonly ProfesorController _profesorController;
         private readonly PredmetController _predmetController;
 
@@ -41,7 +42,9 @@ namespace GUI.View
             _profesorController = new ProfesorController();
             _predmetController = new PredmetController();
 
-            DostupniPredmeti = new List<Predmet>();
+            DostupniPredmeti = new ObservableCollection<PredmetDTO>();
+            SelectedPredmet = new PredmetDTO();
+            _profesor = new Profesor();
             LoadPredmeti();
         
 
@@ -52,8 +55,8 @@ namespace GUI.View
             DostupniPredmeti.Clear();
 
             // Pronalazimo profesora
-            Profesor profesor = _profesorController.GetProfesorById(_profesorId);
-            if (profesor == null)
+            _profesor = _profesorController.GetProfesorById(_profesorId);
+            if (_profesor == null)
             {
                 MessageBox.Show("Profesor nije pronađen!", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 Close();
@@ -61,11 +64,11 @@ namespace GUI.View
             }
 
             // Pronalazimo predmete koje još ne predaje
-            List<Predmet> predmetiKojeNePredaje = _predmetController.GetNePredaje(profesor);
+            List<Predmet> predmetiKojeNePredaje = _predmetController.GetNePredaje(_profesor);
 
             foreach (var predmet in predmetiKojeNePredaje)
             {
-                DostupniPredmeti.Add(predmet);
+                DostupniPredmeti.Add(new PredmetDTO(predmet));
             }
 
             listBox.ItemsSource = DostupniPredmeti;
@@ -73,8 +76,29 @@ namespace GUI.View
         
 
         private void Dodaj_Click(object sender, RoutedEventArgs e) {
-           
-        
+
+            if (SelectedPredmet == null)
+            {
+                MessageBox.Show("Morate izabrati predmet koji želite da dodate profesoru", "Upozorenje", MessageBoxButton.OK);
+
+            }
+            else
+            {
+                var customMsgBox = new CustomMessageBoxIzmenaProfesora();
+                customMsgBox.ShowDialog();
+
+                if (customMsgBox.IsConfirmed)
+                {
+                    SelectedPredmet.setProfesor(_profesor);
+                    _predmetController.Update(SelectedPredmet.ToPredmet());
+                    PredmetiDodati?.Invoke(new List<PredmetDTO> { SelectedPredmet });
+                    LoadPredmeti();
+                    Close();
+                }
+                else Close();
+
+            }
+
         }
 
         private void Odustani_Click(object sender, RoutedEventArgs e) {

@@ -16,7 +16,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Reflection;
-using osisisi_projekat.Model;
 using System.Collections.ObjectModel;
 
 namespace GUI.View

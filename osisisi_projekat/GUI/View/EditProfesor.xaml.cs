@@ -21,6 +21,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using osisisi_projekat.Observer;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 
 namespace GUI.View
@@ -46,6 +47,7 @@ namespace GUI.View
         }
 
        public EditProfesor(ProfesorController professorsController, AdresaController adressController, KatedraController katedraController,ProfesorDTO profesorDTO) {
+            InitializeComponent();
             this.adressController = adressController;
             this.katedraController = katedraController;
             this.professorsController = professorsController;
@@ -61,7 +63,7 @@ namespace GUI.View
             DostupniPredmeti = new ObservableCollection<PredmetDTO>();
             LoadPredmeti();
             DataContext = this;
-            InitializeComponent();
+            
             UpdateButtonState();
 
         }
@@ -82,51 +84,44 @@ namespace GUI.View
 
         private void DodajPredmet_Click(object sender, RoutedEventArgs e)
         {
-            DodajPredmetProfesoru addWindow = new DodajPredmetProfesoru(_profesorId);
+            var addWindow = new DodajPredmetProfesoru(_profesorId);
 
+            // Pretplata na događaj iz child prozora
+            addWindow.PredmetiDodati += (dodataLista) =>
+            {
+                LoadPredmeti(); 
+            };
 
-            
+            addWindow.Owner = this;
+            addWindow.ShowDialog(); // koristi ShowDialog da bi korisnik završio interakciju pre povratka
 
-            addWindow.Show();
 
         }
 
-        /* private void DodajPredmeteNaProfesoru(List<PredmetDTO> dodatiPredmeti)
-          {
-              // Dodeljujemo predmete profesoru ili nešto drugo po potrebi
-              foreach (var predmet in dodatiPredmeti)
-              {
-                  // Dodaj predmet profesoru ili ažuriraj spisak
-                  getSpisakPredmeta().Add(predmet); // Na primer, dodeljujemo predmet
-              }
-
-              // Onda možeš da osvežiš prikaz ili nešto drugo
-              MessageBox.Show("Predmet je uspešno dodeljen profesoru.");
-          }*/
+    
 
         private void LoadPredmeti()
         {
-
-            DostupniPredmeti.Clear();
-
-            // Pronalazimo profesora
-            Profesor profesor = professorsController.GetProfesorById(Profesor.Id);
-            if (profesor == null)
-            {
-                
-                Close();
-                return;
-            }
-
-            // Pronalazimo predmete koje još predaje
-            List<Predmet> predmetiKojePredaje = predmetController.GetPredaje(profesor);
-
-            foreach (var predmet in predmetiKojePredaje)
-            {
-                DostupniPredmeti.Add(new PredmetDTO(predmet));
-            }
-
             
+                // Pronalazimo profesora
+                Profesor profesor = professorsController.GetProfesorById(Profesor.Id);
+                if (profesor == null)
+                {
+                    Close();
+                    return;
+                }
+
+                // Pronalazimo predmete koje još predaje
+                List<Predmet> predmetiKojePredaje = predmetController.GetPredaje(profesor);
+
+                // Očisti postojeću kolekciju i dodaj nove stavke
+                DostupniPredmeti.Clear();
+
+                foreach (var predmet in predmetiKojePredaje)
+                {
+                    DostupniPredmeti.Add(new PredmetDTO(predmet));
+                }
+
         }
 
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e) { }  
@@ -189,6 +184,8 @@ namespace GUI.View
             Profesor.setKatedraFakulteta(selectedKatedra.ToKatedra());
 
         }
+
+        
     }
    
 }

@@ -1,0 +1,36 @@
+﻿<Window x:Class="GUI.View.CustomMessageBoxIzmenaProfesora"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="CustomMessageBoxIzmenaProfesora" Height="150" Width="300">
+    <Grid Background="#FFFFF0F0">
+        <TextBlock Text="Da li ste sigurni da želite da dodae predmet profesor? Ako nastavite stari profesor ce biti zamenjen novim" 
+             HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="10" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10">
+            <Button Content="Da" Width="75" Margin="5" Click="YesButton_Click">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="1"/>
+                        <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                        <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Button.Foreground>Black</Button.Foreground>
+                <!-- Bela boja teksta -->
+            </Button>
+            <Button Content="Ne" Width="75" Margin="5" Click="NoButton_Click">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="1"/>
+                        <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                        <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Button.Foreground>Black</Button.Foreground>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
