@@ -15,6 +15,13 @@
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
             <TextBlock Text="Studentska sluzba"/>
+
+
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="TimeTextBlock" />
+            </StatusBarItem>
+
+
         </StatusBar>
         <!-- Menu at the top -->
 

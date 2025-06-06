@@ -25,6 +25,7 @@ using GUI.View;
 using System.Drawing.Printing;
 using System.Diagnostics;
 using Newtonsoft.Json;
+using System.Windows.Threading;
 
 
 namespace GUI
@@ -34,6 +35,10 @@ namespace GUI
     /// </summary>
     public partial class MainWindow : Window, IObserver
     {
+
+        private DispatcherTimer timer;
+
+
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
         public PredmetDTO SelectedPredmet { get; set; }
@@ -67,6 +72,17 @@ namespace GUI
         {
 
             InitializeComponent();
+
+            timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromSeconds(1); // osvežava svake sekunde
+            timer.Tick += Timer_Tick;
+            timer.Start();
+
+
+
+
+
+
             // Dobavljanje dimenzija ekrana
             var screenWidth = SystemParameters.PrimaryScreenWidth;
             var screenHeight = SystemParameters.PrimaryScreenHeight;
@@ -104,7 +120,15 @@ namespace GUI
             Update();
 
         }
-       
+
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            TimeTextBlock.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+
+
+
         public void Update()
         {
             Adrese.Clear();
