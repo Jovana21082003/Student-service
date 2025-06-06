@@ -5,9 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="CustomMessageBoxIzmenaProfesora" Height="150" Width="300">
+        Title="Dodaj predmet" Height="150" Width="300">
     <Grid Background="#FFFFF0F0">
-        <TextBlock Text="Da li ste sigurni da želite da dodae predmet profesor? Ako nastavite stari profesor ce biti zamenjen novim" 
+        <TextBlock Text="Da li ste sigurni da želite da dodate predmet profesor? Stari profesor ce biti zamenjen novim." 
              HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="10" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10">
             <Button Content="Da" Width="75" Margin="5" Click="YesButton_Click">

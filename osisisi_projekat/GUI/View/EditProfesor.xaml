@@ -390,7 +390,8 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
                          AutoGenerateColumns="False"
                          x:Name="PredmetiDataGrid"
                          ItemsSource="{Binding DostupniPredmeti, UpdateSourceTrigger=PropertyChanged}"
-                     SelectionMode="Single" IsReadOnly="True"
+                         SelectedItem="{Binding SelectedPredmet, Mode=TwoWay}"
+                     SelectionMode="Extended" IsReadOnly="True"
                          Grid.Row="1" GridLinesVisibility="Vertical" 
           HorizontalGridLinesBrush="Transparent"
           VerticalGridLinesBrush="Black">

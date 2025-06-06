@@ -36,6 +36,7 @@ namespace GUI.View
         private KatedraController katedraController;
         private PredmetController predmetController;
         public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
+        public PredmetDTO SelectedPredmet { get; set; }
 
         private readonly int _profesorId;
         public ProfesorDTO Profesor { get; set; }
@@ -61,6 +62,7 @@ namespace GUI.View
 
             teacherDTO = profesorDTO;
             DostupniPredmeti = new ObservableCollection<PredmetDTO>();
+            SelectedPredmet = new PredmetDTO();
             LoadPredmeti();
             DataContext = this;
             
@@ -124,7 +126,30 @@ namespace GUI.View
 
         }
 
-        private void UkloniPredmet_Click(object sender, RoutedEventArgs e) { }  
+        private void UkloniPredmet_Click(object sender, RoutedEventArgs e) {
+
+            var selektovaniPredmeti = PredmetiDataGrid.SelectedItems.Cast<PredmetDTO>().ToList();
+
+            if (selektovaniPredmeti.Count == 0)
+            {
+                System.Windows.MessageBox.Show("Morate izabrati bar jedan predmet koji želite da dodate profesoru", "Upozorenje", MessageBoxButton.OK);
+                return;
+            }
+
+            CustomMessageBoxUkloniPredmet customMsgBox = new CustomMessageBoxUkloniPredmet();
+            customMsgBox.ShowDialog();
+
+            if (customMsgBox.IsConfirmed)
+            {
+                //treba realizovati ostavljanje predmeta bez profesora
+
+                Close();
+            }
+            else
+            {
+                Close();
+            }
+        }  
 
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

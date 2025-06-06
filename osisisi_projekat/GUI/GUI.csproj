@@ -95,6 +95,9 @@
     <Compile Include="View\CustomMessageBoxStudent.xaml.cs">
       <DependentUpon>CustomMessageBoxStudent.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CustomMessageBoxUkloniPredmet.xaml.cs">
+      <DependentUpon>CustomMessageBoxUkloniPredmet.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\DodavanjePredmetaProfesoru.xaml.cs">
       <DependentUpon>DodavanjePredmetaProfesoru.xaml</DependentUpon>
     </Compile>
@@ -192,6 +195,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CustomMessageBoxStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxUkloniPredmet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
