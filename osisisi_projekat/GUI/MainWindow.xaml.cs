@@ -26,6 +26,7 @@ using System.Drawing.Printing;
 using System.Diagnostics;
 using Newtonsoft.Json;
 using System.Windows.Threading;
+using System.IO.Ports;
 
 
 namespace GUI
@@ -124,7 +125,7 @@ namespace GUI
 
         private void Timer_Tick(object sender, EventArgs e)
         {
-            TimeTextBlock.Text = DateTime.Now.ToString("HH:mm:ss");
+            TimeTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy. HH:mm:ss");
         }
 
 
@@ -1453,7 +1454,7 @@ namespace GUI
         {
             string searchText = SearchTextBox.Text.ToLower(); //pretraga je nezavisna od malih/velikih slova
             var words = searchText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); //splitovanje unetog stringa
-
+        
 
             if (isProfesorClicked)
             {
@@ -1505,8 +1506,55 @@ namespace GUI
                 isPredmetClicked = false;
                 UpdatePredmetDataGrid();
             }
-        
+
             //dodati slicno za studenta
+            if (isStudentClicked)
+            {
+                if (string.IsNullOrWhiteSpace(searchText))
+                {
+
+                    filteredStudenti = Studenti.ToList();
+                }
+                else
+                {
+                    var parts = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                   .Select(w => w.Trim().ToLower())
+                                   .ToArray();
+
+                    if (parts.Length == 1)
+                    {
+                        // Samo prezime
+                        filteredStudenti = Studenti.Where(s =>
+                            s.Prezime != null && s.Prezime.ToLower().Contains(parts[0])
+                        ).ToList();
+                    }
+                    else if (parts.Length == 2)
+                    {
+                        // Prezime i ime
+                        filteredStudenti = Studenti.Where(s =>
+                            s.Prezime != null && s.Prezime.ToLower().Contains(parts[0]) &&
+                            s.Ime != null && s.Ime.ToLower().Contains(parts[1])
+                        ).ToList();
+                    }
+                    else if (parts.Length == 3)
+                    {
+                        filteredStudenti = Studenti.Where(s =>
+                            s.IndeksString != null && s.IndeksString.ToLower().Replace(" ", "").Contains(parts[0].Replace(" ", "")) &&
+                            s.Ime != null && s.Ime.ToLower().Contains(parts[1]) &&
+                            s.Prezime != null && s.Prezime.ToLower().Contains(parts[2])
+                        ).ToList();
+                    }
+
+                    currentPageStudent = 1;
+                    isStudentClicked = false;
+                    UpdateStudentDataGrid();
+                }
+
+            }
+
+        
+        
+          
 
 
 
