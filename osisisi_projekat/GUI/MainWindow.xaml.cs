@@ -1453,8 +1453,10 @@ namespace GUI
         private void SearchIcon_Click(object sender, MouseButtonEventArgs e)
         {
             string searchText = SearchTextBox.Text.ToLower(); //pretraga je nezavisna od malih/velikih slova
-            var words = searchText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); //splitovanje unetog stringa
-        
+            //  var words = searchText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); //splitovanje unetog stringa
+            var parts = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                 .Select(w => w.Trim().ToLower())
+                                 .ToArray();
 
             if (isProfesorClicked)
             {
@@ -1462,14 +1464,14 @@ namespace GUI
                 {
                     filteredProfesori = Profesori.ToList(); // Vrati sve profesore
                 }
-                else if (words.Length == 1)
+                else if (parts.Length == 1)
                 {
-                    filteredProfesori = Profesori.Where(p => p.Prezime.ToLower().Contains(words[0])).ToList();
+                    filteredProfesori = Profesori.Where(p => p.Prezime.ToLower().Contains(parts[0])).ToList();
                 }
-                else if (words.Length == 2)
+                else if (parts.Length == 2)
                 {
                     filteredProfesori = Profesori.Where(p =>
-                        p.Prezime.ToLower().Contains(words[0]) && p.Ime.ToLower().Contains(words[1])
+                        p.Prezime.ToLower().Contains(parts[0]) && p.Ime.ToLower().Contains(parts[1])
                     ).ToList();
                 }
                 else
@@ -1490,13 +1492,13 @@ namespace GUI
                 {
                     filteredPredmeti = Predmeti.ToList();
                 }
-                else if (words.Length == 1)
+                else if (parts.Length == 1)
                 {
-                    filteredPredmeti = Predmeti.Where(p => p.NazivPredmeta.ToLower().Contains(words[0])).ToList();
+                    filteredPredmeti = Predmeti.Where(p => p.NazivPredmeta.ToLower().Contains(parts[0])).ToList();
                 }
-                else if (words.Length == 2)
+                else if (parts.Length == 2)
                 {
-                    filteredPredmeti = Predmeti.Where(p => p.NazivPredmeta.ToLower().Contains(words[0]) && p.PredmetID.ToLower().Contains(words[1])).ToList();
+                    filteredPredmeti = Predmeti.Where(p => p.NazivPredmeta.ToLower().Contains(parts[0]) && p.PredmetID.ToLower().Contains(parts[1])).ToList();
                 }
                 else
                 {
@@ -1517,9 +1519,7 @@ namespace GUI
                 }
                 else
                 {
-                    var parts = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                                   .Select(w => w.Trim().ToLower())
-                                   .ToArray();
+                    
 
                     if (parts.Length == 1)
                     {
