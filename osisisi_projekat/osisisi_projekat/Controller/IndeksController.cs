@@ -47,7 +47,12 @@ namespace osisisi_projekat.Controller
         {
             _indeksi.IndeksSubject.Subscribe(observer);
         }
+        //dodatooo
 
+        public void Reload()
+        {
+            _indeksi.Reload();
+        }
 
 
 

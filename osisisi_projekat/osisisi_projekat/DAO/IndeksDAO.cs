@@ -67,5 +67,15 @@ namespace osisisi_projekat.DAO
         {
             return _indexi;
         }
+        //ovo je dodato
+        public void Reload()
+        {
+            _indexi.Clear();
+            _indexi.AddRange(_storage.Load());
+        }
+
+
+
+
     }
 }

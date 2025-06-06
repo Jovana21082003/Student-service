@@ -109,21 +109,33 @@ namespace GUI
         {
             Adrese.Clear();
             Profesori.Clear();
+            
+
+            Indeksi.Clear();
+            indeksController._indeksi.Reload();
+
+
             foreach (Adresa p in adressaController.GetAllAdrese()) Adrese.Add(new AdresaDTO(p));
-            foreach (Indeks i in indeksController.GetAllIndeksi()) Indeksi.Add(new IndeksDTO(i));
+           
+
+            foreach (Indeks i in indeksController.GetAllIndeksi())
+                Indeksi.Add(new IndeksDTO(i));
+
             Studenti.Clear();
             //STUDENT
             foreach (Student s in studentsController.GetAllStudenti())
             {
-                StudentDTO studentDTO = new StudentDTO(s);
+               // StudentDTO studentDTO = new StudentDTO(s);
 
                 // Pronađi adresu
-                var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
+             /*   var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
                 if (adresa != null)
                 {
                     studentDTO.setAdresaStanovanja(adresa.ToAdresa());
                 }
-
+             */
+                
+                
                 // Pronađi indeks
                 Indeks indeks = indeksController._indeksi.GetIndeksById(s.IndeksId);
                 s.setIndeks(indeks);
