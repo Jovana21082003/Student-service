@@ -661,7 +661,11 @@ namespace GUI
         //HELP ABOUT
         private void About_Click(object sender, RoutedEventArgs e)
         {
-
+           
+                AboutWindow aboutWindow = new AboutWindow();
+                aboutWindow.Owner = this;
+                aboutWindow.ShowDialog();
+            
         }
 
         //AKCELERATORI
@@ -832,6 +836,13 @@ namespace GUI
                     MessageBox.Show("Brisanje je otkazano.");
                 }
                 Update();
+            }
+            else if (e.Key == Key.F1)
+            {
+                AboutWindow about = new AboutWindow();
+                about.ShowDialog();
+
+                e.Handled = true;  
             }
         }
 

@@ -65,6 +65,9 @@
     <Compile Include="DTO\KatedraDTO.cs" />
     <Compile Include="DTO\OcenaDTO.cs" />
     <Compile Include="DTO\StudentPredmetDTO.cs" />
+    <Compile Include="View\AboutWindow.xaml.cs">
+      <DependentUpon>AboutWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AddKatedra.xaml.cs">
       <DependentUpon>AddKatedra.xaml</DependentUpon>
     </Compile>
@@ -158,6 +161,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="View\AboutWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\AddKatedra.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -329,6 +336,12 @@
   <ItemGroup>
     <Resource Include="Ikone\arrow.ico" />
     <Resource Include="Ikone\up-arrow.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\teodora_app.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\jovana.jpeg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
