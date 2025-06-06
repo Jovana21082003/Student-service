@@ -56,6 +56,8 @@ namespace GUI.View
         private void BtnPoloziliJedanNisuDrugi_Click(object sender, RoutedEventArgs e)
         {
             // Ovde ide logika za studente koji su položili prvi, a nisu drugi
+            PolozioPrviNijeDrugi k = new PolozioPrviNijeDrugi(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet());
+            k.Show();
         }
 
     }

@@ -41,6 +41,11 @@ namespace osisisi_projekat.Controller
             return _studentpredmet.NijePolozioOba(p1, p2);
         }
 
+        public List<Student> PaoDrugi(Predmet p1, Predmet p2)
+        {
+            return _studentpredmet.NijePolozioDrugi(p1, p2);
+        }
+
         public StudentPredmet Odnos(Student s, Predmet p)
         {
             return _studentpredmet.dobaviOdnos(s, p);
