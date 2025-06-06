@@ -115,20 +115,19 @@ namespace GUI
             //STUDENT
             foreach (Student s in studentsController.GetAllStudenti())
             {
-                // Associate students with their address
                 StudentDTO studentDTO = new StudentDTO(s);
-                // Assuming ProfesorDTO has a property for Address Id
+
+                // Pronađi adresu
                 var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
-
-                //dodati za indeks kao sto je za profora
-
                 if (adresa != null)
                 {
                     studentDTO.setAdresaStanovanja(adresa.ToAdresa());
                 }
 
-                
-                Studenti.Add(studentDTO);
+                // Pronađi indeks
+                Indeks indeks = indeksController._indeksi.GetIndeksById(s.IndeksId);
+                s.setIndeks(indeks);
+                Studenti.Add(new StudentDTO(s));
             }
             filteredStudenti = Studenti.ToList();
             UpdateStudentDataGrid();
