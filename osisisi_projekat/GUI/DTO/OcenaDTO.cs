@@ -52,6 +52,11 @@ namespace GUI.DTO
             return new OcenaNaIspitu(Id, _studentId, _predmetId, _ocena, _datumIspita);
         }
 
+
+        public int ESPB { get; set; }
+        public string NazivPredmeta { get; set; }
+
+
         public OcenaDTO()
         {
         }

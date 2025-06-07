@@ -58,6 +58,11 @@ namespace osisisi_projekat.Controller
             
         }
 
+        //dodala ovo
+        public List<Predmet> PolozeniPredmeti(Student s)
+        {
+            return _ocene.dobaviPolozenePredmete(s);
+        }
 
         public void Undo(Student s, Predmet p)
         {

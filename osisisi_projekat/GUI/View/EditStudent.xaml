@@ -30,10 +30,20 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        
+        
+  
     </Window.Resources>
 
+
+
+
+
+
+
+
     <Grid>
-        <Menu>
+        <Menu Background="#FF006B83" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
             <MenuItem Header="Informacija">
 
                 <!-- Vertical StackPanel to contain all fields -->
@@ -321,7 +331,7 @@
                 </StackPanel>
 
             </MenuItem>
-            <MenuItem Header="Polozeni"/>
+            <MenuItem Header="Polozeni" Click="Polozeni_Click"/>
             <MenuItem Header="Nepolozeni">
                 <Grid>
                     <!-- Definišemo dva reda u Grid-u: jedan za dugmad i jedan za tabelu -->
