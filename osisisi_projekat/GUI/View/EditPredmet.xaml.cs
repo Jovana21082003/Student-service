@@ -48,7 +48,12 @@ namespace GUI.View
             this.subjectsController = subjectsController;
             this.Predmet = new PredmetDTO();
             CopyProperties(predmetDTO, this.Predmet);
-            string s = predmetDTO.getProfesor().Ime +" "+ predmetDTO.getProfesor().Prezime;
+            string s;
+            if (predmetDTO.getProfesor() != null)
+            {
+                s = predmetDTO.getProfesor().Ime + " " + predmetDTO.getProfesor().Prezime;
+            }
+            else s = string.Empty;
          
             this.Predmet.SetFullName(s);
             subjectDTO = predmetDTO;

@@ -22,6 +22,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using osisisi_projekat.Observer;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 
 
 namespace GUI.View
@@ -97,7 +98,7 @@ namespace GUI.View
             addWindow.Owner = this;
             addWindow.ShowDialog(); // koristi ShowDialog da bi korisnik završio interakciju pre povratka
 
-
+            Close();
         }
 
     
@@ -128,20 +129,24 @@ namespace GUI.View
 
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e) {
 
-            var selektovaniPredmeti = PredmetiDataGrid.SelectedItems.Cast<PredmetDTO>().ToList();
+            var selektovaniPredmeti = PredmetiDataGrid.SelectedItems.OfType<PredmetDTO>().ToList();
 
             if (selektovaniPredmeti.Count == 0)
             {
                 System.Windows.MessageBox.Show("Morate izabrati bar jedan predmet koji želite da dodate profesoru", "Upozorenje", MessageBoxButton.OK);
                 return;
             }
-
+            
             CustomMessageBoxUkloniPredmet customMsgBox = new CustomMessageBoxUkloniPredmet();
             customMsgBox.ShowDialog();
 
             if (customMsgBox.IsConfirmed)
             {
                 //treba realizovati ostavljanje predmeta bez profesora
+                foreach (PredmetDTO p in selektovaniPredmeti) {
+                    
+                    predmetController.UklanjanjePredmeta(p.Id);
+                }
 
                 Close();
             }

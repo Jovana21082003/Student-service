@@ -119,6 +119,16 @@ using System.Linq;
             _storage.Save(_predmeti);
         }
 
+        //Uklanjanje predmeta profesoru
+
+        public void UkloniPredmet(int id)
+        {
+            Predmet p = GetPredmetById(id);
+            p.ProfesorId = -1;
+            p.setNastavnik(null);
+            _storage.Save(_predmeti);
+        }
+
     }
 
 }

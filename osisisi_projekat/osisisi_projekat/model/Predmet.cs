@@ -42,7 +42,7 @@ namespace osisisi_projekat.Model
             set { _semestar = value; }
         }
 
-        private int _profesorId;
+        private int _profesorId = -1;
         public int ProfesorId
         {
             get { return _profesorId; }
@@ -107,7 +107,7 @@ namespace osisisi_projekat.Model
             _nazivPredmeta = naziv;
             _semestar = s;
             _profesorId = p;
-            _profesorNaPredmetu = new Profesor();
+            _profesorNaPredmetu = _profesorNaPredmetu = (p == -1) ? null : new Profesor();
             _godinaStudiranja = gs;
             _brESPB = brE;
 
@@ -124,7 +124,8 @@ namespace osisisi_projekat.Model
             _nazivPredmeta = naziv;
             _semestar = s;
             _profesorId = p;
-            _profesorNaPredmetu = new Profesor();
+            _profesorNaPredmetu = _profesorNaPredmetu = (p == -1) ? null : new Profesor();
+
             _godinaStudiranja = gs;
             _brESPB = brE;
 
@@ -189,6 +190,7 @@ namespace osisisi_projekat.Model
             _nazivPredmeta = values[2];
             _semestar = (Semestar) Enum.Parse(typeof(Semestar),values[3]);
             _profesorId= int.Parse(values[4]);
+            _profesorNaPredmetu = (_profesorId == -1) ? null : new Profesor();
             _godinaStudiranja = (GodinaStudiranja)Enum.Parse(typeof(GodinaStudiranja), values[5]);
             _brESPB= int.Parse(values[6]);
 

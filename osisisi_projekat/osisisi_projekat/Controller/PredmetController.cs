@@ -53,6 +53,12 @@ namespace osisisi_projekat.Controller
             _predmeti.PredmetSubject.NotifyObservers();
         }
 
+        public void UklanjanjePredmeta(int id)
+        {
+            _predmeti.UkloniPredmet(id);
+            _predmeti.PredmetSubject.NotifyObservers();
+        }
+
         public void Subscribe(IObserver observer)
         {
             _predmeti.PredmetSubject.Subscribe(observer);

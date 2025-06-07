@@ -85,14 +85,23 @@ namespace GUI.DTO
 
         public string FullName
         {
-            get { return nastavnik.Ime + " " + nastavnik.Prezime; }
+            get
+            {
+                if (nastavnik == null)
+                    return string.Empty;
+
+                return nastavnik.Ime + " " + nastavnik.Prezime;
+            }
             set
             {
-                _fullName = nastavnik.Ime + " " + nastavnik.Prezime;
-                    OnPropertyChanged("FullName");
-                
+                if (nastavnik != null)
+                {
+                    _fullName = nastavnik.Ime + " " + nastavnik.Prezime;
+                    OnPropertyChanged(nameof(FullName));
+                }
             }
         }
+
 
 
 
