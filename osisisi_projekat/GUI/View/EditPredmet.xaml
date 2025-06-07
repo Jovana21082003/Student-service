@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="Izmeni predmet" Height="450" Width="800"
+        Title="Izmena predmeta" Height="450" Width="800"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <ControlTemplate x:Name="controltpl" x:Key="ValidationTemplate">
@@ -39,7 +39,7 @@
 
     <Grid>
         <Menu>
-            <MenuItem Header="Informacija">
+            
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
             <Label x:Name="nameLbl" Content="Naziv predmeta" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
@@ -233,11 +233,7 @@
                     <Button x:Name="prihvatamBtn" Content="Potvrdi" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
                     <Button x:Name="odbijamBtn" Content="Odustani" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
                 </StackPanel>
-
-
-            </MenuItem>
-        <MenuItem Header="Polozeni"/>
-        <MenuItem Header="Nepolozeni"/>
+ 
         </Menu>
 
     </Grid>

@@ -187,15 +187,6 @@ namespace GUI
             foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
             filteredProfesori = Profesori.ToList(); //zbog paginacije
             UpdateProfesorDataGrid();
-            foreach (Predmet p in subjectsController.GetAllPredmeti())
-            {
-                Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
-                p.setNastavnik(profa);
-                Predmeti.Add(new PredmetDTO(p));
-
-            }
-            filteredPredmeti = Predmeti.ToList();
-            UpdatePredmetDataGrid();
 
         }
 
