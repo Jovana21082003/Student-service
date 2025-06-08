@@ -58,8 +58,7 @@ namespace osisisi_projekat.Controller
             return _studenti.GetStudentById(id);
         }
 
-
-
+        
 
     }
 }

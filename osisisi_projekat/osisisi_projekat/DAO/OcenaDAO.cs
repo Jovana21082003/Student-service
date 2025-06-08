@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using osisisi_projekat.Controller;
 using osisisi_projekat.Model;
 using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
@@ -178,12 +179,34 @@ namespace osisisi_projekat.DAO
                 OcenaNaIspitu m = AddOcena(o);
                 List<OcenaNaIspitu> j = dobaviPolozeneIspite(s);
                 List<Student> k = dobaviStudenteZaPredmet(p);
+                prosek(s);
+
+                OcenaSubject.NotifyObservers();
                 return;
             }
+
+
             return;
         }
+        
+        public void prosek(Student s)
+        {
+            List<OcenaNaIspitu> svi = dobaviPolozeneIspite(s);
+            double prosecnaOcena = 0;
+            if (svi != null && svi.Count > 0)
+            {
+                prosecnaOcena = svi.Average(o => o.Ocena);
+
+            }
+            s.Prosek = prosecnaOcena;
+
+        }
+        
         //Situacija kada student zeli da ponisti ocenu
         //8.14 
+
+
+
 
         public void ponisti(Student s, Predmet p)
            {
@@ -206,10 +229,13 @@ namespace osisisi_projekat.DAO
             // notifikuj observatore (ako koristiš observer pattern)
             OcenaSubject.NotifyObservers();
 
+        }
 
-            
 
-}
 
-}
+
+
+
+
+    }
 }

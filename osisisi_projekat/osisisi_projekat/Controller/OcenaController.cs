@@ -54,7 +54,8 @@ namespace osisisi_projekat.Controller
         public List<OcenaNaIspitu> SviPolozeniStudent(Student s) 
         
         {
-                return  _ocene.dobaviPolozeneIspite(s);
+          
+            return  _ocene.dobaviPolozeneIspite(s);
             
         }
 

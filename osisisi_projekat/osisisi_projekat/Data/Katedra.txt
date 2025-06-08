@@ -1,4 +1,3 @@
-0|E2312|RTRKK|0
 1|1221|Automatika|0
 2|12|jaj|3
 3|jaj|ja|0

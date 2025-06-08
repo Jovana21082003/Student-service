@@ -84,6 +84,8 @@ namespace osisisi_projekat.DAO
             return s;
         }
 
+        
+
         public List<Student> GetAllStudenti()
         {
             return _studenti;

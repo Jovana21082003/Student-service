@@ -42,6 +42,10 @@ namespace GUI
 
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
+
+        public ObservableCollection<OcenaDTO> Ocene { get; set; }
+
+        private OcenaController ocenaController {  get; set; }  
         public PredmetDTO SelectedPredmet { get; set; }
         public KatedraDTO SelectedKatedra { get; set; }
 
@@ -103,6 +107,7 @@ namespace GUI
             Studenti = new ObservableCollection<StudentDTO>();
             Katedre = new ObservableCollection<KatedraDTO>();
             Indeksi = new ObservableCollection<IndeksDTO>();
+            Ocene = new ObservableCollection<OcenaDTO>();
 
             adressaController = new AdresaController();
             professorsController = new ProfesorController();
@@ -110,6 +115,7 @@ namespace GUI
             studentsController = new StudentController();
             katedraController = new KatedraController();
             indeksController  = new IndeksController();
+            ocenaController = new OcenaController();
 
             adressaController.Subscribe(this);
             professorsController.Subscribe(this);
@@ -117,6 +123,7 @@ namespace GUI
             studentsController.Subscribe(this);
             katedraController.Subscribe(this);
             indeksController.Subscribe(this);
+            ocenaController.Subscribe(this);    
 
             Update();
 
@@ -150,17 +157,26 @@ namespace GUI
             //STUDENT
             foreach (Student s in studentsController.GetAllStudenti())
             {
-               // StudentDTO studentDTO = new StudentDTO(s);
+                // StudentDTO studentDTO = new StudentDTO(s);
 
                 // Pronađi adresu
-             /*   var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
-                if (adresa != null)
+                /*   var adresa = Adrese.FirstOrDefault(a => a.Id == s.AdresaId);
+                   if (adresa != null)
+                   {
+                       studentDTO.setAdresaStanovanja(adresa.ToAdresa());
+                   }
+                */
+            List<OcenaNaIspitu>svi = ocenaController.SviPolozeniStudent(s);
+                double prosecnaOcena = 0;
+                if (svi != null && svi.Count > 0)
                 {
-                    studentDTO.setAdresaStanovanja(adresa.ToAdresa());
+                     prosecnaOcena = svi.Average(o => o.Ocena);
+                    
                 }
-             */
-                
-                
+                s.Prosek = prosecnaOcena;
+
+         
+
                 // Pronađi indeks
                 Indeks indeks = indeksController._indeksi.GetIndeksById(s.IndeksId);
                 s.setIndeks(indeks);
@@ -227,11 +243,34 @@ namespace GUI
         private void Katedra_Clicked(object sender, RoutedEventArgs e)
         {
             isKatedraClicked = true;
-          //  KatedraGrid.Visibility = Visibility.Visible;
+           
 
         }
 
-        private void DeleteIcon_Click(object sender, RoutedEventArgs e) { 
+        private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // Ignorišemo promene koje se dešavaju dok se TabControl tek učitava
+            if (TabKatedra.IsSelected)
+            {
+                Katedra_Clicked(null, null);
+            }
+            else if (TabStudenti.IsSelected)
+            {
+                Student_Clicked(null, null);
+            }
+            else if (TabPredmeti.IsSelected)
+            {
+                Predmet_Clicked(null, null);
+            }
+            else if (TabProfesori.IsSelected) 
+            {
+                Profesor_Clicked(null, null);
+            }
+            
+
+        }
+
+            private void DeleteIcon_Click(object sender, RoutedEventArgs e) { 
             
             isDeleteIconClicked = true;
             DeletePredmet();
@@ -394,7 +433,7 @@ namespace GUI
         //FILE OPEN
         private void OpenStudentiTab_Click(object sender, RoutedEventArgs e)
         {
-      
+            MainTabControl.SelectedItem = TabStudenti;
         }
 
         private void ShowStudents()
@@ -404,18 +443,18 @@ namespace GUI
         private void OpenPredmetiTab_Click(object sender, RoutedEventArgs e)
         {
 
-            PredmetiDataGrid.Visibility = Visibility.Visible;
+           MainTabControl.SelectedItem = TabPredmeti;
 
         }
 
         private void OpenProfesoriTab_Click(object sender, RoutedEventArgs e)
         {
-
+            MainTabControl.SelectedItem = TabProfesori;
         }
        
         private void OpenKatedreTab_Click(object sender, RoutedEventArgs e)
         {
-
+            MainTabControl.SelectedItem = TabKatedra;
         }
 
         //FILE CLOSE
@@ -1665,20 +1704,20 @@ namespace GUI
         private void UpdatePredmetDataGrid()
         {
             var paginatedData = filteredPredmeti.Skip((currentPagePredmet - 1) * itemsPerPage).Take(itemsPerPage).ToList();
-            PredmetiDataGrid.ItemsSource = paginatedData;
+           PredmetiDataGrid.ItemsSource = paginatedData;
         }
 
         private void UpdateKatedraDataGrid() 
         {
             var paginatedData = filteredKatedre.Skip((currentPageKatedra - 1) * itemsPerPage).Take(itemsPerPage).ToList();
-            KatedreDataGrid.ItemsSource = paginatedData;
+           KatedreDataGrid.ItemsSource = paginatedData;
         }
 
         private void UpdateStudentDataGrid() 
         {
 
             var paginatedData = filteredStudenti.Skip((currentPageStudent - 1) * itemsPerPage).Take(itemsPerPage).ToList();
-            StudentiDataGrid.ItemsSource = paginatedData;
+          StudentiDataGrid.ItemsSource = paginatedData;
         }
 
         private void PreviousPageButton3_Click(object sender, RoutedEventArgs e)
