@@ -15,7 +15,7 @@
         </Grid.RowDefinitions>
 
         <!-- Naslov -->
-        <TextBlock Text="Položeni ispiti" FontSize="24" FontWeight="Bold" Foreground="#FF006B83"
+        <TextBlock Text="Položeni ispiti" FontSize="24" FontWeight="Bold" Foreground="#FFFFBDBD"
                    Margin="0,0,0,20" Cursor="Cross"/>
 
 
@@ -52,38 +52,33 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
-                <TextBlock Text="Prosečna ocena: " FontWeight="SemiBold" FontSize="14" Foreground="#FF006B83"/>
+                <TextBlock Text="Prosečna ocena: " FontWeight="SemiBold" FontSize="14" Foreground="#FFFFBDBD"/>
                 <TextBlock x:Name="ProsekText" FontSize="14" Margin="5,0" Foreground="#222"/>
                 <TextBlock x:Name="ESPBText" FontSize="14" Margin="5,0" Foreground="#222"/>
-                <TextBlock Text=" | Ukupno ESPB: " FontWeight="SemiBold" FontSize="14" Margin="25,0,0,0" Foreground="#FF006B83" TextAlignment="Right" Height="20"/>
+                <TextBlock Text=" | Ukupno ESPB: " FontWeight="SemiBold" FontSize="14" Margin="25,0,0,0" Foreground="#FFFFBDBD" TextAlignment="Right" Height="20"/>
             </StackPanel>
 
          
             <Button x:Name="PonistiButton" Content="Poništi ocenu"
                     Width="140" Height="40" Grid.Column="1" Foreground="White"
                     FontWeight="Bold" BorderThickness="0"
-                    Cursor="Hand" Margin="0,0,0,0" Background="#FF006B83" BorderBrush="#00000000" FontSize="14">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}" 
-                                            CornerRadius="6">
-                                        <ContentPresenter HorizontalAlignment="Center" 
-                                                          VerticalAlignment="Center" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Setter Property="Opacity" Value="1"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Opacity" Value="0.9"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
+                    Cursor="Hand" Margin="0,0,0,0" Background="#FFFFBDBD" BorderBrush="#00000000" FontSize="14">
+                
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="Black" Offset="1" />
+                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" Value="Black" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </Style>
+                    </Button.Style>
             </Button>
         </Grid>
     </Grid>

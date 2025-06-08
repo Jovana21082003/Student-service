@@ -139,16 +139,27 @@
         <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
             <!-- Tab za Katedre -->
             <TabItem Header="Katedre" x:Name="TabKatedra">
-                <StackPanel>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <!-- DataGrid: zauzima sav prostor -->
+                        <RowDefinition Height="Auto" />
+                        <!-- Dugmad: samo koliko je potrebno -->
+                        <RowDefinition Height="Auto" />
+                        <!-- Paginacija: samo koliko je potrebno -->
 
-                    <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
-                              AutoGenerateColumns="False"
-                              x:Name="KatedreDataGrid"
-                              ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
-                              SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
-                              SelectionMode="Single" IsReadOnly="True">
-
-                        <DataGrid.ColumnHeaderStyle>
+                        </Grid.RowDefinitions>
+                            <!-- DATA GRID -->
+                        <DataGrid Grid.Row="0"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch"
+          AutoGenerateColumns="False"
+          x:Name="KatedreDataGrid"
+          ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
+          SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
+          SelectionMode="Single" IsReadOnly="True"
+          Margin="10">
+                                <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Background">
                                     <Setter.Value>
@@ -179,7 +190,7 @@
                         </DataGrid.CellStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="NazivKatedre"  Binding="{Binding NazivKatedre}">
+                            <DataGridTextColumn Header="NazivKatedre" Binding="{Binding NazivKatedre}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -189,6 +200,7 @@
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
+
                             <DataGridTextColumn Header="SifraKatedre" Binding="{Binding SifraKatedre}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -199,6 +211,7 @@
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
+
                             <DataGridTextColumn Header="Šef katedre" Binding="{Binding FullName}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -212,7 +225,8 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <!-- Dugmad za prikaz predmeta i profesora -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                         <Button Content="Predmeti na katedri" Width="150" Height="40" Margin="5" Click="Predmeti_na_Katedri_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -250,7 +264,8 @@
                         </Button>
                     </StackPanel>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <!-- Paginacija -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                         <Button x:Name="PreviousPageButton2" Content="Prethodna stranica" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -268,6 +283,7 @@
                                 </Style>
                             </Button.Style>
                         </Button>
+
                         <Button x:Name="NextPageButton2" Content="Sledeća stranica" Width="150" Click="NextPageKatedra_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -286,12 +302,11 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-
-                </StackPanel>
+                </Grid>
             </TabItem>
 
-          
-            
+
+
             <TabItem Header="Studenti" x:Name="TabStudenti">
                     <StackPanel>
                         <DataGrid  Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
