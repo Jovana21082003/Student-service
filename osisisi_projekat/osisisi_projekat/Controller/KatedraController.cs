@@ -43,6 +43,11 @@ namespace osisisi_projekat.Controller
             _katedre.KatedraSubject.NotifyObservers();
         }
 
+        public void DodavanjeSefa(Katedra k, Profesor p)
+        {
+            _katedre.PostaviSefa(k, p);
+            _katedre.KatedraSubject.NotifyObservers();
+        }
         public void Subscribe(IObserver observer)
         {
             _katedre.KatedraSubject.Subscribe(observer);

@@ -25,9 +25,11 @@ namespace GUI.View
     public partial class ProfesoriNaKatedri : Window
     {
         private ProfesorController professorsController;
+        private KatedraController katedreController;
         public ObservableCollection<ProfesorDTO> Profesori  { get; set; }
 
         public ProfesorDTO SelectedProfesor { get; set; }
+        
         public KatedraDTO Katedra { get; set; }
         public ProfesoriNaKatedri()
         {
@@ -38,10 +40,10 @@ namespace GUI.View
         {
             InitializeComponent();
             professorsController = new ProfesorController();
+            katedreController = new KatedraController();
             this.Katedra = new KatedraDTO();
             CopyProperties(katedraDTO, Katedra);
             Profesori = new ObservableCollection<ProfesorDTO>();
-            SelectedProfesor = new ProfesorDTO();
             DataContext = this;
             LoadPredmeti();
             
@@ -79,8 +81,29 @@ namespace GUI.View
             {
                 if(SelectedProfesor.GodineStaza >= 5 && (SelectedProfesor.Zvanje=="redovni profesor" || SelectedProfesor.Zvanje == "vanredni profesor"))
                 {
-                   //Mora se resiti uvezivanje sefa katedre, u memoriji cuvati samo id profesora koji je sef
-                    
+                    if (Katedra.getProfesor() != null)
+                    {
+                        CustomMessageBoxIzmenaSefaKatedre k = new CustomMessageBoxIzmenaSefaKatedre();
+                        k.ShowDialog();
+
+                        if (k.IsConfirmed)
+                        {
+
+                            katedreController.DodavanjeSefa(Katedra.ToKatedra(), SelectedProfesor.ToProfesor());
+                            Close();
+                        }
+                        else Close();
+
+                    }
+                    else
+                    {
+                        katedreController.DodavanjeSefa(Katedra.ToKatedra(), SelectedProfesor.ToProfesor());
+                        Close();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Izabrani profesor ne ispunjava sve uslove za sefa.", "Upozorenje", MessageBoxButton.OK);
                 }
             }
         }

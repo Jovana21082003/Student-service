@@ -1,3 +1,7 @@
-0|E2312|RTRK|Miodrag Djukic
-1|1221|Automatika|milan r
-2|12|jaj|ja ja
+0|E2312|RTRKK|0
+1|1221|Automatika|0
+2|12|jaj|3
+3|jaj|ja|0
+4|123|ra|0
+5|123331|elektro|0
+6|11|jk|-1

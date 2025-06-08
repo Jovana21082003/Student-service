@@ -28,11 +28,23 @@ namespace osisisi_projekat.Model
             set { _nazivKatedre = value; }
         }
 
-        private string _sefKatedre;
-        public string SefKatedre
+        private int _profesorId = -1;
+        public int ProfesorId
         {
-            get { return _sefKatedre; }
-            set { _sefKatedre = value; }
+            get { return _profesorId; }
+            set { _profesorId = value; }
+        }
+
+        private Profesor _profesorNaPredmetu;
+
+        public void setNastavnik(Profesor p)
+        {
+            _profesorNaPredmetu = p;
+        }
+
+        public Profesor getNastavnik()
+        {
+            return _profesorNaPredmetu;
         }
 
         private List<Profesor> _profesoriNaKatedri;
@@ -47,30 +59,34 @@ namespace osisisi_projekat.Model
             return _profesoriNaKatedri;
         }
 
-        public Katedra(string sifraKatedre, string nazivKatedre, string sefKatedre)
+        public Katedra(string sifraKatedre, string nazivKatedre, int p)
         {
             _sifraKatedre = sifraKatedre;
             _nazivKatedre = nazivKatedre;
-            _sefKatedre = sefKatedre;
+            _profesorId = p;
+            _profesorNaPredmetu = _profesorNaPredmetu = (p == -1) ? null : new Profesor();
             _profesoriNaKatedri = new List<Profesor>();
 
         }
 
-        public Katedra(int id,string sifraKatedre, string nazivKatedre, string sefKatedre)
+        public Katedra(int id,string sifraKatedre, string nazivKatedre, int p)
         {
             Id = id;
             _sifraKatedre = sifraKatedre;
             _nazivKatedre = nazivKatedre;
-            _sefKatedre = sefKatedre;
+            _profesorId = p;
+            _profesorNaPredmetu = _profesorNaPredmetu = (p == -1) ? null : new Profesor();
             _profesoriNaKatedri = new List<Profesor>();
 
         }
 
-        public Katedra() { }
+        public Katedra() {
+            
+        }
 
         public override string ToString()
         {
-            String poruka = "Katedra: " + "\n ID:" + Id + "\n" + " Sifra katedre:"+ _sifraKatedre + "\n Naziv:" + _nazivKatedre + "\n Sef katedre: " + _sefKatedre + "\n Spisak profesora: " ;
+            String poruka = "Katedra: " + "\n ID:" + Id + "\n" + " Sifra katedre:"+ _sifraKatedre + "\n Naziv:" + _nazivKatedre + "\n Sef katedre: " + _profesorId.ToString() + "\n Spisak profesora: " ;
             return poruka;
         }
         public string[] ToCSV()
@@ -80,7 +96,7 @@ namespace osisisi_projekat.Model
                 Id.ToString(),
                 _sifraKatedre,
                 _nazivKatedre,
-                _sefKatedre
+                _profesorId.ToString()
 
             };
             return csvValues;
@@ -91,7 +107,8 @@ namespace osisisi_projekat.Model
             Id = int.Parse(values[0]);
             _sifraKatedre = values[1];
             _nazivKatedre = values[2];
-            _sefKatedre = values[3];
+            _profesorId = int.Parse(values[3]);
+            _profesorNaPredmetu = (_profesorId == -1) ? null : new Profesor();
 
 
 

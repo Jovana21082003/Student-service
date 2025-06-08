@@ -183,6 +183,7 @@ namespace GUI.DTO
             Id = p.Id;
             predmetID = p.PredmetID;
             nazivPredmeta = p.NazivPredmeta;
+            
             setProfesor(p.getNastavnik());
 
             //_fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;

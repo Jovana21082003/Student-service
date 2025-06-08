@@ -1,5 +1,6 @@
 ﻿using GUI.DTO;
 using osisisi_projekat.Controller;
+using osisisi_projekat.DAO;
 using osisisi_projekat.Model;
 using System;
 using System.Collections.Generic;
@@ -38,11 +39,21 @@ namespace GUI.View
             InitializeComponent(); // Always call InitializeComponent first
             this.katedreController = katedreController;
             this.Katedra = new KatedraDTO(); // Initialize Katedra
-            Katedra.Id = katedraDTO.Id;
-            Katedra.NazivKatedre = katedraDTO.NazivKatedre;
-            Katedra.SifraKatedre = katedraDTO.SifraKatedre;
-            Katedra.SefKatedre = katedraDTO.SefKatedre;
-            //CopyProperties(katedraDTO, Katedra);
+            CopyProperties(katedraDTO, this.Katedra);
+            string s;
+            if (katedraDTO.getProfesor() != null)
+            {
+                s = katedraDTO.getProfesor().Ime + " " + katedraDTO.getProfesor().Prezime;
+                System.Diagnostics.Debug.WriteLine("s = " + s);
+
+
+            }
+            else s = string.Empty;
+
+            System.Diagnostics.Debug.WriteLine("s = " + s);
+
+            this.Katedra.SetFullName(s);
+            
             catedraDTO = katedraDTO;
             DataContext = this;
            

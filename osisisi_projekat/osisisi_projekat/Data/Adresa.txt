@@ -11,3 +11,8 @@
 13|ra|2|s|s
 14|dao,k|11|kdo|ko
 15|Ra|2|k|k
+16|j|1|vs|srb
+17|bvk|111|vs|srb
+18|bvk|11|srb|srb
+19|ukli|11|vs|srb
+20|hah|1|rk|rk

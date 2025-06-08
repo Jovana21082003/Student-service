@@ -331,8 +331,10 @@ namespace GUI.DTO
             zvanje = p.Zvanje;
             datumRodjenja = p.DatumRodjenja;
             setSpisakPredmeta(p.getSpisakPredmeta());
-
-            _katedraName = p.getKatedra().NazivKatedre;
+            if (p.getKatedra() != null)
+            {
+                _katedraName = p.getKatedra().NazivKatedre;
+            }
         }
         public string Error => null;
         private Regex _imeProfesoraRegex = new Regex("[A-Za-z]+");

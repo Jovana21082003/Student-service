@@ -77,7 +77,7 @@ namespace GUI.View
             {
                 Profesor.getKatedraFakulteta().Id = SelectedKatedraDTO.Id;
                 Profesor.getKatedraFakulteta().NazivKatedre = SelectedKatedraDTO.NazivKatedre;
-                Profesor.getKatedraFakulteta().SefKatedre = SelectedKatedraDTO.SefKatedre;
+                Profesor.getKatedraFakulteta().setNastavnik ( SelectedKatedraDTO.getProfesor());
                 Profesor.getKatedraFakulteta().SifraKatedre = SelectedKatedraDTO.SifraKatedre;
             }
         }

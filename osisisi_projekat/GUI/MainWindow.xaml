@@ -496,19 +496,20 @@ SelectionMode="Single" IsReadOnly="True">
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
-
-
-
-                        <DataGridTextColumn Header="SefKatedre" Binding="{Binding SefKatedre}" >
+                        <DataGridTextColumn Header="Sef katedre " Binding="{Binding FullName}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Sef katedre" Margin="0,0,5,0" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
                                         <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
+
+
+
+
                     </DataGrid.Columns>
                 </DataGrid>
 

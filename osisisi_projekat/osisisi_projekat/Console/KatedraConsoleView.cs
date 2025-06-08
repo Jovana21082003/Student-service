@@ -87,12 +87,9 @@ namespace osisisi_projekat.Console
             string naziv = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesi sefa");
-            string sef = System.Console.ReadLine() ?? string.Empty;
+            int profesor = ClonsoleViewUtils.SafeInputInt();
 
-
-            
-
-            return new Katedra(sifra, naziv, sef);
+            return new Katedra(sifra, naziv, profesor);
         }
 
         private void IzmenitiKatedru()

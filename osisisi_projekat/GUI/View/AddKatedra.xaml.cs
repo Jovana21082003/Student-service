@@ -45,6 +45,7 @@ namespace GUI.View
         {
             if (Katedra.IsValid)
             {
+                Katedra.setProfesor(null);
                 katedreController.Add(Katedra.ToKatedra());
                 Close();
             }

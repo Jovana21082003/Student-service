@@ -47,20 +47,46 @@ namespace GUI.DTO
             }
         }
 
-        private string sefKatedre;
-        public string SefKatedre
+        private Profesor nastavnik;
+        public Profesor getProfesor()
+        {
+            return nastavnik;
+        }
+        public void setProfesor(Profesor a)
+        {
+            nastavnik = a;
+            OnPropertyChanged("FullName");
+        }
+
+        private string _fullName;
+
+        public string FullName
         {
             get
             {
-                return sefKatedre;
+                if (nastavnik == null)
+                    return string.Empty;
+
+                return nastavnik.Ime + " " + nastavnik.Prezime;
             }
             set
             {
-                if (value != sefKatedre)
+                if (nastavnik != null)
                 {
-                    sefKatedre= value;
-                    OnPropertyChanged("SefKatedre");
+                    _fullName = nastavnik.Ime + " " + nastavnik.Prezime;
+                    OnPropertyChanged(nameof(FullName));
                 }
+            }
+        }
+
+        public void SetFullName(string fullName)
+        {
+            var names = fullName.Split(' ');
+            if (names.Length == 2)
+            {
+                nastavnik.Ime = names[0];
+                nastavnik.Prezime = names[1];
+                OnPropertyChanged("FullName");
             }
         }
 
@@ -78,13 +104,27 @@ namespace GUI.DTO
 
         public KatedraDTO()
         {
-
+            nastavnik = new Profesor(); 
         }
 
         public KatedraDTO(Katedra k)
         {
             Id = k.Id;
-            SefKatedre = k.SefKatedre;
+            
+
+            //_fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
+
+            if (k.getNastavnik() == null)
+            {
+                Console.WriteLine("GREŠKA: Nastavnik je null za predmet sa ID: " + k.Id);
+                _fullName = "Nema profesora";
+            }
+            else
+            {
+                setProfesor(k.getNastavnik());
+                Console.WriteLine("Profesor: " + k.getNastavnik().Ime + " " + k.getNastavnik().Prezime);
+                _fullName = k.getNastavnik().Ime + " " + k.getNastavnik().Prezime;
+            }
             NazivKatedre = k.NazivKatedre;
             SifraKatedre = k.SifraKatedre;
             setSpisakProfesora(k.getSpisakProfesora());
@@ -108,15 +148,7 @@ namespace GUI.DTO
                         return "Format nije dobar. Pokusajte opet.";
 
                 }
-                else if (columnName == "SefKatedre")
-                {
-                    if (string.IsNullOrEmpty(SefKatedre))
-                        return "Unesite sefa katedre.";
-
-                    Match match = _SefKatedreRegex.Match(SefKatedre);
-                    if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-                }
+                
                 else if (columnName == "SifraKatedre")
                 {
                     if (string.IsNullOrEmpty(SifraKatedre))
@@ -130,7 +162,7 @@ namespace GUI.DTO
                 return null;
             }
         }
-        private readonly string[] _validatedProperties = { "SefKatedre", "NazivKatedre", "SifraKatedre" };
+        private readonly string[] _validatedProperties = {"NazivKatedre", "SifraKatedre" };
         public bool IsValid
         {
             get
@@ -147,7 +179,12 @@ namespace GUI.DTO
 
         public Katedra ToKatedra()
         {
-            return new Katedra(Id,sifraKatedre, nazivKatedre, sefKatedre);
+            if (getProfesor() != null)
+            {
+                return new Katedra(Id, sifraKatedre, nazivKatedre, nastavnik.Id);
+            }
+            return new Katedra(Id, sifraKatedre, nazivKatedre, -1);
+
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

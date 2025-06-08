@@ -61,8 +61,10 @@ namespace osisisi_projekat.DAO
             oldKatedra.Id = k.Id;
             oldKatedra.SifraKatedre = k.SifraKatedre;
             oldKatedra.NazivKatedre = k.NazivKatedre;
-            oldKatedra.SefKatedre = k.SefKatedre;
+            oldKatedra.ProfesorId = k.ProfesorId;
+            oldKatedra.setNastavnik(k.getNastavnik());
             oldKatedra.setSpisakProfesora(k.getSpisakProfesora());
+            KatedraSubject.NotifyObservers();
             _storage.Save(_katedre);
             return oldKatedra;
         }
@@ -70,6 +72,15 @@ namespace osisisi_projekat.DAO
         public List<Katedra> GetAllKatedre()
         {
             return _katedre;
+        }
+
+        //Postavljanje sefa katedre
+        public void PostaviSefa(Katedra k, Profesor p)
+        {
+            Katedra oldKatedra = GetKatedraById(k.Id);
+            oldKatedra.ProfesorId = p.Id;
+            oldKatedra.setNastavnik(p);
+            _storage.Save(_katedre);
         }
 
     }

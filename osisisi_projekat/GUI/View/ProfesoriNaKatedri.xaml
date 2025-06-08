@@ -9,7 +9,7 @@
     <Grid Margin="10">
         <DataGrid 
             ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}" 
-            SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+            SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
             AutoGenerateColumns="False" 
             IsReadOnly="True" 
             SelectionMode="Single"

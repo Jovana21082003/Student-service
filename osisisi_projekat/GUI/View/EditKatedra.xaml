@@ -98,10 +98,11 @@
                         </LinearGradientBrush>
                     </Label.Background>
                 </Label>
-                <TextBox x:Name="b" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
-     Text="{Binding Path=Katedra.SefKatedre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
+                <TextBox x:Name="numbertb" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
+Text="{Binding Path=Katedra.FullName, UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" 
+VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" 
+Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" 
+IsReadOnly="True">
                     <TextBox.OpacityMask>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black"/>

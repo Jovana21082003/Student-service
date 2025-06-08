@@ -169,7 +169,13 @@ namespace GUI
             filteredStudenti = Studenti.ToList();
             UpdateStudentDataGrid();
             Katedre.Clear();
-            foreach (Katedra k in katedraController.GetAllKatedre()) Katedre.Add(new KatedraDTO(k));
+            foreach (Katedra k in katedraController.GetAllKatedre())
+            {
+                Profesor profa = professorsController._profesori.GetProfesorById(k.ProfesorId);
+                k.setNastavnik(profa);
+                Katedre.Add(new KatedraDTO(k));
+
+            }
             filteredKatedre = Katedre.ToList();
             UpdateKatedraDataGrid();
             Predmeti.Clear();
@@ -450,15 +456,19 @@ namespace GUI
                 Student s = studentsController._studenti.GetStudentById(broj);
                 Adresa a = adressaController._adrese.GetAdresaById(s.AdresaId);
                 Indeks i = indeksController._indeksi.GetIndeksById(s.IndeksId);
-
-                SelectedStudent.Ulica = a.Ulica;
-                SelectedStudent.Broj = a.Broj;
-                SelectedStudent.Grad = a.Grad;
-                SelectedStudent.Drzava = a.Drzava;
-
-                SelectedStudent.Smer = i.Smer;
-                SelectedStudent.BrojUpisa = i.BrojUpisa;
-                SelectedStudent.GodUpisa = i.GodUpisa;
+                if (a != null)
+                {
+                    SelectedStudent.Ulica = a.Ulica;
+                    SelectedStudent.Broj = a.Broj;
+                    SelectedStudent.Grad = a.Grad;
+                    SelectedStudent.Drzava = a.Drzava;
+                }
+                if (i != null)
+                {
+                    SelectedStudent.Smer = i.Smer;
+                    SelectedStudent.BrojUpisa = i.BrojUpisa;
+                    SelectedStudent.GodUpisa = i.GodUpisa;
+                }
 
                 EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
                 editStudent.Show();
@@ -477,11 +487,13 @@ namespace GUI
                 Profesor p=professorsController._profesori.GetProfesorById(broj);
                 Adresa a = adressaController._adrese.GetAdresaById(p.AdresaId);
 
-              
-                SelectedProfesor.Ulica = a.Ulica;
-                SelectedProfesor.Broj = a.Broj;
-                SelectedProfesor.Grad = a.Grad;
-                SelectedProfesor.Drzava = a.Drzava;
+                if (a != null)
+                {
+                    SelectedProfesor.Ulica = a.Ulica;
+                    SelectedProfesor.Broj = a.Broj;
+                    SelectedProfesor.Grad = a.Grad;
+                    SelectedProfesor.Drzava = a.Drzava;
+                }
 
                 Katedra k = katedraController._katedre.GetKatedraById(p.KatedraId);
                 SelectedProfesor.setKatedraFakulteta(k);
