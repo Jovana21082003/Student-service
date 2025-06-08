@@ -41,6 +41,11 @@ namespace osisisi_projekat.Controller
             return _studentpredmet.NijePolozioOba(p1, p2);
         }
 
+        public List<Student> GetSviStudenti(List<Predmet> p) { 
+        
+            return _studentpredmet.GetSviStudenti(p);
+        }
+
         public List<Student> PaoDrugi(Predmet p1, Predmet p2)
         {
             return _studentpredmet.NijePolozioDrugi(p1, p2);
@@ -74,6 +79,9 @@ namespace osisisi_projekat.Controller
            _studentpredmet._subject.NotifyObservers();
         }
 
+        //za profStudent
+       
+    
         public void Subscribe(IObserver observer)
         {
             _studentpredmet._subject.Subscribe(observer);

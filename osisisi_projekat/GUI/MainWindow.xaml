@@ -50,6 +50,7 @@
                         <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
                     <MenuItem Header="Student_Profesori" Click="OpenStudentProfesori_Click"/>
                     <MenuItem Header="Student_Uslov_Predmet" Click="OpenStudentUslovPredmet_Click"/>
+                    <MenuItem Header="Profesor_Studenti" Click="OpenProfesorStudent_Click"/>
                 </MenuItem>
                     <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + C">
                         <MenuItem.Icon>

@@ -227,6 +227,7 @@ namespace GUI
         private void Katedra_Clicked(object sender, RoutedEventArgs e)
         {
             isKatedraClicked = true;
+          //  KatedraGrid.Visibility = Visibility.Visible;
 
         }
 
@@ -1740,6 +1741,23 @@ namespace GUI
             }
 
         }
+
+        //funkcija za open profesor student
+        private void OpenProfesorStudent_Click(object sender, RoutedEventArgs e)
+        {
+          
+            if (SelectedProfesor != null)
+            {
+                ProfesorStudentWindow window = new ProfesorStudentWindow(SelectedProfesor);
+                window.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Morate selektovati profesora.");
+            }
+        }
+
+
 
         private void OpenStudentUslovPredmet_Click(object sender, RoutedEventArgs e)
         {

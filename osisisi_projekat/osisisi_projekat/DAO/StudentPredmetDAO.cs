@@ -305,7 +305,10 @@ namespace osisisi_projekat.DAO
             return studenti;
         }
 
-
+        //funkcija za dobavljanje sve predmete koje prof predaje 
         
+    
+    
+
     }
 }
