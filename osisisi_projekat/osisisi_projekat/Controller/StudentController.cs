@@ -52,7 +52,11 @@ namespace osisisi_projekat.Controller
             _studenti.StudentSubject.Subscribe(observer);
         }
 
-      
+
+        public Student GetStudentById(int id)
+        {
+            return _studenti.GetStudentById(id);
+        }
 
 
 

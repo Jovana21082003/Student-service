@@ -77,8 +77,9 @@ namespace osisisi_projekat.Model
         {
             return _spisakNepolozenih;
         }
+       
 
-        
+
 
         public Student(String ime, String prez, DateTime dr, string kontakt, String imejl, string ulica, string broj, string grad, string drzava, string smer, string brojUpisa, string godUpisa, GodinaStudiranja god, Status s)
         {

@@ -134,6 +134,9 @@
     <Compile Include="View\PredmetiNaKatedri.xaml.cs">
       <DependentUpon>PredmetiNaKatedri.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\PrikazPolozeni.xaml.cs">
+      <DependentUpon>PrikazPolozeni.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\ProfesoriNaKatedri.xaml.cs">
       <DependentUpon>ProfesoriNaKatedri.xaml</DependentUpon>
     </Compile>
@@ -253,6 +256,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PredmetiNaKatedri.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PrikazPolozeni.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

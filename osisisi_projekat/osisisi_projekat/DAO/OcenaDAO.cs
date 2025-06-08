@@ -168,7 +168,7 @@ namespace osisisi_projekat.DAO
 
 
         //Situacija kada student polozi predmet
-        public void polozio(Student s, Predmet p, int ocena,DateTime d)
+        public void polozio(Student s, Predmet p, int ocena, DateTime d)
         {
             OcenaNaIspitu odnos = dobaviOdnos(s, p);
 
@@ -182,30 +182,34 @@ namespace osisisi_projekat.DAO
             }
             return;
         }
-
         //Situacija kada student zeli da ponisti ocenu
         //8.14 
 
         public void ponisti(Student s, Predmet p)
-        {
-            OcenaNaIspitu odnos = dobaviOdnos(s, p);
+           {
+               OcenaNaIspitu odnos = dobaviOdnos(s, p);
 
-            if (odnos == null)
-            {
-                return;
-            }
-            //obrisi ocenu iz fajla
-            RemoveOcena(odnos.Id);
+               if (odnos == null)
+               {
+                   return;
+               }
+               //obrisi ocenu iz fajla
+               RemoveOcena(odnos.Id);
 
-            //azuriraj spiskove
-            List<OcenaNaIspitu> j = dobaviPolozeneIspite(s);
-            List<Student> n =dobaviStudenteZaPredmet(p);
+               //azuriraj spiskove
+               List<OcenaNaIspitu> j = dobaviPolozeneIspite(s);
+               List<Student> n =dobaviStudenteZaPredmet(p);
 
-            //dodaj posle ovaj odnos StudentPredmet u evidenciju nepolozenih
-             
+            StudentPredmetDAO nepolozeniDAO = new StudentPredmetDAO();
+            nepolozeniDAO.AddNepolozeni(s, p);
+
+            // notifikuj observatore (ako koristiš observer pattern)
+            OcenaSubject.NotifyObservers();
+
+
             
-        }
 
+}
 
-    }
+}
 }

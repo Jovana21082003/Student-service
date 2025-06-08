@@ -16,13 +16,15 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using osisisi_projekat.DAO;
+using System.ComponentModel;
 
 namespace GUI.View
 {
     /// <summary>
     /// Interaction logic for EditStudent.xaml
     /// </summary>
-    public partial class EditStudent : Window
+    public partial class EditStudent : Window, INotifyPropertyChanged
     {
        
         private StudentController studentsController;
@@ -65,13 +67,27 @@ namespace GUI.View
         private void LoadNepolozeniPredmeti()
         {
             studentPredmetController = new StudentPredmetController();
-            List<Predmet> nepolozeni = studentPredmetController.GetAllNepolozeniPredmeti(Student.ToStudent());
+            var student = studentsController.GetStudentById(studentsDTO.Id);
+            List<Predmet> nepolozeni = studentPredmetController.GetAllNepolozeniPredmeti(student);
+
+            //List<Predmet> nepolozeni = studentPredmetController.GetAllNepolozeniPredmeti(Student.ToStudent());
+
+
             Predmeti = new ObservableCollection<PredmetDTO>();
             Predmeti.Clear(); 
             foreach (var predmet in nepolozeni)
             {
                 Predmeti.Add(new PredmetDTO(predmet));
             }
+
+            OnPropertyChanged(nameof(Predmeti));
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        //dodato da bi se odmah azuriralo 
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         //   realizovatiii funkciju za prikaz 
@@ -198,6 +214,26 @@ namespace GUI.View
                 isPolaganje = false;
             }
         }
+
+        private void Polozeni_Click(object sender, RoutedEventArgs e) 
+        
+        {
+
+            var prikazPolozeni = new PrikazPolozeni(Student);
+
+            // Kada se ocena poništi, osveži nepoložene
+            prikazPolozeni.OnOcenaPonistena = () =>
+            {
+                LoadNepolozeniPredmeti();
+                OnPropertyChanged(nameof(Predmeti));
+            };
+
+            prikazPolozeni.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            prikazPolozeni.ShowDialog();
+
+
+        }
+
 
     }
 }

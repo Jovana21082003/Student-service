@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
+using osisisi_projekat.DAO;
 
 namespace GUI.DTO
 {
@@ -262,7 +263,12 @@ namespace GUI.DTO
                 return true;
             }
         }
-        
+
+        //PROBA
+
+
+       
+
         public Predmet ToPredmet()
         {
             return new Predmet(Id, predmetID, nazivPredmeta, semestar, nastavnik.Id, godinaStudiranja, brEspb);

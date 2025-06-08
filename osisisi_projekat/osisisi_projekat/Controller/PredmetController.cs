@@ -35,6 +35,13 @@ namespace osisisi_projekat.Controller
             return _predmeti.GetAllPredaje(p);
         }
 
+        //proba za prikaz
+        public Predmet GetPredmetById(int id)
+        {
+            return _predmeti.GetPredmetById(id);
+        }
+
+
         public void Add(Predmet predmet)
         {
             _predmeti.AddPredmet(predmet);
