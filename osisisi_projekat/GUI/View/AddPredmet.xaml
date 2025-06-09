@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="Dodaj predmet" Height="450" Width="800">
+        Title="{ns:Loc Add Course}" Height="450" Width="800">
     <!-- Validation -->
     <Window.Resources>
         <ControlTemplate x:Name="controltpl" x:Key="ValidationTemplate">
@@ -39,7 +40,7 @@
 
             <!-- Name label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="nameLbl" Content="Naziv predmeta" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="nameLbl" Content="{ns:Loc Course Name}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -65,7 +66,7 @@
 
             <!-- Subject Code label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="sifralbl" Content="Sifra predmeta" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="sifralbl" Content="{ns:Loc Course Code}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -92,7 +93,7 @@
 
             <!-- ESPB points label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="brespblbl" Content="Broj ESPB" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="brespblbl" Content="{ns:Loc Number of ECTS Credits}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -117,7 +118,7 @@
 
             <!-- Profesor name label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="numberlbl" Content="Profesor" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="numberlbl" Content="{ns:Loc Professor}" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -144,7 +145,7 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="semesterLbl" Content="Semestar studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="semesterLbl" Content="{ns:Loc Semester Attended}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -173,7 +174,7 @@
             
                 <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <Label x:Name="godinaLbl" Content="{ns:Loc Academic Year Attended}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                        FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -204,8 +205,8 @@
         </StackPanel> 
         </StackPanel>
 
-        <Button Content="Potvrdi" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="0,10,350,0" Click="Potvrdi_Click"/>
-        <Button Content="Odustani" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="250,10,0,0" Click="Odustani_Click"/>
+        <Button Content="{ns:Loc Add}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="0,10,350,0" Click="Potvrdi_Click"/>
+        <Button Content="{ns:Loc Close}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Margin="250,10,0,0" Click="Odustani_Click"/>
 
         <!-- Cancel Button -->
 

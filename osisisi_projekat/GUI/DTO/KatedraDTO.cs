@@ -14,7 +14,7 @@ namespace GUI.DTO
 {
     public class KatedraDTO : INotifyPropertyChanged, IDataErrorInfo
     {
-        private App app;
+        
         public int Id { get; set; }
 
         private string sifraKatedre;

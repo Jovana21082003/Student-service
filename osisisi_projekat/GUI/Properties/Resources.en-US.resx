@@ -126,6 +126,9 @@
   <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="Add Course" xml:space="preserve">
+    <value>Add Course</value>
+  </data>
   <data name="Add Department" xml:space="preserve">
     <value>Add Department</value>
   </data>
@@ -164,6 +167,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="Edit Course" xml:space="preserve">
+    <value>Edit Course</value>
   </data>
   <data name="Edit Department" xml:space="preserve">
     <value>Edit Department</value>
@@ -233,6 +239,9 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="Select a professor" xml:space="preserve">
+    <value>Select a professor</value>
   </data>
   <data name="Semester Attended" xml:space="preserve">
     <value>Semester Attended</value>

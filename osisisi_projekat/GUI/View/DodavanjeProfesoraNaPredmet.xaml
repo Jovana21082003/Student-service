@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+         xmlns:ns="clr-namespace:GUI.Localization"
+ xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="Odaberi profesora" Height="400" Width="500" 
+        Title="{ns:Loc Select a professor}" Height="400" Width="500" 
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <!-- Stil za dugmadi -->
@@ -37,8 +38,8 @@
 
         <!-- StackPanel za dugmadi Potvrdi i Odustani -->
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Bottom" Orientation="Horizontal" Margin="40">
-            <Button Content="Potvrdi" Width="100" Height="30" Margin="0,0,40,10" Click="Dodaj_Click"/>
-            <Button Content="Odustani" Width="100" Height="30" Margin="40,0,0,10" Click="Odustani_Click"/>
+            <Button Content="{ns:Loc Add}" Width="100" Height="30" Margin="0,0,40,10" Click="Dodaj_Click"/>
+            <Button Content="{ns:Loc Cancel}" Width="100" Height="30" Margin="40,0,0,10" Click="Odustani_Click"/>
         </StackPanel>
     </Grid>
 </Window>

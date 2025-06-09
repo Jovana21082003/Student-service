@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Reflection;
 using System.Diagnostics;
+using System.Windows;
 namespace GUI.DTO
 {
     public class ProfesorDTO : INotifyPropertyChanged , IDataErrorInfo
@@ -355,111 +356,150 @@ namespace GUI.DTO
         {
             get
             {
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (columnName == "Ime")
                 {
                     if (string.IsNullOrEmpty(Ime))
-                        return "Unesite ime profesora.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the professor's first name."
+                            : "Unesite ime profesora.";
 
                     Match match = _imeProfesoraRegex.Match(Ime);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Prezime")
                 {
                     if (string.IsNullOrEmpty(Prezime))
-                        return "Unesite prezime profesora.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the professor's last name."
+                            : "Unesite prezime profesora.";
 
                     Match match = _prezimeProfesoraRegex.Match(Prezime);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Ulica")
                 {
                     if (string.IsNullOrEmpty(Ulica))
-                        return "Unesite ulicu.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the street."
+                            : "Unesite ulicu.";
 
                     Match match = _adresaUlicaRegex.Match(Ulica);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Broj")
                 {
                     if (string.IsNullOrEmpty(Broj))
-                        return "Unesite broj.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the number."
+                            : "Unesite broj.";
 
                     Match match = _adresaBrojRegex.Match(Broj);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
-                
                 else if (columnName == "Grad")
                 {
                     if (string.IsNullOrEmpty(Grad))
-                        return "Unesite grad.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the city."
+                            : "Unesite grad.";
 
                     Match match = _adresaGradRegex.Match(Grad);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Drzava")
                 {
                     if (string.IsNullOrEmpty(Drzava))
-                        return "Unesite drzavu.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the country."
+                            : "Unesite državu.";
 
                     Match match = _adresaDrzavaRegex.Match(Drzava);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Email")
                 {
                     if (string.IsNullOrEmpty(Email))
-                        return "Unesite email.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the email."
+                            : "Unesite email.";
 
                     Match match = _emailProfesoraRegex.Match(Email);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
-               
                 else if (columnName == "KontaktTelefon")
                 {
                     if (string.IsNullOrEmpty(KontaktTelefon))
-                        return "Unesite broj telefona.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the phone number."
+                            : "Unesite broj telefona.";
 
                     Match match = _kontaktTelProfesoraRegex.Match(KontaktTelefon);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
-           
                 else if (columnName == "GodineStaza")
-                { 
+                {
                     if (GodineStaza <= 0)
-                    {
-                        return "Broj godina staza mora biti pozitivan broj";
-                    }
+                        return currentLanguage == "en-US"
+                            ? "Number of years of experience must be a positive number."
+                            : "Broj godina staža mora biti pozitivan broj.";
                 }
                 else if (columnName == "BrLicne")
                 {
                     if (string.IsNullOrEmpty(BrLicne))
-                        return "Unesite broj licne karte.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the ID card number."
+                            : "Unesite broj lične karte.";
 
                     Match match = _brojLicneRegex.Match(BrLicne);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
                 else if (columnName == "Zvanje")
                 {
                     if (string.IsNullOrEmpty(Zvanje))
-                        return "Unesite zvanje.";
+                        return currentLanguage == "en-US"
+                            ? "Please enter the academic title."
+                            : "Unesite zvanje.";
 
                     Match match = _zvanjeRegex.Match(Zvanje);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
                 }
 
                 return null;
             }
         }
+
         private readonly string[] _validatedProperties = { "Zvanje", "BrLicne", "GodineStaza", "KontaktTelefon", "Email", "Ime", "Prezime", "Ulica", "Broj", "Grad", "Drzava", "DatumRodjenja" };
 
         public bool IsValid

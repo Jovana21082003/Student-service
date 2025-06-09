@@ -1,4 +1,4 @@
-1|Teodora|Milicevic|01.01.0001. 00:00:00|1111111|tea@gmail.com|3|1|BUDZET|TRECA|10
+1|Teodora|Milicevic|01.01.0001. 00:00:00|1111111|tea@gmail.com|3|1|BUDZET|TRECA|0
 3|Teodora|jij|01.01.0001. 00:00:00|82108308|ni@gnail.com|7|3|BUDZET|PRVA|8
 5|a|a|01.01.0001. 00:00:00|2222222|a@sm.cm|9|5|BUDZET|PRVA|0
 6|teodora|milicevic|24.09.2003. 00:00:00|0645640174|milicevic.teodora03@gmail.com|10|6|BUDZET|TRECA|0

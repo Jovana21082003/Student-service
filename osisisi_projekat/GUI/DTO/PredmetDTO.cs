@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 using osisisi_projekat.DAO;
+using System.Windows;
 
 namespace GUI.DTO
 {
@@ -216,37 +217,59 @@ namespace GUI.DTO
         {
             get
             {
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (columnName == "NazivPredmeta")
                 {
                     if (string.IsNullOrEmpty(NazivPredmeta))
-                        return "Unesite naziv predmeta.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Please enter the course name."
+                            : "Unesite naziv predmeta.";
+                    }
 
                     Match match = _NazivPredmetaRegex.Match(NazivPredmeta);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
+                    }
                 }
                 else if (columnName == "PredmetID")
                 {
                     System.Diagnostics.Debug.WriteLine("provera sifre predmeta");
+
                     if (string.IsNullOrEmpty(PredmetID))
-                        return "Unesite sifru predmeta.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Please enter the course code."
+                            : "Unesite šifru predmeta.";
+                    }
 
                     Match match = _SifraPredmetaRegex.Match(PredmetID);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
+                    }
                 }
                 else if (columnName == "BrEspb")
                 {
-                    Console.WriteLine($"Validacija pokrenuta za svojstvo: {columnName}");
+
                     if (BrEspb <= 0)
                     {
-                        return "Broj ESPB poena mora biti pozitivan broj";
+                        return currentLanguage == "en-US"
+                            ? "The number of ECTS credits must be a positive number."
+                            : "Broj ESPB poena mora biti pozitivan broj.";
                     }
                 }
+
                 return null;
             }
         }
+
 
         private readonly string[] _validatedProperties = { "NazivPredmeta", "PredmetID", "SemestarStudija", "GodinaStudija", "BrEspb" };
 

@@ -88,6 +88,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dodaj predmet.
+        /// </summary>
+        public static string Add_Course {
+            get {
+                return ResourceManager.GetString("Add Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dodaj katedru.
         /// </summary>
         public static string Add_Department {
@@ -201,6 +210,15 @@ namespace GUI.Properties {
         public static string Edit {
             get {
                 return ResourceManager.GetString("Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni predmet.
+        /// </summary>
+        public static string Edit_Course {
+            get {
+                return ResourceManager.GetString("Edit Course", resourceCulture);
             }
         }
         
@@ -408,6 +426,15 @@ namespace GUI.Properties {
         public static string Save {
             get {
                 return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Odaberi profesora.
+        /// </summary>
+        public static string Select_a_professor {
+            get {
+                return ResourceManager.GetString("Select a professor", resourceCulture);
             }
         }
         

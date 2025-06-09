@@ -126,6 +126,9 @@
   <data name="Add" xml:space="preserve">
     <value>Dodaj</value>
   </data>
+  <data name="Add Course" xml:space="preserve">
+    <value>Dodaj predmet</value>
+  </data>
   <data name="Add Department" xml:space="preserve">
     <value>Dodaj katedru</value>
   </data>
@@ -164,6 +167,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Izmeni</value>
+  </data>
+  <data name="Edit Course" xml:space="preserve">
+    <value>Izmeni predmet</value>
   </data>
   <data name="Edit Department" xml:space="preserve">
     <value>Izmeni katedru</value>
@@ -233,6 +239,9 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Sačuvaj</value>
+  </data>
+  <data name="Select a professor" xml:space="preserve">
+    <value>Odaberi profesora</value>
   </data>
   <data name="Semester Attended" xml:space="preserve">
     <value>Semestar slušanja</value>
