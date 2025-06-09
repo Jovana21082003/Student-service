@@ -499,6 +499,14 @@ namespace GUI
                 Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
                 SelectedPredmet.setProfesor(profa);
                 EditPredmet editPredmet = new EditPredmet(subjectsController, professorsController, SelectedPredmet);
+                editPredmet.Owner = this;
+
+                
+                editPredmet.WindowStartupLocation = WindowStartupLocation.Manual;
+
+                
+                editPredmet.Left = this.Left + (this.Width - editPredmet.Width) / 2;
+                editPredmet.Top = this.Top + (this.Height - editPredmet.Height) / 2;
                 editPredmet.Show();
                 Update();
                 isEditIconClicked = false;
@@ -556,6 +564,15 @@ namespace GUI
                 SelectedProfesor.setKatedraFakulteta(k);
 
                 EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, katedraController,SelectedProfesor);
+                editProfesor.Owner = this;
+
+
+                editProfesor.WindowStartupLocation = WindowStartupLocation.Manual;
+
+
+                editProfesor.Left = this.Left + (this.Width - editProfesor.Width) / 2;
+                editProfesor.Top = this.Top + (this.Height - editProfesor.Height) / 2;
+               
                 editProfesor.Show();
                 Update();
                 isEditIconClicked = false;
@@ -569,6 +586,14 @@ namespace GUI
             {
 
                EditKatedra editKatedra = new EditKatedra(katedraController, SelectedKatedra);
+                editKatedra.Owner = this;
+
+
+                editKatedra.WindowStartupLocation = WindowStartupLocation.Manual;
+
+
+                editKatedra.Left = this.Left + (this.Width - editKatedra.Width) / 2;
+                editKatedra.Top = this.Top + (this.Height - editKatedra.Height) / 2;
                 editKatedra.Show();
                 Update();
                 isEditIconClicked = false;
