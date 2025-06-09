@@ -7,7 +7,7 @@
    xmlns:ns="clr-namespace:GUI.Localization"
    xmlns:local="clr-namespace:GUI"
        mc:Ignorable="d"
-       Title="Studentska sluzba" 
+       Title="{ns:Loc Student service}"
        WindowStartupLocation="Manual"
        KeyDown="Akcelerator"
        
@@ -15,7 +15,7 @@
 
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
-            <TextBlock Text="Studentska sluzba"/>
+            <TextBlock Text="{ns:Loc Student service}"/>
 
 
             <StatusBarItem HorizontalAlignment="Right">
@@ -30,52 +30,52 @@
         <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
 
             <MenuItem Header="{ns:Loc File}">
-                <MenuItem Header="New" InputGestureText="Ctrl + N" Click="AddIcon_Click">
+                <MenuItem Header="{ns:Loc New}" InputGestureText="Ctrl + N" Click="AddIcon_Click">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
                     </MenuItem.Icon>
 
                 </MenuItem>
-                <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
+                <MenuItem Header="{ns:Loc Save}" Click="Save_Click" InputGestureText="Ctrl + S">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/save.ico" Width="13" Height="14"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Open" InputGestureText="Ctrl + O">
+                <MenuItem Header="{ns:Loc Open}" InputGestureText="Ctrl + O">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/open-folder.ico" Width="16" Height="18"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="Studenti" Click="OpenStudentiTab_Click" />
-                    <MenuItem Header="Predmeti" Click="OpenPredmetiTab_Click" />
-                    <MenuItem Header="Profesori" Click="OpenProfesoriTab_Click" />
-                    <MenuItem Header="Katedre" Click="OpenKatedreTab_Click" />
-                    <MenuItem Header="Student_Profesori" Click="OpenStudentProfesori_Click"/>
-                    <MenuItem Header="Student_Uslov_Predmet" Click="OpenStudentUslovPredmet_Click"/>
-                    <MenuItem Header="Profesor_Studenti" Click="OpenProfesorStudent_Click"/>
+                    <MenuItem Header="{ns:Loc Students}" Click="OpenStudentiTab_Click" />
+                    <MenuItem Header="{ns:Loc Subjects}" Click="OpenPredmetiTab_Click" />
+                    <MenuItem Header="{ns:Loc Professors}" Click="OpenProfesoriTab_Click" />
+                    <MenuItem Header="{ns:Loc Departments}" Click="OpenKatedreTab_Click" />
+                    <MenuItem Header="{ns:Loc Student-Professors}" Click="OpenStudentProfesori_Click"/>
+                    <MenuItem Header="{ns:Loc Student-Course Condition}" Click="OpenStudentUslovPredmet_Click"/>
+                    <MenuItem Header="{ns:Loc  Professor-Students}" Click="OpenProfesorStudent_Click"/>
                 </MenuItem>
-                <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + C">
+                <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + C">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/close.ico" Width="16" Height="18"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="Edit" >
+            <MenuItem Header="{ns:Loc Edit}" >
 
-                <MenuItem Header="Edit" InputGestureText="Ctrl + E" Click="EditIcon_Click">
+                <MenuItem Header="{ns:Loc Edit}" InputGestureText="Ctrl + E" Click="EditIcon_Click">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="16"/>
                     </MenuItem.Icon>
 
 
                 </MenuItem>
-                <MenuItem Header="Delete" InputGestureText="Del" Click="DeleteIcon_Click">
+                <MenuItem Header="{ns:Loc Delete}"  InputGestureText="Del" Click="DeleteIcon_Click">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/icons8-delete-50.ico" Width="16" Height="18"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click" InputGestureText="F1">
+            <MenuItem Header="{ns:Loc Help}" >
+                <MenuItem Header="{ns:Loc About}"  Click="About_Click" InputGestureText="F1">
                     <MenuItem.Icon>
                         <Image Source="/Ikone/question.ico" Width="16" Height="18"/>
                     </MenuItem.Icon>
@@ -99,7 +99,7 @@
 
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-add-50.ico" Width="20" Height="20" ToolTip="Add" MouseDown="AddIcon_MouseDown" />
+                        <Image Source="/Ikone/icons8-add-50.ico" Width="20" Height="20" ToolTip="{ns:Loc Add}" MouseDown="AddIcon_MouseDown" />
                     </StackPanel>
                 </MenuItem.Header>
             </MenuItem>
@@ -107,7 +107,7 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="20" ToolTip="Edit" MouseDown="EditIcon_MouseDown"/>
+                        <Image Source="/Ikone/icons8-edit-50.ico" Width="20" Height="20" ToolTip="{ns:Loc Edit}" MouseDown="EditIcon_MouseDown"/>
                     </StackPanel>
                 </MenuItem.Header>
             </MenuItem>
@@ -115,7 +115,7 @@
             <MenuItem>
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Ikone/icons8-delete-50.ico" Width="20" Height="20" ToolTip="Delete"  MouseDown="DeleteIcon_MouseDown" />
+                        <Image Source="/Ikone/icons8-delete-50.ico" Width="20" Height="20" ToolTip="{ns:Loc Delete}"  MouseDown="DeleteIcon_MouseDown" />
                     </StackPanel>
                 </MenuItem.Header>
             </MenuItem>
@@ -144,7 +144,7 @@
         
         <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
             <!-- Tab za Katedre -->
-            <TabItem Header="Katedre" x:Name="TabKatedra">
+            <TabItem Header="{ns:Loc Departments}" x:Name="TabKatedra">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -196,33 +196,33 @@
                         </DataGrid.CellStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="NazivKatedre" Binding="{Binding NazivKatedre}">
+                            <DataGridTextColumn Header="Naziv katedre" Binding="{Binding NazivKatedre}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Naziv katedre" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Department Name}" Margin="0,0,5,0" />
                                             <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
 
-                            <DataGridTextColumn Header="SifraKatedre" Binding="{Binding SifraKatedre}">
+                            <DataGridTextColumn Header="Sifra katedre" Binding="{Binding SifraKatedre}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Šifra katedre" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Department Code}" Margin="0,0,5,0" />
                                             <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
                             </DataGridTextColumn>
 
-                            <DataGridTextColumn Header="Šef katedre" Binding="{Binding FullName}">
+                            <DataGridTextColumn Header="Sef katedre" Binding="{Binding FullName}">
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                            <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Head of Department}" Margin="0,0,5,0" />
                                             <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -233,7 +233,7 @@
 
                     <!-- Dugmad za prikaz predmeta i profesora -->
                     <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-                        <Button Content="Predmeti na katedri" Width="150" Height="40" Margin="5" Click="Predmeti_na_Katedri_Click">
+                        <Button Content="{ns:Loc Courses in Department}" Width="150" Height="40" Margin="5" Click="Predmeti_na_Katedri_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -251,7 +251,7 @@
                             </Button.Style>
                         </Button>
 
-                        <Button Content="Profesori na katedri" Width="150" Height="40" Margin="5" Click="Profesori_na_Katedri_Click">
+                        <Button Content="{ns:Loc Professors in Department}" Width="150" Height="40" Margin="5" Click="Profesori_na_Katedri_Click">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -272,7 +272,7 @@
 
                     <!-- Paginacija -->
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-                        <Button x:Name="PreviousPageButton2" Content="Prethodna stranica" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
+                        <Button x:Name="PreviousPageButton2" Content="{ns:Loc Previous Page}" Width="150" Click="PreviousPageKatedra_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -290,7 +290,7 @@
                             </Button.Style>
                         </Button>
 
-                        <Button x:Name="NextPageButton2" Content="Sledeća stranica" Width="150" Click="NextPageKatedra_Click" Margin="10">
+                        <Button x:Name="NextPageButton2" Content="{ns:Loc Next Page}" Width="150" Click="NextPageKatedra_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -313,7 +313,7 @@
 
 
 
-            <TabItem Header="Studenti" x:Name="TabStudenti">
+            <TabItem Header="{ns:Loc Students}" x:Name="TabStudenti">
                     <StackPanel>
                         <DataGrid  Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                        AutoGenerateColumns="False"
@@ -447,7 +447,7 @@
                 </DataGrid>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button x:Name="PreviousPageButton3" Content="Prethodna stranica" Width="150" Click="PreviousPageStudnet_Click" Margin="10,0,20,0">
+                        <Button x:Name="PreviousPageButton3" Content="{ns:Loc Previous Page}" Width="150" Click="PreviousPageStudnet_Click" Margin="10,0,20,0">
                         <Button.Style>
                             <Style TargetType="Button">
                                 <Setter Property="Background">
@@ -464,7 +464,7 @@
                             </Style>
                         </Button.Style>
                     </Button>
-                    <Button x:Name="NextPageButton3" Content="Sledeća stranica" Width="150" Click="NextPageStudent_Click" Margin="10,0,20,0">
+                        <Button x:Name="NextPageButton3" Content="{ns:Loc Next Page}" Width="150" Click="NextPageStudent_Click" Margin="10,0,20,0">
                         <Button.Style>
                             <Style TargetType="Button">
                                 <Setter Property="Background">
@@ -486,7 +486,7 @@
                 </TabItem>
 
 
-            <TabItem Header="Profesori" x:Name="TabProfesori">
+            <TabItem Header="{ns:Loc Professors}" x:Name="TabProfesori">
 
                 <StackPanel>
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
@@ -589,7 +589,7 @@
                     </DataGrid>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button x:Name="PreviousPageButton1" Content="Prethodna stranica" Width="150" Click="PreviousPage_Click" Margin="10">
+                        <Button x:Name="PreviousPageButton1" Content="{ns:Loc Previous Page}" Width="150" Click="PreviousPage_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -606,7 +606,7 @@
                                 </Style>
                             </Button.Style>
                         </Button>
-                        <Button x:Name="NextPageButton1" Content="Sledeća stranica" Width="150" Click="NextPage_Click" Margin="10">
+                        <Button x:Name="NextPageButton1" Content="{ns:Loc Next Page}" Width="150" Click="NextPage_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -627,7 +627,7 @@
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="Predmeti" x:Name="TabPredmeti">
+            <TabItem Header="{ns:Loc Subjects}" x:Name="TabPredmeti">
                 <StackPanel >
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
@@ -748,7 +748,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button x:Name="PreviousPageButton" Content="Prethodna stranica" Width="150" Click="PreviousPagePredmet_Click" Margin="10">
+                        <Button x:Name="PreviousPageButton" Content="{ns:Loc Previous Page}" Width="150" Click="PreviousPagePredmet_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">
@@ -765,7 +765,7 @@
                                 </Style>
                             </Button.Style>
                         </Button>
-                        <Button x:Name="NextPageButton" Content="Sledeća stranica" Width="150" Click="NextPagePredmet_Click" Margin="10">
+                        <Button x:Name="NextPageButton" Content="{ns:Loc Next Page}" Width="150" Click="NextPagePredmet_Click" Margin="10">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background">

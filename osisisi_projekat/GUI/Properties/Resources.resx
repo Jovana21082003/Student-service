@@ -117,16 +117,97 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About" xml:space="preserve">
+    <value>O aplikaciji</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="Add Department" xml:space="preserve">
+    <value>Dodaj katedru</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="Courses in Department" xml:space="preserve">
+    <value>Predmeti na katedri</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Department Code" xml:space="preserve">
+    <value>Šifra katedre</value>
+  </data>
+  <data name="Department Name" xml:space="preserve">
+    <value>Naziv katedre</value>
+  </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Katedre</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Izmeni</value>
+  </data>
   <data name="English" xml:space="preserve">
     <value>Engleski</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Fajl</value>
   </data>
+  <data name="Head of Department" xml:space="preserve">
+    <value>Šef katedre</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Lokalizacija</value>
   </data>
+  <data name="New" xml:space="preserve">
+    <value>Novi</value>
+  </data>
+  <data name="Next Page" xml:space="preserve">
+    <value>Sledeća stranica</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otvori</value>
+  </data>
+  <data name="Previous Page" xml:space="preserve">
+    <value>Prethodna stranica</value>
+  </data>
+  <data name="Professor-Students" xml:space="preserve">
+    <value>Profesor-Studenti</value>
+  </data>
+  <data name="Professors" xml:space="preserve">
+    <value>Profesori</value>
+  </data>
+  <data name="Professors in Department" xml:space="preserve">
+    <value>Profesori na katedri</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
   <data name="Serbian" xml:space="preserve">
     <value>Srpski</value>
+  </data>
+  <data name="Student service" xml:space="preserve">
+    <value>Studentska služba</value>
+  </data>
+  <data name="Student-Course Condition" xml:space="preserve">
+    <value>Student-Uslov-Predmet</value>
+  </data>
+  <data name="Student-Professors" xml:space="preserve">
+    <value>Student-Profesori</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>Studenti</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Predmeti</value>
   </data>
 </root>

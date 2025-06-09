@@ -117,16 +117,97 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Add Department" xml:space="preserve">
+    <value>Add Department</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Courses in Department" xml:space="preserve">
+    <value>Courses in Department</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Department Code" xml:space="preserve">
+    <value>Department Code</value>
+  </data>
+  <data name="Department Name" xml:space="preserve">
+    <value>Department Name</value>
+  </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
   <data name="English" xml:space="preserve">
     <value>English</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
+  <data name="Head of Department" xml:space="preserve">
+    <value>Head of Department</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
   <data name="Localization" xml:space="preserve">
     <value>Localization</value>
   </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Next Page" xml:space="preserve">
+    <value>Next Page</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Previous Page" xml:space="preserve">
+    <value>Previous Page</value>
+  </data>
+  <data name="Professor-Students" xml:space="preserve">
+    <value>Professor-Students</value>
+  </data>
+  <data name="Professors" xml:space="preserve">
+    <value>Professors</value>
+  </data>
+  <data name="Professors in Department" xml:space="preserve">
+    <value>Professors in Department</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
   <data name="Serbian" xml:space="preserve">
     <value>Serbian</value>
+  </data>
+  <data name="Student service" xml:space="preserve">
+    <value>Student service</value>
+  </data>
+  <data name="Student-Course Condition" xml:space="preserve">
+    <value>Student-Course Condition</value>
+  </data>
+  <data name="Student-Professors" xml:space="preserve">
+    <value>Student-Professors</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>Students</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Subjects</value>
   </data>
 </root>
