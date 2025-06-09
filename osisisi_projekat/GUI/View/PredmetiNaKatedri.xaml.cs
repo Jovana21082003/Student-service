@@ -74,5 +74,10 @@ namespace GUI.View
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
                 property.SetValue(to, property.GetValue(from, null), null);
         }
+
+        private void PredmetiDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

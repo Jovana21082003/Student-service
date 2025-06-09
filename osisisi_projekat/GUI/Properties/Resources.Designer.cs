@@ -144,6 +144,15 @@ namespace GUI.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Predmeti na katedri.
         /// </summary>
+        public static string Courses_at_the_Department {
+            get {
+                return ResourceManager.GetString("Courses at the Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predmeti na katedri.
+        /// </summary>
         public static string Courses_in_Department {
             get {
                 return ResourceManager.GetString("Courses in Department", resourceCulture);
@@ -241,6 +250,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izmena šefa katedre.
+        /// </summary>
+        public static string Head_Change {
+            get {
+                return ResourceManager.GetString("Head Change", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Šef katedre.
         /// </summary>
         public static string Head_of_Department {
@@ -291,6 +309,15 @@ namespace GUI.Properties {
         public static string Next_Page {
             get {
                 return ResourceManager.GetString("Next Page", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ne.
+        /// </summary>
+        public static string No {
+            get {
+                return ResourceManager.GetString("No", resourceCulture);
             }
         }
         
@@ -351,9 +378,27 @@ namespace GUI.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Profesori na katedri.
         /// </summary>
+        public static string Professors_at_the_Department {
+            get {
+                return ResourceManager.GetString("Professors at the Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profesori na katedri.
+        /// </summary>
         public static string Professors_in_Department {
             get {
                 return ResourceManager.GetString("Professors in Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li želite da zamenite trenutnog šefa katedre?.
+        /// </summary>
+        public static string r1 {
+            get {
+                return ResourceManager.GetString("r1", resourceCulture);
             }
         }
         
@@ -381,6 +426,15 @@ namespace GUI.Properties {
         public static string Serbian {
             get {
                 return ResourceManager.GetString("Serbian", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Postavi šefa katedre.
+        /// </summary>
+        public static string Set_Department_Head {
+            get {
+                return ResourceManager.GetString("Set Department Head", resourceCulture);
             }
         }
         
@@ -435,6 +489,24 @@ namespace GUI.Properties {
         public static string Title {
             get {
                 return ResourceManager.GetString("Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine staža.
+        /// </summary>
+        public static string Years_of_Experience {
+            get {
+                return ResourceManager.GetString("Years of Experience", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da.
+        /// </summary>
+        public static string Yes {
+            get {
+                return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
     }

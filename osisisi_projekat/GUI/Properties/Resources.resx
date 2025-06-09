@@ -144,6 +144,9 @@
   <data name="Course Name" xml:space="preserve">
     <value>Naziv predmeta</value>
   </data>
+  <data name="Courses at the Department" xml:space="preserve">
+    <value>Predmeti na katedri</value>
+  </data>
   <data name="Courses in Department" xml:space="preserve">
     <value>Predmeti na katedri</value>
   </data>
@@ -177,6 +180,9 @@
   <data name="First Name" xml:space="preserve">
     <value>Ime profesora</value>
   </data>
+  <data name="Head Change" xml:space="preserve">
+    <value>Izmena šefa katedre</value>
+  </data>
   <data name="Head of Department" xml:space="preserve">
     <value>Šef katedre</value>
   </data>
@@ -194,6 +200,9 @@
   </data>
   <data name="Next Page" xml:space="preserve">
     <value>Sledeća stranica</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Ne</value>
   </data>
   <data name="Number of ECTS Credits" xml:space="preserve">
     <value>Broj ESPB poena</value>
@@ -213,8 +222,14 @@
   <data name="Professors" xml:space="preserve">
     <value>Profesori</value>
   </data>
+  <data name="Professors at the Department" xml:space="preserve">
+    <value>Profesori na katedri</value>
+  </data>
   <data name="Professors in Department" xml:space="preserve">
     <value>Profesori na katedri</value>
+  </data>
+  <data name="r1" xml:space="preserve">
+    <value>Da li želite da zamenite trenutnog šefa katedre?</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Sačuvaj</value>
@@ -224,6 +239,9 @@
   </data>
   <data name="Serbian" xml:space="preserve">
     <value>Srpski</value>
+  </data>
+  <data name="Set Department Head" xml:space="preserve">
+    <value>Postavi šefa katedre</value>
   </data>
   <data name="Student service" xml:space="preserve">
     <value>Studentska služba</value>
@@ -242,5 +260,11 @@
   </data>
   <data name="Title" xml:space="preserve">
     <value>Zvanje profesora</value>
+  </data>
+  <data name="Years of Experience" xml:space="preserve">
+    <value>Godine staža</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Da</value>
   </data>
 </root>

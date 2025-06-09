@@ -3,19 +3,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+       xmlns:ns="clr-namespace:GUI.Localization"
+       xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="PredmetiNaKatedri" Height="300" Width="405">
+        Title="{ns:Loc 	Courses at the Department}" Height="350" Width="460">
     <Grid>
         <!-- DataGrid sa predmetima -->
-        <DataGrid Height="300" Width="405" VerticalAlignment="Top"
+        <DataGrid Height="350" Width="460" VerticalAlignment="Top"
                AutoGenerateColumns="False"
                x:Name="PredmetiDataGrid"
                ItemsSource="{Binding DostupniPredmeti, UpdateSourceTrigger=PropertyChanged}"
            SelectionMode="Single" IsReadOnly="True"
                Grid.Row="1" GridLinesVisibility="Vertical" 
 HorizontalGridLinesBrush="Transparent"
-VerticalGridLinesBrush="Black">
+VerticalGridLinesBrush="Black" SelectionChanged="PredmetiDataGrid_SelectionChanged">
 
 
             <!-- Stilovi zaglavlja -->
@@ -36,14 +37,14 @@ VerticalGridLinesBrush="Black">
             </DataGrid.ColumnHeaderStyle>
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding PredmetID}" Width=" 100" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Course Code}" Binding="{Binding PredmetID}" Width=" 100" MinWidth="80"/>
 
-                <DataGridTextColumn Header="Naziv" Binding="{Binding NazivPredmeta}"  Width=" 100" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Course Name}" Binding="{Binding NazivPredmeta}"  Width=" 100" MinWidth="80"/>
 
 
-                <DataGridTextColumn Header="Semestar" Binding="{Binding SemestarStudija}"  Width=" 100" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Semester Attended}" Binding="{Binding SemestarStudija}"  Width=" 110" MinWidth="80"/>
 
-                <DataGridTextColumn Header="Godina studija" Binding="{Binding GodinaStudiranja}"  Width=" 100" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Academic Year Attended}" Binding="{Binding GodinaStudiranja}"  Width=" 150" MinWidth="80"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

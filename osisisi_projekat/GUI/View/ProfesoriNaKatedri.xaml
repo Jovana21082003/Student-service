@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="ProfesoriNaKatedri" Height="450" Width="800">
+        Title="{ns:Loc Professors at the Department}" Height="450" Width="800">
     <Grid Margin="10">
         <DataGrid 
             ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}" 
@@ -51,16 +52,16 @@
             </DataGrid.CellStyle>
             
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                <DataGridTextColumn Header="Zvanje" Binding="{Binding Zvanje}" Width="*"/>
-                <DataGridTextColumn Header="Godine staza" Binding="{Binding GodineStaza}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc First Name}" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Last Name}"  Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Title}"  Binding="{Binding Zvanje}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Years of Experience}"  Binding="{Binding GodineStaza}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        
 
-        <Button Content="Postavljanje sefa katedre" Width="150" Height="40" Margin="0,300,0,40" Click="Sef_Click">
+
+        <Button Content="{ns:Loc Set Department Head}"  Width="150" Height="40" Margin="0,300,0,40" Click="Sef_Click">
             <Button.Style>
                 <Style TargetType="Button">
                     <Setter Property="Background">

@@ -74,7 +74,19 @@ namespace GUI.View
         {
             if (SelectedProfesor == null)
             {
-                MessageBox.Show("Morate izabrati profesora.", "Upozorenje", MessageBoxButton.OK);
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+                string message = currentLanguage == "en-US"
+                    ? "You must select a professor."
+                    : "Morate izabrati profesora.";
+
+                string title = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                MessageBox.Show(message, title, MessageBoxButton.OK);
+
+
             }
 
             else
@@ -103,7 +115,18 @@ namespace GUI.View
                 }
                 else
                 {
-                    MessageBox.Show("Izabrani profesor ne ispunjava sve uslove za sefa.", "Upozorenje", MessageBoxButton.OK);
+                    string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+                    string message = currentLanguage == "en-US"
+                        ? "The selected professor does not meet all the criteria for department head."
+                        : "Izabrani profesor ne ispunjava sve uslove za šefa.";
+
+                    string title = currentLanguage == "en-US"
+                        ? "Warning"
+                        : "Upozorenje";
+
+                    MessageBox.Show(message, title, MessageBoxButton.OK);
+
                 }
             }
         }
