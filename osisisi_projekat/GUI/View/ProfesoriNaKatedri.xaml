@@ -61,6 +61,7 @@
 
 
 
+
         <Button Content="{ns:Loc Set Department Head}"  Width="150" Height="40" Margin="0,300,0,40" Click="Sef_Click">
             <Button.Style>
                 <Style TargetType="Button">

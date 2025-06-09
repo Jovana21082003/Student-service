@@ -228,6 +228,7 @@ namespace GUI.View
                     
                     Predmeti.Remove(SelectedPredmet);
                     SelectedPredmet = null;
+                    
                 }
                 
                 isPolaganje = false;

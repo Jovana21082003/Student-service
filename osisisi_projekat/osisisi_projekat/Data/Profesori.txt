@@ -1,5 +1,2 @@
-0|Milan|Djukic|01.01.0001. 00:00:00|12222222|misa@gmail.com|0|1111111111|redovni profesor|17|0
 1|Zeljko|Vukovic|01.01.0001. 00:00:00|111111111|zeljko@gmail.com|1|111111111|redovni profesor|12|1
 2|Nebojsa|Ralevic|01.01.0001. 00:00:00|1212122|nebojsa@gmail.com|5|121212121|profa|16|1
-3|Marko|Markovic|01.01.0001. 00:00:00|||6|||0|0
-6|branko|babic|01.01.0001. 00:00:00|1212111|branko@gmail.com|18|121212111|por|12|6

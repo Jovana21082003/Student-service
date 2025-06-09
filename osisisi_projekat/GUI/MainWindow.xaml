@@ -93,8 +93,8 @@
             </MenuItem>
 
             <MenuItem Header="{ns:Loc Localization}">
-                <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian" InputGestureText="Ctrl + R"></MenuItem>
-                <MenuItem Header="{ns:Loc English}" Click="MenuItem_Click_English" InputGestureText="Ctrl + E"></MenuItem>
+                <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian"></MenuItem>
+                <MenuItem Header="{ns:Loc English}" Click="MenuItem_Click_English"></MenuItem>
             </MenuItem>
 
         </Menu>

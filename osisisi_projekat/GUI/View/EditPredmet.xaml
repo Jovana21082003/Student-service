@@ -44,7 +44,7 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="nameLbl" Content="{ns:Loc Course Name}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -57,7 +57,7 @@
             <TextBox x:Name="nametb" Height="24" Width="310" TextWrapping="Wrap" 
                  Text="{Binding Path=Predmet.NazivPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
-                 VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" >
+                 VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" >
                 <TextBox.OpacityMask>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black"/>
@@ -70,7 +70,7 @@
         <!-- Subject Code label and TextBox -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="sifralbl" Content="{ns:Loc Course Code}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -84,7 +84,7 @@
                  Text="{Binding Path=Predmet.PredmetID, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
-                 BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
+                 BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
                 <TextBox.OpacityMask>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black"/>
@@ -97,7 +97,7 @@
         <!-- ESPB points label and TextBox -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="brespblbl" Content="{ns:Loc Number of ECTS Credits}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -109,7 +109,7 @@
             <TextBox x:Name="b" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
                  Text="{Binding Path=Predmet.BrEspb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light">
+                 VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light">
                 <TextBox.OpacityMask>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black"/>
@@ -122,7 +122,7 @@
         <!-- Profesor name label and TextBox -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="numberlbl" Content="{ns:Loc Professor}" Height="26" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -135,7 +135,7 @@
                     <TextBox x:Name="numbertb" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
          Text="{Binding Path=Predmet.FullName, UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" 
          VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" 
-         Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" 
+         Background="#FFFFF3F3" BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" 
          IsReadOnly="True">
                         <TextBox.OpacityMask>
                             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -148,7 +148,7 @@
 
                     <!-- Buttons for add (+) and remove (-) actions -->
 
-                    <Button x:Name="PlusButton" Content="+" Width="30" Height="26" Margin="30,0" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"
+                <Button x:Name="PlusButton" Content="+" Width="30" Height="26" Margin="30,0" BorderBrush="DeepPink" BorderThickness="2" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"
             HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsEnabled="{Binding Predmet.Nastvnik, Converter={StaticResource BoolToVis}, ConverterParameter=False}" Click="PlusButton_Click">
                             <Button.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -159,7 +159,7 @@
                             </Button.Background>
                         </Button>
 
-                    <Button x:Name="MinusButton" Content="-" Width="30" Height="26" Margin="10,0" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"
+                <Button x:Name="MinusButton" Content="-" Width="30" Height="26" Margin="10,0" BorderBrush="DeepPink" BorderThickness="2" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"
             HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsEnabled="{Binding Predmet.Nastavnik, Converter={StaticResource BoolToVis}, ConverterParameter=True}"  Click="MinusButton_Click">
                             <Button.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -175,7 +175,7 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="semesterLbl" Content="{ns:Loc Semester Attended}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -203,7 +203,7 @@
         <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
                 <Label x:Name="godinaLbl" Content="{ns:Loc Academic Year Attended}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+               FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                 <Label.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -231,8 +231,8 @@
 
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,50,50,0">
-                <Button x:Name="prihvatamBtn" Content="{ns:Loc Add}" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
-                <Button x:Name="odbijamBtn" Content="{ns:Loc Close}" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
+                <Button x:Name="prihvatamBtn" Content="{ns:Loc Add}" Width="150" Height="30"  Margin="50,0,150,0" BorderBrush="DeepPink" BorderThickness="2" Click="Potvrdi_Click" />
+                <Button x:Name="odbijamBtn" Content="{ns:Loc Close}" Width="150" Height="30"  Margin="10,0,0,0"  BorderBrush="DeepPink" BorderThickness="2" Click="Odustani_Click" />
                 </StackPanel>
  
         </Menu>

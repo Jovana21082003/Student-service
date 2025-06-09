@@ -89,6 +89,7 @@ namespace GUI.View
         {
             studentPredmetController.Polaganje(Student.ToStudent(), Predmet.ToPredmet(), _izabranaOcena, _datumpolaganja);
             IsSuccess = true;
+            this.Close();
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
