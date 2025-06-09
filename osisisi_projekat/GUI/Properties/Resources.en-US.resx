@@ -300,6 +300,9 @@
   <data name="r4" xml:space="preserve">
     <value>Are you sure you want to remove the course?</value>
   </data>
+  <data name="r5" xml:space="preserve">
+    <value>Are you sure you want to remove the professor? The course will be left without a professor.</value>
+  </data>
   <data name="Removing subject" xml:space="preserve">
     <value>Removing course</value>
   </data>

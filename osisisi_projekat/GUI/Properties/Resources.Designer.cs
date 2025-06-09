@@ -601,6 +601,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da uklonite profesora, jer ce ostati predmet bez profesora?.
+        /// </summary>
+        public static string r5 {
+            get {
+                return ResourceManager.GetString("r5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Uklanjanje predmeta.
         /// </summary>
         public static string Removing_subject {
