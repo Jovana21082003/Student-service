@@ -6,7 +6,7 @@
        xmlns:ns="clr-namespace:GUI.Localization"
        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="{ns:Loc Edit Student}" Height="450" Width="800">
+        Title="{ns:Loc Edit Student}" Height="500" Width="800">
 
     <Window.Resources>
         <ControlTemplate x:Name="controltpl" x:Key="ValidationTemplate">
@@ -35,238 +35,239 @@
         
   
     </Window.Resources>
-
+    
 
  <Grid>
-        <Menu Background="#FFFFBDBD" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
-            <MenuItem Header="{ns:Loc Information}">
+        <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged" Background="White" Foreground="White" VerticalAlignment="Stretch"
+      Margin="0,0,0,5" BorderBrush="DeepPink">
 
+            <TabItem Header="{ns:Loc Information}" BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
                 <!-- Vertical StackPanel to contain all fields -->
-        <StackPanel VerticalAlignment="Top">
-            <!--Ime-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="imeLbl" Content="Ime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                <StackPanel VerticalAlignment="Top">
+                    <!--Ime-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="imeLbl" Content="Ime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
            FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <TextBox x:Name="imetb" Height="24" Width="310" TextWrapping="Wrap" 
+                        <TextBox x:Name="imetb" Height="24" Width="310" TextWrapping="Wrap" 
              Text="{Binding Path=Student.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB" >
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
-            </StackPanel>
+                            <TextBox.OpacityMask>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black"/>
+                                    <GradientStop Color="White" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBox.OpacityMask>
+                        </TextBox>
+                    </StackPanel>
 
-            <!--Prezime-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="przlbl" Content="Prezime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                    <!--Prezime-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="przlbl" Content="Prezime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
            FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <TextBox x:Name="prztb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
+                        <TextBox x:Name="prztb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
              Text="{Binding Path=Student.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
              VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
-            </StackPanel>
-            <!--Kontakt telefon-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="tellbl" Content="Broj telefona" Height="24" Width="150" FontStyle="Italic" Foreground="Black"
+                            <TextBox.OpacityMask>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black"/>
+                                    <GradientStop Color="White" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBox.OpacityMask>
+                        </TextBox>
+                    </StackPanel>
+                    <!--Kontakt telefon-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="tellbl" Content="Broj telefona" Height="24" Width="150" FontStyle="Italic" Foreground="Black"
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <TextBox x:Name="teltb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap"
+                        <TextBox x:Name="teltb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap"
                       Text="{Binding Path=Student.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                       VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
                       BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
-            </StackPanel>
+                            <TextBox.OpacityMask>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black"/>
+                                    <GradientStop Color="White" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBox.OpacityMask>
+                        </TextBox>
+                    </StackPanel>
 
-            <!--Datum rodjenja-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label Content="Datum rođenja" Height="24" Width="150" FontStyle="Italic" 
+                    <!--Datum rodjenja-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label Content="Datum rođenja" Height="24" Width="150" FontStyle="Italic" 
                     Foreground="Black" FontFamily="Arial" FontWeight="Bold" 
                             VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" 
+                        <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" 
                            SelectedDate="{Binding Path=Student.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"
          FontFamily="Bahnschrift Light" BorderBrush="#FF724879" 
          DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
          FirstDayOfWeek="Monday" />
-            </StackPanel>
+                    </StackPanel>
 
 
-            <!--Email-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="emaillbl" Content="Email" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                    <!--Email-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="emaillbl" Content="Email" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
         FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <TextBox x:Name="emailtb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
+                        <TextBox x:Name="emailtb" HorizontalAlignment="Center" Height="24"  TextWrapping="Wrap" 
           Text="{Binding Path=Student.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
           BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
-                    <TextBox.OpacityMask>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black"/>
-                            <GradientStop Color="White" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBox.OpacityMask>
-                </TextBox>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                            <TextBox.OpacityMask>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black"/>
+                                    <GradientStop Color="White" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBox.OpacityMask>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
 
-                <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <!-- Ulica -->
+                        <!-- Ulica -->
 
-                <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="90"
+                        <TextBox x:Name="ulicatb" HorizontalAlignment="Center" Height="24" Width="90"
              Text="{Binding Path=Student.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
              Margin="0,0,10,0" />
 
-                <!-- Broj -->
-                <TextBox x:Name="brojtb" HorizontalAlignment="Center" Height="24" Width="40"
+                        <!-- Broj -->
+                        <TextBox x:Name="brojtb" HorizontalAlignment="Center" Height="24" Width="40"
              Text="{Binding Path=Student.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
              Margin="0,0,10,0" />
 
-                <!-- Grad -->
-                <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="80"
+                        <!-- Grad -->
+                        <TextBox x:Name="gradtb" HorizontalAlignment="Center" Height="24" Width="80"
              Text="{Binding Path=Student.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
              Margin="0,0,10,0" />
 
-                <!-- Država -->
-                <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="80"
+                        <!-- Država -->
+                        <TextBox x:Name="drzavatb" HorizontalAlignment="Center" Height="24" Width="80"
              Text="{Binding Path=Student.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
              Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
              VerticalContentAlignment="Center" Background="#FFFFF3F3"
              BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB" />
-            </StackPanel>
-            <!--Indeks-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="indekslbl" Content="Indeks" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                    </StackPanel>
+                    <!--Indeks-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="indekslbl" Content="Indeks" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                      FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
-                <!--Smer-->
-                <TextBox x:Name="smertb" HorizontalAlignment="Center" Height="24" Width="90"
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
+                        <!--Smer-->
+                        <TextBox x:Name="smertb" HorizontalAlignment="Center" Height="24" Width="90"
                   Text="{Binding Path=Student.Smer, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
                   VerticalContentAlignment="Center" Background="#FFFFF3F3"
                   BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
                   Margin="0,0,10,0" />
-                <!--Brr indeksa-->
+                        <!--Brr indeksa-->
 
-                <TextBox x:Name="brupisatb" HorizontalAlignment="Center" Height="24" Width="100"
+                        <TextBox x:Name="brupisatb" HorizontalAlignment="Center" Height="24" Width="100"
                   Text="{Binding Path=Student.BrojUpisa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
                   VerticalContentAlignment="Center" Background="#FFFFF3F3"
                   BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
                   Margin="0,0,10,0" />
-                <!--GodUpisa-->
+                        <!--GodUpisa-->
 
-                <TextBox x:Name="godupisatb" HorizontalAlignment="Center" Height="24" Width="100"
+                        <TextBox x:Name="godupisatb" HorizontalAlignment="Center" Height="24" Width="100"
                   Text="{Binding Path=Student.GodUpisa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
                   VerticalContentAlignment="Center" Background="#FFFFF3F3"
                   BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB"
                   Margin="0,0,10,0" />
 
-            </StackPanel>
-            <!--Godina studiranja-->
-            <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                    </StackPanel>
+                    <!--Godina studiranja-->
+                    <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
+                        <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
 
-                <!-- ComboBox za izbor godine studiranja -->
+                        <!-- ComboBox za izbor godine studiranja -->
                         <ComboBox x:Name="godinaComboBox"
              ItemsSource="{Binding GodinaStudiranjaValues}" 
              SelectedItem="{Binding Path=Student.TrenutnaGod, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -285,20 +286,20 @@
 
 
 
-            </StackPanel>
-            <!--Status studiranja-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                <Label x:Name="statusLbl" Content="Status studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                    </StackPanel>
+                    <!--Status studiranja-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
+                        <Label x:Name="statusLbl" Content="Status studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
-                    <Label.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="Black" Offset="1"/>
-                            <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
-                            <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
-                        </LinearGradientBrush>
-                    </Label.Background>
-                </Label>
-                <ComboBox x:Name="statusComboBox"
+                            <Label.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="Black" Offset="1"/>
+                                    <GradientStop Color="#FFFFBDBD" Offset="0.889"/>
+                                    <GradientStop Color="#FFFFF7F7" Offset="0.2"/>
+                                </LinearGradientBrush>
+                            </Label.Background>
+                        </Label>
+                        <ComboBox x:Name="statusComboBox"
                     ItemsSource="{Binding StatusValues}" 
                     SelectedItem="{Binding Path=Student.StatusStudiranja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     VerticalAlignment="Center" 
@@ -311,23 +312,16 @@
                                 </Style>
                             </ComboBox.ItemContainerStyle>
                         </ComboBox>
-
-
-            </StackPanel>
-
-
-
-
-        </StackPanel>
-
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,50,0">
+                    </StackPanel>
+                
+                <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,50,0">
                     <Button x:Name="prihvatamBtn" Content="Potvrdi" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
                     <Button x:Name="odbijamBtn" Content="Odustani" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
                 </StackPanel>
-
-            </MenuItem>
-            <MenuItem Header="{ns:Loc Passed}" Click="Polozeni_Click"/>
-            <MenuItem Header="{ns:Loc Failed}">
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="{ns:Loc Passed}" x:Name="TabPassed"  BorderBrush="DeepPink" Background="MistyRose" Foreground="Black"/>
+            <TabItem Header="{ns:Loc Failed}"  BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
                 <Grid>
                     <!-- Definišemo dva reda u Grid-u: jedan za dugmad i jedan za tabelu -->
                     <Grid.RowDefinitions>
@@ -407,9 +401,9 @@
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
-            </MenuItem>
+            </TabItem>
 
-        </Menu>
+        </TabControl>
 
 
     </Grid>

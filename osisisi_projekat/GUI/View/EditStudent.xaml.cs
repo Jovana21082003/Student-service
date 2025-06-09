@@ -235,6 +235,16 @@ namespace GUI.View
             }
         }
 
+        private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // Ignorišemo promene koje se dešavaju dok se TabControl tek učitava
+            if (TabPassed!=null && TabPassed.IsSelected)
+            {
+                Polozeni_Click(null, null);
+            }
+
+        }
+
         private void Polozeni_Click(object sender, RoutedEventArgs e) 
         
         {
