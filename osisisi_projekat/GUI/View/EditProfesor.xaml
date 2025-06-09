@@ -34,8 +34,8 @@
     </Window.Resources>
 
     <Grid>
-        <Menu>
-            <MenuItem Header="Informacija">
+        <Menu Background="#FFFFBDBD" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
+                <MenuItem Header="Informacija">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
                     <Label x:Name="imeLbl" Content="Ime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
  FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">

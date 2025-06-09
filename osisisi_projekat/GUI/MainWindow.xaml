@@ -14,7 +14,12 @@
         >
 
     <DockPanel>
-        <StatusBar DockPanel.Dock="Bottom" BorderBrush="Black" BorderThickness="0.7">
+        <StatusBar DockPanel.Dock="Bottom"
+           BorderBrush="DeepPink"
+           BorderThickness="0.7"
+           Background="MistyRose">
+
+
             <TextBlock Text="{ns:Loc Student service}"/>
 
 
@@ -27,12 +32,15 @@
         <!-- Menu at the top -->
 
 
-        <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
+        <Menu DockPanel.Dock="Top"
+      Background="MistyRose"
+      BorderBrush="DeepPink"
+      BorderThickness="0.7">
 
             <MenuItem Header="{ns:Loc File}">
                 <MenuItem Header="{ns:Loc New}" InputGestureText="Ctrl + N" Click="AddIcon_Click">
                     <MenuItem.Icon>
-                        <Image Source="/Ikone/plus.ico" Width="16" Height="15"  />
+                        <Image Source="/Ikone/icons8-add-50.ico" Width="16" Height="15"  />
                     </MenuItem.Icon>
 
                 </MenuItem>
@@ -93,7 +101,10 @@
 
         <!-- TabControl with three tab items -->
 
-        <Menu DockPanel.Dock="Top" BorderBrush="Black" BorderThickness="0.7">
+        <Menu DockPanel.Dock="Top"
+Background="MistyRose"
+BorderBrush="DeepPink"
+BorderThickness="0.7">
 
             <MenuItem>
 
@@ -141,10 +152,11 @@
           
             
         </Menu>
-        
-        <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
+
+        <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged" BorderBrush="DeepPink">
+
             <!-- Tab za Katedre -->
-            <TabItem Header="{ns:Loc Departments}" x:Name="TabKatedra">
+            <TabItem Header="{ns:Loc Departments}" x:Name="TabKatedra"  BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -160,6 +172,8 @@
           HorizontalAlignment="Stretch"
           VerticalAlignment="Stretch"
           AutoGenerateColumns="False"
+          HorizontalGridLinesBrush="DeepPink"
+          VerticalGridLinesBrush="DeepPink"
           x:Name="KatedreDataGrid"
           ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
           SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
@@ -201,7 +215,11 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <TextBlock Text="{ns:Loc Department Name}" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                                <Image x:Name="Slika1" Source="/Ikone/up-arrow.ico" Width="16" Height="10"/>
+                                                <Image x:Name="Slika2" Source="/Ikone/arrow.ico" Width="16" Height="10"/>
+                                            </StackPanel>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
@@ -212,7 +230,11 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <TextBlock Text="{ns:Loc Department Code}" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                                <Image x:Name="Slika1" Source="/Ikone/up-arrow.ico" Width="16" Height="10"/>
+                                                <Image x:Name="Slika2" Source="/Ikone/arrow.ico" Width="16" Height="10"/>
+                                            </StackPanel>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
@@ -223,7 +245,12 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
                                             <TextBlock Text="{ns:Loc Head of Department}" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                                <Image x:Name="Slika1" Source="/Ikone/up-arrow.ico" Width="16" Height="10"/>
+                                                <Image x:Name="Slika2" Source="/Ikone/arrow.ico" Width="16" Height="10"/>
+                                           
+                                            </StackPanel>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
@@ -247,6 +274,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -265,6 +294,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -286,6 +317,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -304,6 +337,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -313,10 +348,12 @@
 
 
 
-            <TabItem Header="{ns:Loc Students}" x:Name="TabStudenti">
+            <TabItem Header="{ns:Loc Students}" x:Name="TabStudenti" BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
                     <StackPanel>
                         <DataGrid  Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                        AutoGenerateColumns="False"
+                        HorizontalGridLinesBrush="DeepPink"
+                        VerticalGridLinesBrush="DeepPink"
                              x:Name="StudentiDataGrid"
                              ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
                             SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
@@ -461,7 +498,9 @@
                                 </Setter>
                                 <Setter Property="Foreground" Value="Black" />
                                 <Setter Property="FontWeight" Value="Bold" />
-                            </Style>
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
+                                </Style>
                         </Button.Style>
                     </Button>
                         <Button x:Name="NextPageButton3" Content="{ns:Loc Next Page}" Width="150" Click="NextPageStudent_Click" Margin="10,0,20,0">
@@ -478,7 +517,9 @@
                                 </Setter>
                                 <Setter Property="Foreground" Value="Black" />
                                 <Setter Property="FontWeight" Value="Bold" />
-                            </Style>
+                                <Setter Property="BorderBrush" Value="DeepPink" />
+                                  <Setter Property="BorderThickness" Value="2" />
+                                </Style>
                         </Button.Style>
                     </Button>
                 </StackPanel>
@@ -486,11 +527,13 @@
                 </TabItem>
 
 
-            <TabItem Header="{ns:Loc Professors}" x:Name="TabProfesori">
+            <TabItem Header="{ns:Loc Professors}" x:Name="TabProfesori" BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
 
                 <StackPanel>
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                 AutoGenerateColumns="False" 
+                HorizontalGridLinesBrush="DeepPink"
+                VerticalGridLinesBrush="DeepPink"
                 x:Name="ProfesoriDataGrid"
                 ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
                 SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
@@ -603,6 +646,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -620,6 +665,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -627,10 +674,12 @@
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="{ns:Loc Subjects}" x:Name="TabPredmeti">
+            <TabItem Header="{ns:Loc Subjects}" x:Name="TabPredmeti" BorderBrush="DeepPink" Background="MistyRose" Foreground="Black">
                 <StackPanel >
                     <DataGrid Height="350" HorizontalAlignment="Stretch" VerticalAlignment="Top"
               AutoGenerateColumns="False"
+               HorizontalGridLinesBrush="DeepPink"
+                VerticalGridLinesBrush="DeepPink"
               x:Name="PredmetiDataGrid"
               ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
               SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
@@ -714,7 +763,11 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
                                             <TextBlock Text="{ns:Loc Professor}" Margin="0,0,5,0" />
-                                            <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+
+                                                <Image x:Name="Slika1" Source="/Ikone/up-arrow.ico" Width="16" Height="10"/>
+                                                <Image x:Name="Slika2" Source="/Ikone/arrow.ico" Width="16" Height="10"/>
+                                            </StackPanel>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTextColumn.HeaderTemplate>
@@ -762,6 +815,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>
@@ -779,6 +834,8 @@
                                     </Setter>
                                     <Setter Property="Foreground" Value="Black" />
                                     <Setter Property="FontWeight" Value="Bold" />
+                                    <Setter Property="BorderBrush" Value="DeepPink" />
+                                    <Setter Property="BorderThickness" Value="2" />
                                 </Style>
                             </Button.Style>
                         </Button>

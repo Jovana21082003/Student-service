@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ using osisisi_projekat.Model;
 
 namespace GUI.DTO
 {
-    public class OcenaDTO
+    public class OcenaDTO: INotifyPropertyChanged
     {
         public int Id { get; set; }
 
@@ -69,6 +70,15 @@ namespace GUI.DTO
             _predmetId = o.PredmetId;
             _ocena = o.Ocena;
             _datumIspita = o.DatumIspita;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string name)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(name));
+            }
         }
     }
 }

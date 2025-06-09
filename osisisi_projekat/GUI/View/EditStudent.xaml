@@ -43,7 +43,7 @@
 
 
     <Grid>
-        <Menu Background="#FF006B83" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
+        <Menu Background="#FFFFBDBD" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
             <MenuItem Header="Informacija">
 
                 <!-- Vertical StackPanel to contain all fields -->

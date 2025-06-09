@@ -335,38 +335,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Ikone\scroll-icon-31.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\search_4398568.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\icons8-edit-50.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\icons8-add-50.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\icons8-delete-50.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\save.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\open-folder.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\close.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Ikone\plus.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\question.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ikone\arrow.ico" />
-    <Resource Include="Ikone\up-arrow.ico" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\teodora_app.png" />
@@ -374,6 +343,35 @@
   <ItemGroup>
     <Resource Include="Images\jovana.jpeg" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-add-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-edit-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-delete-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\close.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\up-arrow.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\arrow.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\open-folder.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\question.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\search_4398568.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\save.ico" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
