@@ -27,6 +27,7 @@ using System.Diagnostics;
 using Newtonsoft.Json;
 using System.Windows.Threading;
 using System.IO.Ports;
+using GUI.Localization;
 
 
 namespace GUI
@@ -38,7 +39,10 @@ namespace GUI
     {
 
         private DispatcherTimer timer;
-
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+        public string StatusBarString;
 
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
@@ -126,6 +130,8 @@ namespace GUI
             ocenaController.Subscribe(this);    
 
             Update();
+            app = (App)Application.Current;
+            app.ChangeLanguage(SRB);
 
         }
 
@@ -210,6 +216,16 @@ namespace GUI
             filteredProfesori = Profesori.ToList(); //zbog paginacije
             UpdateProfesorDataGrid();
 
+        }
+
+        private void MenuItem_Click_Serbian(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(SRB);
+        }
+
+        private void MenuItem_Click_English(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(ENG);
         }
 
         // File NEW
