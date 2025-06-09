@@ -18,5 +18,11 @@ namespace GUI
         {
             TranslationSource.Instance.CurrentCulture = new System.Globalization.CultureInfo(lang);
         }
+
+        public string CurrentLanguage()
+        {
+            return  TranslationSource.Instance.CurrentCulture.Name;
+           
+        }
     }
 }

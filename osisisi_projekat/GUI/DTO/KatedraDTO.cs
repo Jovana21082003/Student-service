@@ -6,11 +6,15 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using GUI.View;
+using System.CodeDom.Compiler;
+using System.Windows;
 
 namespace GUI.DTO
 {
     public class KatedraDTO : INotifyPropertyChanged, IDataErrorInfo
     {
+        private App app;
         public int Id { get; set; }
 
         private string sifraKatedre;
@@ -109,6 +113,8 @@ namespace GUI.DTO
 
         public KatedraDTO(Katedra k)
         {
+          
+
             Id = k.Id;
             
 
@@ -132,35 +138,52 @@ namespace GUI.DTO
         public string Error => null;
         private Regex _NazivKatedreRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
         private Regex _SifraKatedreRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
-        private Regex _SefKatedreRegex = new Regex("[A-Za-z]+ [A-Za-z]+");
+        
 
         public string this[string columnName]
         {
             get
             {
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (columnName == "NazivKatedre")
                 {
                     if (string.IsNullOrEmpty(NazivKatedre))
-                        return "Unesite naziv katedre.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Please enter the department name."
+                            : "Unesite naziv katedre.";
+                    }
 
                     Match match = _NazivKatedreRegex.Match(NazivKatedre);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
-
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
+                    }
                 }
-                
                 else if (columnName == "SifraKatedre")
                 {
                     if (string.IsNullOrEmpty(SifraKatedre))
-                        return "Unesite sifru Katedre.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Please enter the department code."
+                            : "Unesite šifru katedre.";
+                    }
 
                     Match match = _SifraKatedreRegex.Match(SifraKatedre);
                     if (!match.Success)
-                        return "Format nije dobar. Pokusajte opet.";
+                    {
+                        return currentLanguage == "en-US"
+                            ? "Invalid format. Please try again."
+                            : "Format nije dobar. Pokušajte opet.";
+                    }
                 }
 
                 return null;
             }
+
         }
         private readonly string[] _validatedProperties = {"NazivKatedre", "SifraKatedre" };
         public bool IsValid

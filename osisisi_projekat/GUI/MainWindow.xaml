@@ -533,7 +533,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Ime profesora" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc First Name}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconIme_Click"/>
@@ -546,7 +546,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Prezime profesora" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Last Name}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconPrezime_Click"/>
@@ -561,7 +561,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Email profesora" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Email}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconEmail_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconEmail_Click"/>
@@ -575,7 +575,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Zvanje profesora " Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Title}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconZvanje_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconZvanje_Click"/>
@@ -673,7 +673,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Naziv predmeta " Margin="0,0,6,0" />
+                                            <TextBlock Text="{ns:Loc Course Name}" Margin="0,0,6,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconNaziv_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconNaziv_Click"/>
@@ -686,7 +686,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Sifra predmeta " Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Course Code}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSifra_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSifra_Click"/>
@@ -700,7 +700,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Broj ESPB poena " Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Number of ECTS Credits}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconESPB_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconESPB_Click"/>
@@ -713,7 +713,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                            <TextBlock Text="Profesor na predmetu" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Professor}" Margin="0,0,5,0" />
                                             <Image Source="/Ikone/scroll-icon-31.ico" Width="16" Height="16" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -723,7 +723,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Semestar slusanja" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Semester Attended}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconSemestar_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconSemestar_Click"/>
@@ -736,7 +736,7 @@
                                 <DataGridTextColumn.HeaderTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="Godina slusanja" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Academic Year Attended}" Margin="0,0,5,0" />
                                             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                                                 <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
                                                 <Image x:Name="SortDescendingIcon" Source="/Ikone/arrow.ico" Width="16" Height="10" MouseDown="SortDescendingIconGodina_Click"/>

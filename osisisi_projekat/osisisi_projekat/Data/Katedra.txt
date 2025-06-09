@@ -1,4 +1,4 @@
-1|1221|Automatika|0
+1|1221|Automatika|1
 2|12|jaj|3
 3|jaj|ja|0
 4|123|ra|0

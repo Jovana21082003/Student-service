@@ -35,13 +35,13 @@ namespace GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    
     public partial class MainWindow : Window, IObserver
     {
-
         private DispatcherTimer timer;
         private App app;
-        private const string SRB = "sr-RS";
-        private const string ENG = "en-US";
+        public const string SRB = "sr-RS";
+        public const string ENG = "en-US";
         public string StatusBarString;
 
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
@@ -132,6 +132,7 @@ namespace GUI
             Update();
             app = (App)Application.Current;
             app.ChangeLanguage(SRB);
+            
 
         }
 
