@@ -132,6 +132,12 @@
   <data name="Add Department" xml:space="preserve">
     <value>Dodaj katedru</value>
   </data>
+  <data name="Add Professor" xml:space="preserve">
+    <value>Dodaj profesora</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
   </data>
@@ -153,8 +159,17 @@
   <data name="Courses in Department" xml:space="preserve">
     <value>Predmeti na katedri</value>
   </data>
+  <data name="Date of Birth" xml:space="preserve">
+    <value>Datum rođenja</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>Obriši</value>
+  </data>
+  <data name="Delete Course" xml:space="preserve">
+    <value>Ukloni predmet</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Katedra</value>
   </data>
   <data name="Department Code" xml:space="preserve">
     <value>Šifra katedre</value>
@@ -173,6 +188,9 @@
   </data>
   <data name="Edit Department" xml:space="preserve">
     <value>Izmeni katedru</value>
+  </data>
+  <data name="Edit Professor" xml:space="preserve">
+    <value>Izmeni profesora</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>Imejl profesora</value>
@@ -195,11 +213,17 @@
   <data name="Help" xml:space="preserve">
     <value>Pomoć</value>
   </data>
+  <data name="ID Card Number" xml:space="preserve">
+    <value>Broj lične karte</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Informacija</value>
+  </data>
   <data name="Last Name" xml:space="preserve">
     <value>Prezime profesora</value>
   </data>
   <data name="Localization" xml:space="preserve">
-    <value>Lokalizacija</value>
+    <value>Izaberi jezik</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Novi</value>
@@ -215,6 +239,9 @@
   </data>
   <data name="Open" xml:space="preserve">
     <value>Otvori</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>Broj telefona</value>
   </data>
   <data name="Previous Page" xml:space="preserve">
     <value>Prethodna stranica</value>

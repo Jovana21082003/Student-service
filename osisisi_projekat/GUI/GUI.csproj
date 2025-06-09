@@ -335,9 +335,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Ikone\plus.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\teodora_app.png" />
   </ItemGroup>
   <ItemGroup>

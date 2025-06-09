@@ -106,6 +106,24 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dodaj profesora.
+        /// </summary>
+        public static string Add_Professor {
+            get {
+                return ResourceManager.GetString("Add Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adresa.
+        /// </summary>
+        public static string Address {
+            get {
+                return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Odustani.
         /// </summary>
         public static string Cancel {
@@ -169,11 +187,38 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Datum rođenja.
+        /// </summary>
+        public static string Date_of_Birth {
+            get {
+                return ResourceManager.GetString("Date of Birth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Obriši.
         /// </summary>
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni predmet.
+        /// </summary>
+        public static string Delete_Course {
+            get {
+                return ResourceManager.GetString("Delete Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Katedra.
+        /// </summary>
+        public static string Department {
+            get {
+                return ResourceManager.GetString("Department", resourceCulture);
             }
         }
         
@@ -228,6 +273,15 @@ namespace GUI.Properties {
         public static string Edit_Department {
             get {
                 return ResourceManager.GetString("Edit Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izmeni profesora.
+        /// </summary>
+        public static string Edit_Professor {
+            get {
+                return ResourceManager.GetString("Edit Professor", resourceCulture);
             }
         }
         
@@ -295,6 +349,24 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte.
+        /// </summary>
+        public static string ID_Card_Number {
+            get {
+                return ResourceManager.GetString("ID Card Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informacija.
+        /// </summary>
+        public static string Information {
+            get {
+                return ResourceManager.GetString("Information", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Prezime profesora.
         /// </summary>
         public static string Last_Name {
@@ -304,7 +376,7 @@ namespace GUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lokalizacija.
+        ///   Looks up a localized string similar to Izaberi jezik.
         /// </summary>
         public static string Localization {
             get {
@@ -354,6 +426,15 @@ namespace GUI.Properties {
         public static string Open {
             get {
                 return ResourceManager.GetString("Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj telefona.
+        /// </summary>
+        public static string Phone_Number {
+            get {
+                return ResourceManager.GetString("Phone Number", resourceCulture);
             }
         }
         

@@ -1,6 +1,7 @@
-1|1221|Automatika|1
+1|1221|Automatika|0
 2|12|jaj|3
 3|jaj|ja|0
 4|123|ra|0
 5|123331|elektro|0
 6|11|jk|-1
+7|122|IT|-1
