@@ -12,6 +12,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
+using System.Windows.Forms.Design;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -33,7 +34,7 @@ namespace GUI.View
 
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
         public static IEnumerable<Semestar> SemestarValues => Enum.GetValues(typeof(Semestar)).Cast<Semestar>();
-
+        int id;
 
         private readonly PredmetDTO subjectDTO;
         public EditPredmet()
@@ -46,6 +47,7 @@ namespace GUI.View
            
             this.professorsController = professorsController;
             this.subjectsController = subjectsController;
+            id = predmetDTO.ToPredmet().ProfesorId;
             this.Predmet = new PredmetDTO();
             CopyProperties(predmetDTO, this.Predmet);
             string s;
@@ -65,7 +67,7 @@ namespace GUI.View
         }
         private void UpdateButtonState()
         {
-            if (Predmet.getProfesor() == null)
+            if (id==-1)
             {
                 PlusButton.IsEnabled = true;
                 MinusButton.IsEnabled = false;
@@ -80,6 +82,7 @@ namespace GUI.View
         {
             if (Predmet.IsValid)
             {
+                
                 subjectsController.Update(Predmet.ToPredmet());
                 Close();
             }
@@ -104,23 +107,37 @@ namespace GUI.View
 
         private void MinusButton_Click(object sender, RoutedEventArgs e)
         {
-            if (Predmet.getProfesor() != null)
+            if (id!=-1)
             {
-                Predmet.setProfesor(null);
-                Predmet p = subjectsController._predmeti.GetPredmetById(Predmet.Id);
-                p.setNastavnik(null);
-                
-                UpdateButtonState();
+                var window = new CustomMessageBoxUkloniPredmet();
+                window.ShowDialog();
+                if (window.IsConfirmed)
+                {
+                    Predmet.setProfesor(null);
+                    Predmet p = subjectsController._predmeti.GetPredmetById(Predmet.Id);
+                    p.setNastavnik(null);
+                    UpdateButtonState();
+                }
+                else
+                {
+                    window.Close();
+                }
 
             }
+            else this.Close();
 
         }
        
         private void PlusButton_Click(object sender, RoutedEventArgs e) {
-            DodavanjeProfesoraNaPredmet window = new DodavanjeProfesoraNaPredmet();
-            window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
-            window.Owner = this;
-            window.Show();
+
+            if (id == -1)
+            {
+                DodavanjeProfesoraNaPredmet window = new DodavanjeProfesoraNaPredmet();
+                window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
+                window.Owner = this;
+                window.Show();
+            }
+            else this.Close();
         }
 
         private void ProfesorWindow_ProfesorSelected(ProfesorDTO selectedProfesor)

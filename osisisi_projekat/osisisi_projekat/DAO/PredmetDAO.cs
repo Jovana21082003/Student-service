@@ -35,6 +35,11 @@ using System.Linq;
         public Predmet AddPredmet(Predmet p)
         {
             p.Id = GenerateId();
+
+            if (p.getNastavnik() == null)
+            {
+                p.ProfesorId = -1;
+            }
             _predmeti.Add(p);
             p.setNastavnik(_profesori.Find(v => v.Id == p.ProfesorId));
             _storage.Save(_predmeti);

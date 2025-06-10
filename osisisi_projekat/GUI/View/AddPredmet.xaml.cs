@@ -65,6 +65,10 @@ namespace GUI.View
         {
             if (Predmet.IsValid)
             {
+                if (SelectedProfesorDTO == null)
+                {
+                    Predmet.setProfesor(null);
+                }
                 subjectsController.Add(Predmet.ToPredmet());
                 Close();
             }

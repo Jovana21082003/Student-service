@@ -201,6 +201,10 @@ namespace GUI.DTO
                 _fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
             }
 
+            if (p.ProfesorId==-1)
+            {
+                setProfesor(null);
+            }
 
             semestar = p.Semestar1;
             brEspb = p.BrESPB;
@@ -294,7 +298,12 @@ namespace GUI.DTO
 
         public Predmet ToPredmet()
         {
-            return new Predmet(Id, predmetID, nazivPredmeta, semestar, nastavnik.Id, godinaStudiranja, brEspb);
+            int id = -1;
+            if (nastavnik != null)
+            {
+                id = nastavnik.Id;
+            }
+            return new Predmet(Id, predmetID, nazivPredmeta, semestar, id, godinaStudiranja, brEspb);
         }
 
 
