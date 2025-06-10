@@ -16,7 +16,7 @@ namespace osisisi_projekat.Model
 
         public int PredmetId { get; set; }
 
- 
+
 
         public StudentPredmet() { }
 

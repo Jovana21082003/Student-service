@@ -1816,6 +1816,9 @@ namespace GUI
                 PredmetiNaKatedri k = new PredmetiNaKatedri(SelectedKatedra);
                 k.Show();
                 isPrikazClicked = false;
+                Update();
+                
+
             }
         }
 

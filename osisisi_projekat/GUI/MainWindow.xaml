@@ -206,8 +206,19 @@ BorderThickness="0.7">
                                         </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <!-- Dodaj ovo -->
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFDB7093"/>
+                                        <!-- MistyRose za selektovanu ćeliju -->
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <!-- Tekst ostaje crn i kad je selektovano -->
+                                    </Trigger>
+                                </Style.Triggers>
                             </Style>
                         </DataGrid.CellStyle>
+
 
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Naziv katedre" Binding="{Binding NazivKatedre}">
@@ -376,22 +387,33 @@ BorderThickness="0.7">
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
 
-                    <DataGrid.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background">
-                                <Setter.Value>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="Black" Offset="1" />
-                                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
-                                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-                    </DataGrid.CellStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Black" Offset="1" />
+                                            <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                            <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <!-- Dodaj ovo -->
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFDB7093"/>
+                                        <!-- MistyRose za selektovanu ćeliju -->
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <!-- Tekst ostaje crn i kad je selektovano -->
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
 
 
-                    <DataGrid.Columns>
+
+                        <DataGrid.Columns>
                         <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
@@ -567,8 +589,19 @@ BorderThickness="0.7">
                                         </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <!-- Dodaj ovo -->
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFDB7093"/>
+                                        <!-- MistyRose za selektovanu ćeliju -->
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <!-- Tekst ostaje crn i kad je selektovano -->
+                                    </Trigger>
+                                </Style.Triggers>
                             </Style>
                         </DataGrid.CellStyle>
+
 
 
                         <DataGrid.Columns>
@@ -713,8 +746,19 @@ BorderThickness="0.7">
                                         </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <!-- Dodaj ovo -->
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFDB7093"/>
+                                        <!-- MistyRose za selektovanu ćeliju -->
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <!-- Tekst ostaje crn i kad je selektovano -->
+                                    </Trigger>
+                                </Style.Triggers>
                             </Style>
                         </DataGrid.CellStyle>
+
 
 
                         <DataGrid.Columns>

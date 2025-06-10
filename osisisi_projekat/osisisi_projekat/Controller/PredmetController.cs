@@ -27,11 +27,13 @@ namespace osisisi_projekat.Controller
 
         public List<Predmet>GetNePredaje(Profesor p)
         {
+            _predmeti.PredmetSubject.NotifyObservers();
             return _predmeti.GetAllNepredaje(p);
         }
 
         public List<Predmet>GetPredaje(Profesor p)
         {
+            _predmeti.PredmetSubject.NotifyObservers();
             return _predmeti.GetAllPredaje(p);
         }
 

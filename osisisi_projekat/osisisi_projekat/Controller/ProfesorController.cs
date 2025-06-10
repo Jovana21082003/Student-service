@@ -54,6 +54,7 @@ namespace osisisi_projekat.Controller
 
         public List<Profesor> GetAllProfesoriNaKatedri (Katedra k)
         {
+            _profesori.ProfesorSubject.NotifyObservers();
             return _profesori.getAllNaKatedri(k);
         }
         //NOVO

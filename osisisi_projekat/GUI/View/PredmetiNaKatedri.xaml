@@ -6,10 +6,10 @@
        xmlns:ns="clr-namespace:GUI.Localization"
        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="{ns:Loc 	Courses at the Department}" Height="350" Width="460">
+        Title="{ns:Loc 	Courses at the Department}" Height="350" Width="610">
     <Grid>
         <!-- DataGrid sa predmetima -->
-        <DataGrid Height="350" Width="460" VerticalAlignment="Top"
+        <DataGrid Height="350" Width="610" VerticalAlignment="Top"
                AutoGenerateColumns="False"
                x:Name="PredmetiDataGrid"
                ItemsSource="{Binding DostupniPredmeti, UpdateSourceTrigger=PropertyChanged}"
@@ -46,6 +46,8 @@ VerticalGridLinesBrush="DeepPink">
                 <DataGridTextColumn Header="{ns:Loc Semester Attended}" Binding="{Binding SemestarStudija}"  Width=" 110" MinWidth="80"/>
 
                 <DataGridTextColumn Header="{ns:Loc Academic Year Attended}" Binding="{Binding GodinaStudiranja}"  Width=" 150" MinWidth="80"/>
+
+                <DataGridTextColumn Header="{ns:Loc Professor}" Binding="{Binding FullName}"  Width=" 150" MinWidth="80"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

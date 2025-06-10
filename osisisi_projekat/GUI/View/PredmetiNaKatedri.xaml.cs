@@ -47,11 +47,12 @@ namespace GUI.View
             LoadPredmeti();
             InitializeComponent();
         }
-
+       
         private void LoadPredmeti()
         {
 
             DostupniPredmeti.Clear();
+            List<Predmet> pomocna = new List<Predmet>();
 
             List<Profesor> profesori = professorsController.GetAllProfesoriNaKatedri(Katedra.ToKatedra());
 
@@ -62,11 +63,17 @@ namespace GUI.View
                 
                     foreach(Predmet m in predmeti)
                     {
-                        DostupniPredmeti.Add(new PredmetDTO(m));
+                        pomocna.Add(m);
                     }
                 
             }
 
+            foreach (Predmet p in pomocna)
+            {
+                Profesor profa = professorsController._profesori.GetProfesorById(p.ProfesorId);
+                p.setNastavnik(profa);
+                DostupniPredmeti.Add(new PredmetDTO(p));
+            }
 
         }
         private static void CopyProperties<T>(T from, T to)
@@ -79,5 +86,7 @@ namespace GUI.View
         {
 
         }
+
+       
     }
 }

@@ -42,9 +42,9 @@ namespace GUI.View
             InitializeComponent();
         }
 
-        public EditPredmet(PredmetController subjectsController, ProfesorController professorsController,PredmetDTO predmetDTO)
+        public EditPredmet(PredmetController subjectsController, ProfesorController professorsController, PredmetDTO predmetDTO)
         {
-           
+
             this.professorsController = professorsController;
             this.subjectsController = subjectsController;
             id = predmetDTO.ToPredmet().ProfesorId;
@@ -56,18 +56,18 @@ namespace GUI.View
                 s = predmetDTO.getProfesor().Ime + " " + predmetDTO.getProfesor().Prezime;
             }
             else s = string.Empty;
-         
+
             this.Predmet.SetFullName(s);
             subjectDTO = predmetDTO;
             DataContext = this;
-    
+
             InitializeComponent();
             UpdateButtonState();
 
         }
         private void UpdateButtonState()
         {
-            if (id==-1)
+            if (id == -1)
             {
                 PlusButton.IsEnabled = true;
                 MinusButton.IsEnabled = false;
@@ -82,7 +82,7 @@ namespace GUI.View
         {
             if (Predmet.IsValid)
             {
-                
+
                 subjectsController.Update(Predmet.ToPredmet());
                 Close();
             }
@@ -91,14 +91,14 @@ namespace GUI.View
                 MessageBox.Show("Predmet ne moze biti azuriran. Nisu validna sva polja.");
             }
 
-            
+
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
 
-        
+
         private static void CopyProperties<T>(T from, T to)
         {
             foreach (PropertyInfo property in typeof(T).GetProperties().Where(p => p.CanWrite))
@@ -107,7 +107,7 @@ namespace GUI.View
 
         private void MinusButton_Click(object sender, RoutedEventArgs e)
         {
-            if (id!=-1)
+            if (id != -1)
             {
                 var window = new CustomMessageBoxUkloniPredmet();
                 window.ShowDialog();
@@ -127,8 +127,9 @@ namespace GUI.View
             else this.Close();
 
         }
-       
-        private void PlusButton_Click(object sender, RoutedEventArgs e) {
+
+        private void PlusButton_Click(object sender, RoutedEventArgs e)
+        {
 
             if (id == -1)
             {
@@ -143,7 +144,7 @@ namespace GUI.View
         private void ProfesorWindow_ProfesorSelected(ProfesorDTO selectedProfesor)
         {
             Predmet.setProfesor(selectedProfesor.ToProfesor());
-           
+
         }
     }
     public class BooleanToVisibilityConverter : IValueConverter
@@ -165,4 +166,3 @@ namespace GUI.View
     }
 
 }
-
