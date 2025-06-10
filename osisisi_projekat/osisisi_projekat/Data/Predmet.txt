@@ -8,4 +8,3 @@
 9||Matematika|LETNJI|0|PRVA|0
 10|1221|oisisi|LETNJI|0|PRVA|12
 11|123|biologija|LETNJI|-1|PRVA|110
-12|ako|ako|LETNJI|0|TRECA|12

@@ -214,6 +214,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ukloni profesora.
+        /// </summary>
+        public static string Delete_Professor {
+            get {
+                return ResourceManager.GetString("Delete Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Katedra.
         /// </summary>
         public static string Department {
@@ -498,6 +507,24 @@ namespace GUI.Properties {
         public static string r1 {
             get {
                 return ResourceManager.GetString("r1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete profesora?.
+        /// </summary>
+        public static string r2 {
+            get {
+                return ResourceManager.GetString("r2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete predmet?.
+        /// </summary>
+        public static string r3 {
+            get {
+                return ResourceManager.GetString("r3", resourceCulture);
             }
         }
         

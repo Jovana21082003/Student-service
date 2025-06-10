@@ -670,14 +670,31 @@ namespace GUI
                 CustomMessageBox dialog = new CustomMessageBox();
                 dialog.ShowDialog();
 
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (dialog.IsConfirmed)
                 {
                     subjectsController.Delete(SelectedPredmet.Id);
-                    MessageBox.Show("Predmet je uspešno obrisan.");
+
+                    string successMessage = currentLanguage == "en-US"
+                        ? "The subject was successfully deleted."
+                        : "Predmet je uspešno obrisan.";
+                    string successTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(successMessage, successTitle, MessageBoxButton.OK);
                 }
                 else
                 {
-                    MessageBox.Show("Brisanje je otkazano.");
+                    string cancelMessage = currentLanguage == "en-US"
+                        ? "Deletion was cancelled."
+                        : "Brisanje je otkazano.";
+                    string cancelTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(cancelMessage, cancelTitle, MessageBoxButton.OK);
                 }
                 Update();
                 isDeleteIconClicked = false;
@@ -714,14 +731,31 @@ namespace GUI
                 CustomMessageBoxProf dialog = new CustomMessageBoxProf();
                 dialog.ShowDialog();
 
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (dialog.IsConfirmed)
                 {
                     professorsController.Delete(SelectedProfesor.Id);
-                    MessageBox.Show("Profesor je uspešno obrisan.");
+
+                    string successMessage = currentLanguage == "en-US"
+                        ? "The professor was successfully deleted."
+                        : "Profesor je uspešno obrisan.";
+                    string successTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(successMessage, successTitle, MessageBoxButton.OK);
                 }
                 else
                 {
-                    MessageBox.Show("Brisanje je otkazano.");
+                    string cancelMessage = currentLanguage == "en-US"
+                        ? "Deletion was cancelled."
+                        : "Brisanje je otkazano.";
+                    string cancelTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(cancelMessage, cancelTitle, MessageBoxButton.OK);
                 }
                 Update();
 
