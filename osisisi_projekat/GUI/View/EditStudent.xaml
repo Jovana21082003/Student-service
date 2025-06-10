@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+       xmlns:ns="clr-namespace:GUI.Localization"
+       xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="Izmeni studenta" Height="450" Width="800">
+        Title="{ns:Loc Edit Student}" Height="450" Width="800">
 
     <Window.Resources>
         <ControlTemplate x:Name="controltpl" x:Key="ValidationTemplate">
@@ -36,15 +37,9 @@
     </Window.Resources>
 
 
-
-
-
-
-
-
-    <Grid>
+ <Grid>
         <Menu Background="#FFFFBDBD" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
-            <MenuItem Header="Informacija">
+            <MenuItem Header="{ns:Loc Information}">
 
                 <!-- Vertical StackPanel to contain all fields -->
         <StackPanel VerticalAlignment="Top">
@@ -331,8 +326,8 @@
                 </StackPanel>
 
             </MenuItem>
-            <MenuItem Header="Polozeni" Click="Polozeni_Click"/>
-            <MenuItem Header="Nepolozeni">
+            <MenuItem Header="{ns:Loc Passed}" Click="Polozeni_Click"/>
+            <MenuItem Header="{ns:Loc Failed}">
                 <Grid>
                     <!-- Definišemo dva reda u Grid-u: jedan za dugmad i jedan za tabelu -->
                     <Grid.RowDefinitions>
@@ -344,7 +339,7 @@
 
                     <!-- Dugmad za akcije -->
                     <StackPanel x:Name="buttonsStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10" Grid.Row="0">
-                        <Button x:Name="dodajBtn" Content="Dodaj" Width="100" Height="30" Margin="5,0" Click="Dodaj_Click">
+                        <Button x:Name="dodajBtn" Content="{ns:Loc Add}" Width="100" Height="30" Margin="5,0" Click="Dodaj_Click"  BorderBrush="DeepPink" BorderThickness="2">
                             <Button.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                     <GradientStop Color="Black" Offset="1"/>
@@ -353,7 +348,7 @@
                                 </LinearGradientBrush>
                             </Button.Background>
                         </Button>
-                        <Button x:Name="obrisiBtn" Content="Obriši" Width="100" Height="30" Margin="5,0" Click="Obrisi_Click">
+                        <Button x:Name="obrisiBtn" Content="{ns:Loc Delete}" Width="100" Height="30" Margin="5,0" Click="Obrisi_Click" BorderBrush="DeepPink" BorderThickness="2">
                             <Button.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                     <GradientStop Color="Black" Offset="1"/>
@@ -362,7 +357,7 @@
                                 </LinearGradientBrush>
                             </Button.Background>
                         </Button>
-                        <Button x:Name="polaganjeBtn" Content="Polaganje" Width="100" Height="30" Margin="5,0" Click="Polaganje_Click">
+                        <Button x:Name="polaganjeBtn" Content="{ns:Loc Exam taking}" Width="100" Height="30" Margin="5,0" Click="Polaganje_Click"  BorderBrush="DeepPink" BorderThickness="2">
                             <Button.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                     <GradientStop Color="Black" Offset="1"/>
@@ -374,13 +369,16 @@
                     </StackPanel>
 
                     <!-- DataGrid sa predmetima -->
-                    <DataGrid Height="300" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                    <DataGrid Height="300" Width="750" VerticalAlignment="Top"
                   AutoGenerateColumns="False"
                   x:Name="PredmetiDataGrid"
                   ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
                   SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
                   SelectionMode="Single" IsReadOnly="True"
-                  Grid.Row="1">
+                       Grid.Row="1"   
+              GridLinesVisibility="All"
+               HorizontalGridLinesBrush="DeepPink"
+            VerticalGridLinesBrush="DeepPink">
                         <!-- Postavljamo tabelu u drugi red Grid-a -->
 
                         <!-- Stilovi zaglavlja -->
@@ -401,11 +399,11 @@
                         </DataGrid.ColumnHeaderStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding NazivPredmeta}"/>
-                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding PredmetID}"/>
-                            <DataGridTextColumn Header="Broj ESPB poena" Binding="{Binding BrEspb}"/>
-                            <DataGridTextColumn Header="Semestar slušanja" Binding="{Binding SemestarStudija}"/>
-                            <DataGridTextColumn Header="Godina slušanja" Binding="{Binding GodinaStudiranja}"/>
+                            <DataGridTextColumn Header="{ns:Loc Course Name}" Binding="{Binding NazivPredmeta}" Width="150" MinWidth="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Course Code}" Binding="{Binding PredmetID}" Width="150" MinWidth="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Number of ECTS Credits}" Binding="{Binding BrEspb}" Width="150" MinWidth="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester Attended}" Binding="{Binding SemestarStudija}" Width="150" MinWidth="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Academic Year Attended}" Binding="{Binding GodinaStudiranja}" Width="150" MinWidth="80"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

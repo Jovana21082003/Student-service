@@ -3,19 +3,21 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="ProfesoriZaStudenta" Height="300" Width="480">
+        Title="{ns:Loc Student-Professors}" Height="400" Width="600">
     <Grid>
         <!-- DataGrid sa profesorima-->
-        <DataGrid Height="300" Width="480" VerticalAlignment="Top"
+        <DataGrid Height="400" Width="600" VerticalAlignment="Top"
                AutoGenerateColumns="False"
                x:Name="PresoriDataGrid"
                ItemsSource="{Binding SviProfesori, UpdateSourceTrigger=PropertyChanged}"
            SelectionMode="Single" IsReadOnly="True"
-               Grid.Row="1" GridLinesVisibility="Vertical" 
-HorizontalGridLinesBrush="Transparent"
-VerticalGridLinesBrush="Black">
+               Grid.Row="1"   
+          GridLinesVisibility="All"
+          HorizontalGridLinesBrush="DeepPink"
+          VerticalGridLinesBrush="DeepPink">
 
 
             <!-- Stilovi zaglavlja -->
@@ -36,14 +38,14 @@ VerticalGridLinesBrush="Black">
             </DataGrid.ColumnHeaderStyle>
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Ime profesora" Binding="{Binding Ime}" Width=" 120" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc First Name}" Binding="{Binding Ime}" Width=" 150" MinWidth="80"/>
 
-                <DataGridTextColumn Header="Prezime profesora" Binding="{Binding Prezime}"  Width=" 120" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Last Name}" Binding="{Binding Prezime}"  Width=" 150" MinWidth="80"/>
 
 
-                <DataGridTextColumn Header="Email" Binding="{Binding Email}"  Width=" 120" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Email}" Binding="{Binding Email}"  Width=" 150" MinWidth="80"/>
 
-                <DataGridTextColumn Header="Zvanje" Binding="{Binding Zvanje}"  Width=" 120" MinWidth="80"/>
+                <DataGridTextColumn Header="{ns:Loc Title}" Binding="{Binding Zvanje}"  Width=" 150" MinWidth="80"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

@@ -168,19 +168,38 @@ namespace GUI.View
                 UklanjanjeStudentaSaPredmeta dialog = new UklanjanjeStudentaSaPredmeta();
                 dialog.ShowDialog();
 
+                string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
                 if (dialog.IsConfirmed)
                 {
-                    studentPredmetController.DeleteNepolozeni(Student.ToStudent(),SelectedPredmet.ToPredmet());
+                    studentPredmetController.DeleteNepolozeni(Student.ToStudent(), SelectedPredmet.ToPredmet());
                     Predmeti.Remove(SelectedPredmet);
                     SelectedPredmet = null;
-                    MessageBox.Show("Predmet je uspešno uklonjen.");
+
+                    string successMessage = currentLanguage == "en-US"
+                        ? "The course has been successfully removed."
+                        : "Predmet je uspešno uklonjen.";
+
+                    string successTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(successMessage, successTitle, MessageBoxButton.OK);
                 }
                 else
                 {
-                    MessageBox.Show("Brisanje je otkazano.");
+                    string cancelMessage = currentLanguage == "en-US"
+                        ? "Deletion was cancelled."
+                        : "Brisanje je otkazano.";
+
+                    string cancelTitle = currentLanguage == "en-US"
+                        ? "Information"
+                        : "Obaveštenje";
+
+                    MessageBox.Show(cancelMessage, cancelTitle, MessageBoxButton.OK);
                 }
-               
-                
+
+
                 isDeleted = false;
             }
         }

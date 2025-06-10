@@ -14,9 +14,10 @@
                x:Name="PredmetiDataGrid"
                ItemsSource="{Binding DostupniPredmeti, UpdateSourceTrigger=PropertyChanged}"
            SelectionMode="Single" IsReadOnly="True"
-               Grid.Row="1" GridLinesVisibility="Vertical" 
-HorizontalGridLinesBrush="Transparent"
-VerticalGridLinesBrush="Black" SelectionChanged="PredmetiDataGrid_SelectionChanged">
+                    Grid.Row="1"   
+GridLinesVisibility="All"
+HorizontalGridLinesBrush="DeepPink"
+VerticalGridLinesBrush="DeepPink">
 
 
             <!-- Stilovi zaglavlja -->

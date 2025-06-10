@@ -195,17 +195,35 @@
   <data name="Edit Professor" xml:space="preserve">
     <value>Izmeni profesora</value>
   </data>
+  <data name="Edit Student" xml:space="preserve">
+    <value>Izmeni studenta</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>Imejl profesora</value>
   </data>
   <data name="English" xml:space="preserve">
     <value>Engleski</value>
   </data>
+  <data name="Exam Date" xml:space="preserve">
+    <value>Datum polaganja</value>
+  </data>
+  <data name="Exam taking" xml:space="preserve">
+    <value>Polaganje</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Nepoloženi</value>
+  </data>
   <data name="File" xml:space="preserve">
     <value>Fajl</value>
   </data>
   <data name="First Name" xml:space="preserve">
     <value>Ime profesora</value>
+  </data>
+  <data name="G" xml:space="preserve">
+    <value>Ocena</value>
+  </data>
+  <data name="Grade Entry" xml:space="preserve">
+    <value>Unos ocene</value>
   </data>
   <data name="Head Change" xml:space="preserve">
     <value>Izmena šefa katedre</value>
@@ -243,6 +261,9 @@
   <data name="Open" xml:space="preserve">
     <value>Otvori</value>
   </data>
+  <data name="Passed" xml:space="preserve">
+    <value>Položeni</value>
+  </data>
   <data name="Phone Number" xml:space="preserve">
     <value>Broj telefona</value>
   </data>
@@ -272,6 +293,12 @@
   </data>
   <data name="r3" xml:space="preserve">
     <value>Da li ste sigurni da želite da obrišete predmet?</value>
+  </data>
+  <data name="r4" xml:space="preserve">
+    <value>Da li ste sigurni da želite da uklonite predmet?</value>
+  </data>
+  <data name="Removing subject" xml:space="preserve">
+    <value>Uklanjanje predmeta</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Sačuvaj</value>

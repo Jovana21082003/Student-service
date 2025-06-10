@@ -195,17 +195,38 @@
   <data name="Edit Professor" xml:space="preserve">
     <value>Edit Professor</value>
   </data>
+  <data name="Edit Student" xml:space="preserve">
+    <value>Edit Student</value>
+  </data>
   <data name="Email" xml:space="preserve">
     <value>Professor's Email</value>
   </data>
   <data name="English" xml:space="preserve">
     <value>English</value>
   </data>
+  <data name="Exam Date" xml:space="preserve">
+    <value>Exam Date</value>
+  </data>
+  <data name="Exam taking" xml:space="preserve">
+    <value>Exam taking</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
   <data name="First Name" xml:space="preserve">
     <value>Professor's First Name</value>
+  </data>
+  <data name="G" xml:space="preserve">
+    <value>Grade</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Grade Entry" xml:space="preserve">
+    <value>Grade Entry</value>
   </data>
   <data name="Head Change" xml:space="preserve">
     <value>Department Head Change</value>
@@ -243,6 +264,9 @@
   <data name="Open" xml:space="preserve">
     <value>Open</value>
   </data>
+  <data name="Passed" xml:space="preserve">
+    <value>Passed</value>
+  </data>
   <data name="Phone Number" xml:space="preserve">
     <value>Phone Number</value>
   </data>
@@ -272,6 +296,12 @@
   </data>
   <data name="r3" xml:space="preserve">
     <value>Are you sure you want to delete the course?</value>
+  </data>
+  <data name="r4" xml:space="preserve">
+    <value>Are you sure you want to remove the course?</value>
+  </data>
+  <data name="Removing subject" xml:space="preserve">
+    <value>Removing course</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
