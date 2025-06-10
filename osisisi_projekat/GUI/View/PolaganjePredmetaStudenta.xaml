@@ -116,7 +116,7 @@
             <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" VerticalContentAlignment="Center" Margin="0,150,0,0"
                 SelectedDate="{Binding Path=DatumPolaganja, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 FontFamily="Bahnschrift Light"  BorderBrush="DeepPink" BorderThickness="2"
-                DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
+                DisplayDateStart="2000-01-01" DisplayDateEnd="2099-12-31"
                 FirstDayOfWeek="Monday" />
         </StackPanel>
 

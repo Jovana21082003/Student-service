@@ -138,7 +138,7 @@
                 SelectedDate="{Binding Path=Profesor.DatumRodjenja,  Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                        
                 FontFamily="Bahnschrift Light" BorderBrush="DeepPink" BorderThickness="2"
-                DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
+                DisplayDateStart="1950-01-01" DisplayDateEnd="2099-12-31"
                 FirstDayOfWeek="Monday" />
             </StackPanel>
 

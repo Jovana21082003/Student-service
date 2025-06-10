@@ -53,7 +53,6 @@ namespace GUI.View
             this.studentsController = studentsController;
             this.Student = new StudentDTO(); 
             CopyProperties(studentDTO, this.Student);
-           
             studentsDTO = studentDTO;
             DataContext = this;
 

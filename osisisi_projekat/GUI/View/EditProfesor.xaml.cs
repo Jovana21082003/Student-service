@@ -64,6 +64,7 @@ namespace GUI.View
             teacherDTO = profesorDTO;
             DostupniPredmeti = new ObservableCollection<PredmetDTO>();
             SelectedPredmet = new PredmetDTO();
+
             LoadPredmeti();
             DataContext = this;
             

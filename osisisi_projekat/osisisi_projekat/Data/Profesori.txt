@@ -1,2 +1,7 @@
-1|Zeljko|Vukovic|01.01.0001. 00:00:00|111111111|zeljko@gmail.com|1|111111111|redovni profesor|12|1
-2|Nebojsa|Ralevic|01.01.0001. 00:00:00|1212122|nebojsa@gmail.com|5|121212121|profa|16|1
+0|Nebojsa|Pjevalica|06.04.1960. 00:00:00|12121212|pjeva@uns.ac.rs|1|121112212|redovni profesor|17|0
+1|Milan|Rapajic|01.01.1970. 00:00:00|21212121|rapaja@uns.ac.rs|2|131131331|redovni profesor|9|1
+2|Zeljko|Vukovic|01.01.1980. 00:00:00|1231313|zeljkic@uns.ac.rs|3|121211111|vanredni profesor|3|3
+3|Vladimir|Dimitraevski|01.01.1980. 00:00:00|2122121|vlado@uns.ac.rs|4|121233111|vanredni profesor|6|3
+4|Zoran|Jelicic|01.01.0001. 00:00:00|61661661|zoki@gami.com|7|1616616616|redovni profesor|12|1
+5|DUnja|Vrbaski|01.01.0001. 00:00:00|18818181|dunja@gmail.com|8|1515151515|docent|6|2
+6|Bojana|Dragas|01.01.1990. 00:00:00|17771717|bojana@gmail.ocm|9|566666666|asistent|5|3

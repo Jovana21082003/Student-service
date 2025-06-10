@@ -140,7 +140,7 @@
                         <DatePicker x:Name="datumPicker" HorizontalAlignment="Center" Height="24" Width="310" 
                            SelectedDate="{Binding Path=Student.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"
          FontFamily="Bahnschrift Light" BorderBrush="#FF724879" 
-         DisplayDateStart="1900-01-01" DisplayDateEnd="2099-12-31"
+         DisplayDateStart="1970-01-01" DisplayDateEnd="2099-12-31"
          FirstDayOfWeek="Monday" />
                     </StackPanel>
 

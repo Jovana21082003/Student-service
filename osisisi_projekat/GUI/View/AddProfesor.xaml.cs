@@ -38,12 +38,11 @@ namespace GUI.View
         {
             InitializeComponent();
             Profesor = new ProfesorDTO();
+            Profesor.DatumRodjenja = new DateTime(1960, 01, 01);
+            datumPicker.DisplayDate = new DateTime(1960, 01, 01);
             this.professorsController = professorsController;
             Katedre = new ObservableCollection<KatedraDTO>();
             KatedraComboBox.ItemsSource = Katedre;
-            datumPicker.DisplayDateEnd = DateTime.Now.AddYears(-10);
-            datumPicker.DisplayDateStart = new DateTime(1950, 01, 01);
-            datumPicker.DisplayDate = new DateTime(1960, 01, 01);
             katedreController = new KatedraController();
             DataContext = this;
             Update();

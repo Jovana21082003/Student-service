@@ -74,6 +74,7 @@ namespace GUI.View
             this.Predmet = new PredmetDTO();
             CopyProperties(predmetDTO, this.Predmet);
             studentPredmetController = new StudentPredmetController();
+            DatumPolaganja = DateTime.Now;
             DataContext = this;
             InitializeComponent();
         }

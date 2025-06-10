@@ -38,9 +38,11 @@ namespace GUI.View
         {
 
             InitializeComponent();
-            DataContext = this;
             Student = new StudentDTO();
             this.studentsController = studentsController;
+            Student.DatumRodjenja = new DateTime(1980, 01, 01);
+            datumPicker.DisplayDate = new DateTime(1980, 01, 01);
+            DataContext = this;
         }
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {

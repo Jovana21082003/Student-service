@@ -1,12 +1,10 @@
-1|BVK|11|VS|SRB
-3|jna|11|bdp|srb
-5|bsk|11|vs|srb
-7|sjadij|239|jdij|jdi
-9|da|2|qw|w
-10|Radoja Dakica|53a|Backo Dobro Polje|Srbija
-11|R|22|ji|jij
-12|dja|22|jdi|idjj
-13|ra|2|s|s
-14|dao,k|11|kdo|ko
-15|Ra|2|k|k
-20|hah|1|rk|rk
+0|BVK|22a|Vrbas|Srbija
+1|partizanska|112|novi sad|srbija
+2|kisacka|12|ns|srb
+3|kosovska|122|ns|srb
+4|petra drapsina|11|ns|srb
+5|partizanska|3a|bdp|srb
+6|fragment|33|kula|srb
+7|hilandarska|2|ns|srb
+8|bsk|1|vs|srb
+9|bul pap pavla|11|nss|srb
