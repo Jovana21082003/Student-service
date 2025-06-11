@@ -11,7 +11,7 @@ using System.Linq;
         public class PredmetDAO
 
         {
-        private readonly List<Predmet> _predmeti;
+        private  List<Predmet> _predmeti;
         private readonly List<Profesor> _profesori;
         private readonly Storage<Predmet> _storage;
         private readonly Storage<Profesor> _storagePom;
@@ -34,6 +34,7 @@ using System.Linq;
 
         public Predmet AddPredmet(Predmet p)
         {
+            _predmeti = _storage.Load();
             p.Id = GenerateId();
 
             if (p.getNastavnik() == null)
@@ -82,6 +83,7 @@ using System.Linq;
 
         public List<Predmet> GetAllPredmeti()
         {
+            _predmeti = _storage.Load();
             return _predmeti;
         }
 
@@ -105,6 +107,7 @@ using System.Linq;
         //Za prosledjenog profesora dobaviti listu predmeta koje predaje
         public List<Predmet> GetAllPredaje(Profesor p)
         {
+            _predmeti = _storage.Load();
             List<Predmet> _nepredaje = new List<Predmet>();
 
             foreach (Predmet _predmet in _predmeti)

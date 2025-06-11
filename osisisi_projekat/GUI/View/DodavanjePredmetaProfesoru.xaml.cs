@@ -44,7 +44,9 @@ namespace GUI.View
 
             DostupniPredmeti = new ObservableCollection<PredmetDTO>();
             SelectedPredmet = new PredmetDTO();
-            _profesor = new Profesor();
+
+            _profesor = _profesorController.GetProfesorById(_profesorId);
+
             LoadPredmeti();
         
 
@@ -54,8 +56,7 @@ namespace GUI.View
         
             DostupniPredmeti.Clear();
 
-            // Pronalazimo profesora
-            _profesor = _profesorController.GetProfesorById(_profesorId);
+           
             if (_profesor == null)
             {
                 MessageBox.Show("Profesor nije pronađen!", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -93,16 +94,17 @@ namespace GUI.View
                 foreach (var predmet in selektovaniPredmeti)
                 {
                     predmet.setProfesor(_profesor);
+                    predmet.ToPredmet().ProfesorId = _profesor.Id;
                     _predmetController.Update(predmet.ToPredmet());
                 }
-
-                PredmetiDodati?.Invoke(selektovaniPredmeti);
                 LoadPredmeti();
-                Close();
+                DataContext = null;
+                DataContext = this;
+                //Close();
             }
             else
             {
-                Close();
+               //Close();
             }
         }
 

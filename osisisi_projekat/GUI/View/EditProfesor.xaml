@@ -6,7 +6,7 @@
          xmlns:ns="clr-namespace:GUI.Localization"
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="{ns:Loc Edit Professor}" Height="500" Width="800" WindowStartupLocation="CenterOwner">
+        Title="{ns:Loc Edit Professor}" Height="600" Width="800" WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
         <ControlTemplate x:Name="controltpl" x:Key="ValidationTemplate">
@@ -35,8 +35,10 @@
     </Window.Resources>
 
     <Grid>
-        <Menu Background="#FFFFBDBD" Foreground="White" Height="20" VerticalAlignment="Top" Margin="0,0,0,5">
-            <MenuItem Header="{ns:Loc Information}">
+        <TabControl x:Name="MainTabControl" Background="White" Foreground="White" VerticalAlignment="Stretch"
+Margin="0,0,0,5" BorderBrush="DeepPink">
+            <TabItem Header="{ns:Loc Information}">
+                <StackPanel VerticalAlignment="Top">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
                     <Label x:Name="imeLbl" Content="{ns:Loc First Name}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
  FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
@@ -305,7 +307,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
 
                     <TextBox x:Name="numbertb" HorizontalAlignment="Center" Height="24" TextWrapping="Wrap" 
    Text="{Binding Path=Profesor.KatedraName, UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" 
-   VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" 
+   VerticalAlignment="Top" Width="170" VerticalContentAlignment="Center" 
    Background="#FFFFF3F3" BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" 
    IsReadOnly="True">
                         <TextBox.OpacityMask>
@@ -345,13 +347,13 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,50,0">
-                    <Button x:Name="prihvatamBtn" Content="{ns:Loc Confirm}" Width="150" Height="30"  Margin="50,0,150,0" BorderBrush="DeepPink" BorderThickness="2" Click="Potvrdi_Click" />
-                    <Button x:Name="odbijamBtn" Content="{ns:Loc Cancel}" Width="150" Height="30"  Margin="10,0,0,0"  BorderBrush="DeepPink" BorderThickness="2" Click="Odustani_Click" />
+                    <Button x:Name="prihvatamBtn" Content="{ns:Loc Confirm}" Width="150" Height="30"  Margin="50,50,150,0" BorderBrush="DeepPink" BorderThickness="2" Click="Potvrdi_Click" />
+                    <Button x:Name="odbijamBtn" Content="{ns:Loc Cancel}" Width="150" Height="30"  Margin="10,50,0,0"  BorderBrush="DeepPink" BorderThickness="2" Click="Odustani_Click" />
                 </StackPanel>
+                </StackPanel>
+            </TabItem>
 
-            </MenuItem>
-
-            <MenuItem Header="{ns:Loc Subjects}">
+            <TabItem Header="{ns:Loc Subjects}">
 
                 <Grid>
                     
@@ -435,7 +437,7 @@ FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0
 
 
 
-            </MenuItem>
-        </Menu>
+            </TabItem>
+        </TabControl>
     </Grid>
 </Window>

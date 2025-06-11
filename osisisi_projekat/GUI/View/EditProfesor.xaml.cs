@@ -89,17 +89,11 @@ namespace GUI.View
         private void DodajPredmet_Click(object sender, RoutedEventArgs e)
         {
             var addWindow = new DodajPredmetProfesoru(_profesorId);
+            addWindow.ShowDialog();
+            LoadPredmeti();
 
-            // Pretplata na događaj iz child prozora
-            addWindow.PredmetiDodati += (dodataLista) =>
-            {
-                LoadPredmeti(); 
-            };
 
-            addWindow.Owner = this;
-            addWindow.ShowDialog(); // koristi ShowDialog da bi korisnik završio interakciju pre povratka
 
-            Close();
         }
 
     
@@ -145,11 +139,12 @@ namespace GUI.View
             {
                 //treba realizovati ostavljanje predmeta bez profesora
                 foreach (PredmetDTO p in selektovaniPredmeti) {
-                    
+
                     predmetController.UklanjanjePredmeta(p.Id);
+                    
                 }
 
-                Close();
+                LoadPredmeti();
             }
             else
             {

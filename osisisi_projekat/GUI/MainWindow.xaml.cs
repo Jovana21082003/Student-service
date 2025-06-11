@@ -575,8 +575,9 @@ namespace GUI
                 editProfesor.Left = this.Left + (this.Width - editProfesor.Width) / 2;
                 editProfesor.Top = this.Top + (this.Height - editProfesor.Height) / 2;
                
-                editProfesor.Show();
+                editProfesor.ShowDialog();
                 Update();
+                
                 isEditIconClicked = false;
             }
            
