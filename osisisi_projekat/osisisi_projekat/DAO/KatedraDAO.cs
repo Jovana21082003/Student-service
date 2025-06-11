@@ -11,7 +11,7 @@ namespace osisisi_projekat.DAO
 {
     public class KatedraDAO
     {
-        private readonly List<Katedra> _katedre;
+        private  List<Katedra> _katedre;
         private readonly Storage<Katedra> _storage;
 
 
@@ -36,6 +36,7 @@ namespace osisisi_projekat.DAO
             k.Id = GenerateId();
             _katedre.Add(k);
             _storage.Save(_katedre);
+            _katedre = _storage.Load();
             return k;
         }
 
@@ -71,6 +72,7 @@ namespace osisisi_projekat.DAO
 
         public List<Katedra> GetAllKatedre()
         {
+            _katedre = _storage.Load();
             return _katedre;
         }
 
@@ -78,8 +80,11 @@ namespace osisisi_projekat.DAO
         public void PostaviSefa(Katedra k, Profesor p)
         {
             Katedra oldKatedra = GetKatedraById(k.Id);
+            if (oldKatedra is null) return;
             oldKatedra.ProfesorId = p.Id;
             oldKatedra.setNastavnik(p);
+            UpdateKatedra(k);
+            KatedraSubject.NotifyObservers();
             _storage.Save(_katedre);
         }
 

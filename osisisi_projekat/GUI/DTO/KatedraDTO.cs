@@ -105,7 +105,7 @@ namespace GUI.DTO
         {
             return _profesoriNaKatedri;
         }
-
+        
         public KatedraDTO()
         {
             nastavnik = new Profesor(); 
@@ -116,8 +116,8 @@ namespace GUI.DTO
           
 
             Id = k.Id;
-            
 
+            
             //_fullName = p.getNastavnik().Ime + " " + p.getNastavnik().Prezime;
 
             if (k.getNastavnik() == null)

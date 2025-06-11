@@ -234,6 +234,7 @@ namespace GUI.DTO
 
         }
         //DODATO
+        public bool IsSef { get; set; }
         public List<PredmetDTO> Predmeti { get; set; } = new List<PredmetDTO>();
 
         //

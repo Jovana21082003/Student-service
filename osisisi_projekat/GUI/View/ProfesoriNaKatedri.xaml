@@ -4,7 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ns="clr-namespace:GUI.Localization"
-        xmlns:local="clr-namespace:GUI"
+        xmlns:local="clr-namespace:GUI.View"
+
         mc:Ignorable="d"
         Title="{ns:Loc Professors at the Department}" Height="450" Width="800">
     <Grid Margin="10">
@@ -18,6 +19,18 @@
             VerticalAlignment="Stretch"
             HeadersVisibility="Column"
             CanUserSortColumns="False">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSef}" Value="True">
+                            <Setter Property="Background" Value="#FFDB7093"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="#FFDB7093"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
 
             <DataGrid.ColumnHeaderStyle>
                 <Style TargetType="DataGridColumnHeader">

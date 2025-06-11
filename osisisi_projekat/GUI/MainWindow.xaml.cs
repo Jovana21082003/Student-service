@@ -196,7 +196,9 @@ namespace GUI
             {
                 Profesor profa = professorsController._profesori.GetProfesorById(k.ProfesorId);
                 k.setNastavnik(profa);
+                Console.WriteLine("ProfesorId: " + k.ProfesorId);
                 Katedre.Add(new KatedraDTO(k));
+
 
             }
             filteredKatedre = Katedre.ToList();
@@ -1833,10 +1835,23 @@ namespace GUI
         {
             if (isPrikazProfesoraClicked && SelectedKatedra != null)
             {
+               int sefId = -1;
 
-                ProfesoriNaKatedri k = new ProfesoriNaKatedri(SelectedKatedra);
-                k.Show();
+                if (SelectedKatedra.getProfesor() != null) {
+                    sefId = SelectedKatedra.getProfesor().Id;
+                }
+
+                Profesor p = new Profesor();
+
+                if (sefId != -1)
+                {
+                   p = professorsController.GetProfesorById(sefId);
+                }
+               
+                ProfesoriNaKatedri k = new ProfesoriNaKatedri(SelectedKatedra, new ProfesorDTO(p));
+                k.ShowDialog();
                 isPrikazClicked = false;
+                Update();
             }
         }
 

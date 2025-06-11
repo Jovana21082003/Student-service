@@ -24,6 +24,7 @@ namespace GUI.View
     /// </summary>
     public partial class ProfesoriNaKatedri : Window
     {
+       
         private ProfesorController professorsController;
         private KatedraController katedreController;
         public ObservableCollection<ProfesorDTO> Profesori  { get; set; }
@@ -31,18 +32,21 @@ namespace GUI.View
         public ProfesorDTO SelectedProfesor { get; set; }
         
         public KatedraDTO Katedra { get; set; }
+        private ProfesorDTO sefKatedre; // lokalno čuva šefa
         public ProfesoriNaKatedri()
         {
             InitializeComponent();
         }
 
-        public ProfesoriNaKatedri(KatedraDTO katedraDTO)
+        public ProfesoriNaKatedri(KatedraDTO katedraDTO, ProfesorDTO p)
         {
             InitializeComponent();
             professorsController = new ProfesorController();
             katedreController = new KatedraController();
             this.Katedra = new KatedraDTO();
             CopyProperties(katedraDTO, Katedra);
+            this.sefKatedre = new ProfesorDTO();
+            CopyProperties(p, sefKatedre);
             Profesori = new ObservableCollection<ProfesorDTO>();
             DataContext = this;
             LoadPredmeti();
@@ -58,7 +62,11 @@ namespace GUI.View
 
             foreach (Profesor p in profesori)
             {
-                Profesori.Add(new ProfesorDTO(p));
+                var dto = new ProfesorDTO(p);
+                if (sefKatedre != null && p.Id == sefKatedre.Id)
+                    dto.IsSef = true;
+
+                Profesori.Add(dto);
 
             }
 
@@ -100,8 +108,10 @@ namespace GUI.View
 
                         if (k.IsConfirmed)
                         {
-
+                            Katedra.setProfesor(SelectedProfesor.ToProfesor());
                             katedreController.DodavanjeSefa(Katedra.ToKatedra(), SelectedProfesor.ToProfesor());
+                            katedreController.Update(Katedra.ToKatedra());
+                            
                             Close();
                         }
                         else Close();
