@@ -272,18 +272,30 @@ namespace GUI
             if (TabKatedra.IsSelected)
             {
                 Katedra_Clicked(null, null);
+                isPredmetClicked = false;
+                isProfesorClicked = false;
+                isStudentClicked = false;
             }
             else if (TabStudenti.IsSelected)
             {
                 Student_Clicked(null, null);
+                isPredmetClicked = false;
+                isProfesorClicked = false;
+                isKatedraClicked = false;
             }
             else if (TabPredmeti.IsSelected)
             {
                 Predmet_Clicked(null, null);
+                isProfesorClicked = false;
+                isKatedraClicked = false;
+                isStudentClicked = false;
             }
             else if (TabProfesori.IsSelected) 
             {
                 Profesor_Clicked(null, null);
+                isKatedraClicked = false;
+                isStudentClicked = false;
+                isPredmetClicked = false;
             }
             
 
@@ -328,8 +340,9 @@ namespace GUI
             isAddIconClicked = true;
             NewPredmet();
             NewProfesor();
-            NewStudent();
             NewKatedra();
+            NewProfesor();
+           
         }
 
         private void NewKatedra()
