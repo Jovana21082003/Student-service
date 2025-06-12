@@ -628,6 +628,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Odaberi katedru.
+        /// </summary>
+        public static string Select_a_department {
+            get {
+                return ResourceManager.GetString("Select a department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Odaberi profesora.
         /// </summary>
         public static string Select_a_professor {

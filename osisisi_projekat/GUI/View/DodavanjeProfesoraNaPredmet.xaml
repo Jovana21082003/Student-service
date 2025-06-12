@@ -38,7 +38,7 @@
 
         <!-- StackPanel za dugmadi Potvrdi i Odustani -->
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Bottom" Orientation="Horizontal" Margin="40">
-            <Button Content="{ns:Loc Add}" Width="100" Height="30" Margin="0,0,40,10" BorderBrush="DeepPink" BorderThickness="2" Click="Dodaj_Click"/>
+            <Button Content="{ns:Loc Confirm}" Width="100" Height="30" Margin="0,0,40,10" BorderBrush="DeepPink" BorderThickness="2" Click="Dodaj_Click"/>
             <Button Content="{ns:Loc Cancel}" Width="100" Height="30" Margin="40,0,0,10" BorderBrush="DeepPink" BorderThickness="2" Click="Odustani_Click"/>
         </StackPanel>
     </Grid>

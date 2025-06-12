@@ -239,6 +239,7 @@ namespace GUI
         {
             isPredmetClicked=true;
             
+
         }
 
         private bool isProfesorClicked = false;
@@ -246,6 +247,7 @@ namespace GUI
         private void Profesor_Clicked(object sender, RoutedEventArgs e)
         {
             isProfesorClicked = true;
+            
 
         }
 
@@ -254,6 +256,7 @@ namespace GUI
         private void Student_Clicked(object sender, RoutedEventArgs e)
         {
             isStudentClicked = true;
+            
 
         }
 
@@ -275,6 +278,7 @@ namespace GUI
                 isPredmetClicked = false;
                 isProfesorClicked = false;
                 isStudentClicked = false;
+                
             }
             else if (TabStudenti.IsSelected)
             {
@@ -282,6 +286,7 @@ namespace GUI
                 isPredmetClicked = false;
                 isProfesorClicked = false;
                 isKatedraClicked = false;
+               
             }
             else if (TabPredmeti.IsSelected)
             {
@@ -289,6 +294,7 @@ namespace GUI
                 isProfesorClicked = false;
                 isKatedraClicked = false;
                 isStudentClicked = false;
+                
             }
             else if (TabProfesori.IsSelected) 
             {
@@ -296,6 +302,7 @@ namespace GUI
                 isKatedraClicked = false;
                 isStudentClicked = false;
                 isPredmetClicked = false;
+               
             }
             
 

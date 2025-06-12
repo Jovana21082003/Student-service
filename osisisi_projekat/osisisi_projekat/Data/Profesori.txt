@@ -5,3 +5,4 @@
 4|Zoran|Jelicic|01.01.0001. 00:00:00|61661661|zoki@gami.com|7|1616616616|redovni profesor|12|1
 5|DUnja|Vrbaski|01.01.0001. 00:00:00|18818181|dunja@gmail.com|8|1515151515|docent|6|2
 6|Bojana|Dragas|01.01.1990. 00:00:00|17771717|bojana@gmail.ocm|9|566666666|asistent|5|3
+7|j|j|01.01.1960. 00:00:00|133466666|jajajajaj@gmail.com|10|1212661218|pro|1|0

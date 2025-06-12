@@ -155,7 +155,7 @@ namespace GUI.View
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            if (Profesor.IsValid)
+            if (Profesor.IsValid && Profesor.getKatedraFakulteta()!=null)
             {
                 
                Profesor p=professorsController.Update(Profesor.ToProfesor());
@@ -202,6 +202,9 @@ namespace GUI.View
             window.Show();
             window.Topmost = true;
             window.Activate();
+            Katedra pomoc = new Katedra();
+            Profesor.setKatedraFakulteta(pomoc);
+            UpdateButtonState();
 
         }
 

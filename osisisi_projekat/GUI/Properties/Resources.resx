@@ -306,6 +306,9 @@
   <data name="Save" xml:space="preserve">
     <value>Sačuvaj</value>
   </data>
+  <data name="Select a department" xml:space="preserve">
+    <value>Odaberi katedru</value>
+  </data>
   <data name="Select a professor" xml:space="preserve">
     <value>Odaberi profesora</value>
   </data>
