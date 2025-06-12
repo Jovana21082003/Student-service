@@ -84,7 +84,7 @@ namespace GUI.View
             {
 
                 subjectsController.Update(Predmet.ToPredmet());
-                Close();
+                this.Close();
             }
             else
             {
@@ -116,6 +116,8 @@ namespace GUI.View
                     Predmet.setProfesor(null);
                     Predmet p = subjectsController._predmeti.GetPredmetById(Predmet.Id);
                     p.setNastavnik(null);
+                    p.ProfesorId = -1;
+                    id = -1;
                     UpdateButtonState();
                 }
                 else
@@ -124,7 +126,7 @@ namespace GUI.View
                 }
 
             }
-            else this.Close();
+            //else this.Close();
 
         }
 
@@ -137,8 +139,10 @@ namespace GUI.View
                 window.ProfesorSelected += ProfesorWindow_ProfesorSelected;
                 window.Owner = this;
                 window.Show();
+                id = 2;
+                UpdateButtonState();
             }
-            else this.Close();
+           // else this.Close();
         }
 
         private void ProfesorWindow_ProfesorSelected(ProfesorDTO selectedProfesor)

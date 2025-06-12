@@ -509,7 +509,7 @@ namespace GUI
                 
                 editPredmet.Left = this.Left + (this.Width - editPredmet.Width) / 2;
                 editPredmet.Top = this.Top + (this.Height - editPredmet.Height) / 2;
-                editPredmet.Show();
+                editPredmet.ShowDialog();
                 Update();
                 isEditIconClicked = false;
 
