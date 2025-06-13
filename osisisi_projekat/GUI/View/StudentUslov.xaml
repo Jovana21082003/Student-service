@@ -26,9 +26,13 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <!-- Prvi predmet -->
             <RowDefinition Height="Auto"/>
+            <!-- Drugi predmet -->
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <!-- Radio dugmad -->
+            <RowDefinition Height="*"/>
+            <!-- ListBox -->
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="150"/>
@@ -102,22 +106,36 @@
         </ComboBox>
 
 
-        <!-- Dugme: Slušaju oba -->
-        <Button Grid.Row="3" Grid.ColumnSpan="2"
-        Content="Slušaju oba"
-        Width="200"
-        Height="50"
-        Margin="40,70,0,0"
-        HorizontalAlignment="Left"
-        Click="BtnSlusajuOba_Click"/>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,40,0,0" HorizontalAlignment="Center" >
+            <RadioButton Content="Slušaju oba"
+                 GroupName="Opcije"
+                 FontWeight="Bold"
+                 Foreground="Black"
+                 Click="BtnSlusajuOba_Click"/>
 
-        <Button Grid.Row="3" Grid.ColumnSpan="2"
-        Content="Položili prvi, nisu drugi"
-        Width="200"
-        Height="50"
-        Margin="0,70,40,0"
-        HorizontalAlignment="Right"
-        Click="BtnPoloziliJedanNisuDrugi_Click"/>
+            <RadioButton Content="Položili prvi, nisu drugi"
+                 GroupName="Opcije"
+                 FontWeight="Bold"
+                 Foreground="Black"
+                 Click="BtnPoloziliJedanNisuDrugi_Click"/>
+        </StackPanel>
+        
+        <ListBox Grid.Row="3" Grid.ColumnSpan="2" ItemsSource="{Binding Studenti}" Margin="0,20,0,0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock FontSize="14" Padding="5">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Path="Ime"/>
+                                <Binding Path="Prezime"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+
 
     </Grid>
 </Window>

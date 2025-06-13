@@ -50,21 +50,24 @@ namespace GUI.View
 
         private void LoadProfesori()
         {
-            SviProfesori.Clear();
+           
+                SviProfesori.Clear();
 
-            List<Predmet> predmeti = studentpredmetController.GetAllNepolozeniPredmeti(Student.ToStudent());
+                List<Predmet> predmeti = studentpredmetController.GetAllNepolozeniPredmeti(Student.ToStudent());
 
-            foreach(Predmet p in predmeti) { 
-
-                Profesor profesor = profesorController.GetProfesorById(p.ProfesorId);
-
-                if (!SviProfesori.Any(prof => prof.Id == profesor.Id))
+                foreach (Predmet p in predmeti)
                 {
-                    SviProfesori.Add(new ProfesorDTO(profesor));
-                }
 
-            }
-            
+                    Profesor profesor = profesorController.GetProfesorById(p.ProfesorId);
+
+                    if (!SviProfesori.Any(prof => prof.Id == profesor.Id))
+                    {
+                        SviProfesori.Add(new ProfesorDTO(profesor));
+                    }
+
+                }
+           
+
         }
 
         private static void CopyProperties<T>(T from, T to)

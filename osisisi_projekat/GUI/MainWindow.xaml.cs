@@ -1893,6 +1893,10 @@ namespace GUI
                 k.Show();
                 openstudentprofesor = false;
             }
+            else if (openstudentprofesor && SelectedStudent == null)
+            {
+                MessageBox.Show("Morate izabrati studenta!", "Upozorenje", MessageBoxButton.OK);
+            }
 
         }
 

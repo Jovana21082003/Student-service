@@ -134,9 +134,6 @@
     <Compile Include="View\PolaganjePredmetaStudenta.xaml.cs">
       <DependentUpon>PolaganjePredmetaStudenta.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\PolozioPrviNijeDrugi.xaml.cs">
-      <DependentUpon>PolozioPrviNijeDrugi.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\PredmetiNaKatedri.xaml.cs">
       <DependentUpon>PredmetiNaKatedri.xaml</DependentUpon>
     </Compile>
@@ -151,9 +148,6 @@
     </Compile>
     <Compile Include="View\ProfesorStudentWindow.xaml.cs">
       <DependentUpon>ProfesorStudentWindow.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\StudentiNisuPoloziliObaPredmeta.xaml.cs">
-      <DependentUpon>StudentiNisuPoloziliObaPredmeta.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StudentUslov.xaml.cs">
       <DependentUpon>StudentUslov.xaml</DependentUpon>
@@ -260,10 +254,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\PolozioPrviNijeDrugi.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="View\PredmetiNaKatedri.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -281,10 +271,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ProfesorStudentWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\StudentiNisuPoloziliObaPredmeta.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

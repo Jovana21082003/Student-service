@@ -26,18 +26,20 @@ namespace GUI.View
     public partial class StudentUslov : Window
     {
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
-
+        StudentPredmetController studentpredmetcontoller;
+        public ObservableCollection<StudentDTO> Studenti { get; set; }
         public PredmetDTO SelectedPredmet1 { get; set; }
         public PredmetDTO SelectedPredmet2 { get; set; }
         private PredmetController subjectsController { get; set; }
         public StudentUslov()
         {
             InitializeComponent();
-            DataContext = this;
             Predmeti = new ObservableCollection<PredmetDTO>();
-
+            Studenti = new ObservableCollection<StudentDTO>();
             subjectsController = new PredmetController();
+            studentpredmetcontoller = new StudentPredmetController();
 
+            DataContext = this;
             Update();
         }
 
@@ -49,15 +51,33 @@ namespace GUI.View
 
         private void BtnSlusajuOba_Click(object sender, RoutedEventArgs e)
         {
-            StudentiNisuPoloziliObaPredmeta k = new StudentiNisuPoloziliObaPredmeta(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet());
-            k.Show(); 
+            if(SelectedPredmet1==null || SelectedPredmet2 == null)
+            {
+                MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
+                return;
+            }
+
+            Studenti.Clear();
+            foreach (Student p in studentpredmetcontoller.SlusajuObaPredmeta(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet()))
+            {
+                Studenti.Add(new StudentDTO(p));
+            }
+
         }
 
         private void BtnPoloziliJedanNisuDrugi_Click(object sender, RoutedEventArgs e)
         {
-            // Ovde ide logika za studente koji su položili prvi, a nisu drugi
-            PolozioPrviNijeDrugi k = new PolozioPrviNijeDrugi(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet());
-            k.Show();
+            if (SelectedPredmet1 == null || SelectedPredmet2 == null)
+            {
+                MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
+                return; 
+            }
+            Studenti.Clear();
+            foreach (Student p in studentpredmetcontoller.PaoDrugi(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet()))
+            {
+                Studenti.Add(new StudentDTO(p));
+            }
+
         }
 
     }
