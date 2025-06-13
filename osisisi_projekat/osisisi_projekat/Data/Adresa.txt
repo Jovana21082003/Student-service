@@ -3,7 +3,6 @@
 2|kisacka|12|ns|srb
 3|kosovska|122|ns|srb
 4|petra drapsina|11|ns|srb
-5|partizanska|3a|bdp|srb
 6|fragment|33|kula|srb
 7|hilandarska|2|ns|srb
 8|bsk|1|vs|srb

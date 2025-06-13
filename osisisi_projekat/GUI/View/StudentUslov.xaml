@@ -110,17 +110,18 @@
             <RadioButton Content="Slušaju oba"
                  GroupName="Opcije"
                  FontWeight="Bold"
-                 Foreground="Black"
+                 Foreground="DeepPink"
                  Click="BtnSlusajuOba_Click"/>
 
             <RadioButton Content="Položili prvi, nisu drugi"
                  GroupName="Opcije"
                  FontWeight="Bold"
-                 Foreground="Black"
+                 Foreground="DeepPink"
+                 Margin="130,0,0,0"
                  Click="BtnPoloziliJedanNisuDrugi_Click"/>
         </StackPanel>
-        
-        <ListBox Grid.Row="3" Grid.ColumnSpan="2" ItemsSource="{Binding Studenti}" Margin="0,20,0,0">
+
+        <ListBox Grid.Row="3" Grid.ColumnSpan="2" ItemsSource="{Binding Studenti}" Margin="0,20,0,0"  BorderBrush="DeepPink">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <TextBlock FontSize="14" Padding="5">

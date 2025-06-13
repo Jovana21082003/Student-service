@@ -348,7 +348,7 @@ namespace GUI
             NewPredmet();
             NewProfesor();
             NewKatedra();
-            NewProfesor();
+            NewStudent();
            
         }
 
@@ -359,6 +359,10 @@ namespace GUI
 
                 AddKatedra addKatedra = new AddKatedra(katedraController);
                 addKatedra.Show();
+                addKatedra.Owner = this;
+                addKatedra.WindowStartupLocation = WindowStartupLocation.Manual;
+                addKatedra.Left = this.Left + (this.Width - addKatedra.Width) / 2;
+                addKatedra.Top = this.Top + (this.Height - addKatedra.Height) / 2;
                 Update();
                 isAddIconClicked = false;
                 isKatedraClicked = false;
@@ -373,6 +377,10 @@ namespace GUI
 
                 AddStudent addStudent = new AddStudent(studentsController);
                 addStudent.Show();
+                addStudent.Owner = this;
+                addStudent.WindowStartupLocation = WindowStartupLocation.Manual;
+                addStudent.Left = this.Left + (this.Width - addStudent.Width) / 2;
+                addStudent.Top = this.Top + (this.Height - addStudent.Height) / 2;
                 Update();
                 isAddIconClicked = false;
                 isStudentClicked = false;
@@ -386,6 +394,10 @@ namespace GUI
             {
 
                 AddProfesor addProfesor = new AddProfesor(professorsController);
+                addProfesor.Owner = this;
+                addProfesor.WindowStartupLocation = WindowStartupLocation.Manual;
+                addProfesor.Left = this.Left + (this.Width - addProfesor.Width) / 2;
+                addProfesor.Top = this.Top + (this.Height - addProfesor.Height) / 2;
                 addProfesor.Show();
                 Update();
                 isAddIconClicked = false;
@@ -399,6 +411,10 @@ namespace GUI
                 
                 AddPredmet addPredmet = new AddPredmet(subjectsController);
                 addPredmet.Show();
+                addPredmet.Owner = this;
+                addPredmet.WindowStartupLocation = WindowStartupLocation.Manual;
+                addPredmet.Left = this.Left + (this.Width - addPredmet.Width) / 2;
+                addPredmet.Top = this.Top + (this.Height - addPredmet.Height) / 2;
                 Update();
                 isAddIconClicked = false;
                 isPredmetClicked = false;
@@ -407,32 +423,6 @@ namespace GUI
         }
 
 
-        /*    private void NewStudent_Click(object sender, RoutedEventArgs e)
-            {
-                AddStudent addStudent = new AddStudent(studentsController);
-                addStudent.Show();
-                Update();
-            }
-
-            private void NewPredmet_Click(object sender, RoutedEventArgs e)
-            {
-                AddPredmet addPredmet = new AddPredmet(subjectsController);
-                addPredmet.Show();
-                Update();
-            }
-
-            private void NewProfesor_Click(object sender, RoutedEventArgs e)
-            {
-                AddProfesor addProfesor = new AddProfesor(professorsController);
-                addProfesor.Show();
-                Update();
-                System.Diagnostics.Debug.WriteLine("POSLE UPDATE");
-            }
-
-            private void NewKatedra_Click(object sender, RoutedEventArgs e)
-            {
-
-            }*/
         //FILE SAVE
 
         public void SaveData()
@@ -558,6 +548,10 @@ namespace GUI
                 }
 
                 EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
+                editStudent.Owner = this;
+                editStudent.WindowStartupLocation = WindowStartupLocation.Manual;
+                editStudent.Left = this.Left + (this.Width - editStudent.Width) / 2;
+                editStudent.Top = this.Top + (this.Height - editStudent.Height) / 2;
                 editStudent.Show();
                 Update();
                 isEditIconClicked = false;
@@ -610,11 +604,7 @@ namespace GUI
 
                EditKatedra editKatedra = new EditKatedra(katedraController, SelectedKatedra);
                 editKatedra.Owner = this;
-
-
                 editKatedra.WindowStartupLocation = WindowStartupLocation.Manual;
-
-
                 editKatedra.Left = this.Left + (this.Width - editKatedra.Width) / 2;
                 editKatedra.Top = this.Top + (this.Height - editKatedra.Height) / 2;
                 editKatedra.Show();
@@ -623,81 +613,7 @@ namespace GUI
             }
 
         }
-        /*
-        private void EditStudent_Click(object sender, RoutedEventArgs e)
-        {
-            EditStudent editStudent = new EditStudent(studentsController, SelectedStudent, adressaController, indeksController);
-            editStudent.Show();
-            Update();
-        }
-
-        private void EditPredmet_Click(object sender, RoutedEventArgs e)
-        {
-            
-        }
-
-        private void EditProfesor_Click(object sender, RoutedEventArgs e)
-        {
-            EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, SelectedProfesor);
-            editProfesor.Show();
-            Update();
-        }
-
-        private void EditKatedra_Click(object sender, RoutedEventArgs e)
-        {
-            
-
-        }
-
-        private void DeletePredmet_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedPredmet == null)
-            {
-                MessageBox.Show("Odaberite predmet za brisanje");
-            }
-            else
-            {
-                subjectsController.Delete(SelectedPredmet.Id);
-            }
-        }
-        private void DeleteStudent_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedStudent == null)
-            {
-                MessageBox.Show("Odaberite studenta za brisanje");
-            }
-            else
-            {
-                studentsController.Delete(SelectedStudent.Id);
-            }
-
-        }
-        private void DeleteProfesor_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedProfesor == null)
-            {
-                MessageBox.Show("Odaberite profesora za brisanje");
-            }
-            else
-            {
-                professorsController.Delete(SelectedProfesor.Id);
-            }
-        }
-
-        private void DeleteKatedra_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedKatedra == null)
-            {
-                MessageBox.Show("Odaberite katedru za brisanje");
-            }
-            else
-            {
-                katedraController.Delete(SelectedKatedra.Id);
-            }
-
-        }
-
-        */
+       
 
         private bool isDeleteIconClicked = false;
         private void DeleteIcon_MouseDown(object sender, MouseButtonEventArgs e)
