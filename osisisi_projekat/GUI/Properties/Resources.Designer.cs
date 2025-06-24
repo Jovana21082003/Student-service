@@ -187,6 +187,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Slusaju oba.
+        /// </summary>
+        public static string BothCourses {
+            get {
+                return ResourceManager.GetString("BothCourses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Odustani.
         /// </summary>
         public static string Cancel {
@@ -457,6 +466,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prvi predmet:.
+        /// </summary>
+        public static string First_Course {
+            get {
+                return ResourceManager.GetString("First Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ime profesora.
         /// </summary>
         public static string First_Name {
@@ -628,6 +646,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Polozili prvi, nisu drugi.
+        /// </summary>
+        public static string Pass_First {
+            get {
+                return ResourceManager.GetString("Pass First", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Položeni.
         /// </summary>
         public static string Passed {
@@ -772,6 +799,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Drugi predmet:.
+        /// </summary>
+        public static string Second_Course {
+            get {
+                return ResourceManager.GetString("Second Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Odaberi katedru.
         /// </summary>
         public static string Select_a_department {
@@ -840,6 +876,15 @@ namespace GUI.Properties {
         public static string Student_service {
             get {
                 return ResourceManager.GetString("Student service", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to StudentUslov.
+        /// </summary>
+        public static string StudentPrerequisite {
+            get {
+                return ResourceManager.GetString("StudentPrerequisite", resourceCulture);
             }
         }
         

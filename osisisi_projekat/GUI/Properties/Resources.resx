@@ -159,6 +159,9 @@
   <data name="BioText" xml:space="preserve">
     <value>Kliknite na sliku autora da biste prikazali biografiju.</value>
   </data>
+  <data name="BothCourses" xml:space="preserve">
+    <value>Slusaju oba</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
   </data>
@@ -249,6 +252,9 @@
   <data name="File" xml:space="preserve">
     <value>Fajl</value>
   </data>
+  <data name="First Course" xml:space="preserve">
+    <value>Prvi predmet:</value>
+  </data>
   <data name="First Name" xml:space="preserve">
     <value>Ime profesora</value>
   </data>
@@ -306,6 +312,9 @@
   <data name="Open" xml:space="preserve">
     <value>Otvori</value>
   </data>
+  <data name="Pass First" xml:space="preserve">
+    <value>Polozili prvi, nisu drugi</value>
+  </data>
   <data name="Passed" xml:space="preserve">
     <value>Položeni</value>
   </data>
@@ -354,6 +363,9 @@
   <data name="Save" xml:space="preserve">
     <value>Sačuvaj</value>
   </data>
+  <data name="Second Course" xml:space="preserve">
+    <value>Drugi predmet:</value>
+  </data>
   <data name="Select a department" xml:space="preserve">
     <value>Odaberi katedru</value>
   </data>
@@ -377,6 +389,9 @@
   </data>
   <data name="Student-Professors" xml:space="preserve">
     <value>Student-Profesori</value>
+  </data>
+  <data name="StudentPrerequisite" xml:space="preserve">
+    <value>StudentUslov</value>
   </data>
   <data name="Students" xml:space="preserve">
     <value>Studenti</value>

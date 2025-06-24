@@ -159,6 +159,9 @@
   <data name="BioText" xml:space="preserve">
     <value>Click on the author's image to view the biography.</value>
   </data>
+  <data name="BothCourses" xml:space="preserve">
+    <value>Attending to both</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -249,6 +252,9 @@
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
+  <data name="First Course" xml:space="preserve">
+    <value>First Course:</value>
+  </data>
   <data name="First Name" xml:space="preserve">
     <value>Professor's First Name</value>
   </data>
@@ -309,6 +315,9 @@
   <data name="Open" xml:space="preserve">
     <value>Open</value>
   </data>
+  <data name="Pass First" xml:space="preserve">
+    <value>Pass the First Course, not the Second one</value>
+  </data>
   <data name="Passed" xml:space="preserve">
     <value>Passed</value>
   </data>
@@ -357,6 +366,9 @@
   <data name="Save" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="Second Course" xml:space="preserve">
+    <value>Second Course:</value>
+  </data>
   <data name="Select a department" xml:space="preserve">
     <value>Select a department</value>
   </data>
@@ -380,6 +392,9 @@
   </data>
   <data name="Student-Professors" xml:space="preserve">
     <value>Student-Professors</value>
+  </data>
+  <data name="StudentPrerequisite" xml:space="preserve">
+    <value>StudentPrerequisite</value>
   </data>
   <data name="Students" xml:space="preserve">
     <value>Students</value>

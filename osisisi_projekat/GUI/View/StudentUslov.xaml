@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="StudentUslov" Height="450" Width="800">
+        Title="{ns:Loc StudentPrerequisite}" Height="450" Width="800">
 
     <Window.Resources>
         <Style TargetType="Button">
@@ -40,7 +41,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- Prvi predmet -->
-        <TextBlock Text="Prvi predmet:" VerticalAlignment="Center"/>
+        <TextBlock Text="{ns:Loc First Course}" VerticalAlignment="Center"/>
         <ComboBox Grid.Column="1"
           ItemsSource="{Binding Predmeti}"
           DisplayMemberPath="NazivPredmeta"
@@ -73,7 +74,7 @@
 
 
         <!-- Drugi predmet -->
-        <TextBlock Grid.Row="1" Text="Drugi predmet:" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="1" Text="{ns:Loc Second Course}" VerticalAlignment="Center"/>
 
         <ComboBox Grid.Row="1" Grid.Column="1"
           ItemsSource="{Binding Predmeti}"
@@ -107,13 +108,13 @@
 
 
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,40,0,0" HorizontalAlignment="Center" >
-            <RadioButton Content="Slušaju oba"
+            <RadioButton Content="{ns:Loc BothCourses}"
                  GroupName="Opcije"
                  FontWeight="Bold"
                  Foreground="DeepPink"
                  Click="BtnSlusajuOba_Click"/>
 
-            <RadioButton Content="Položili prvi, nisu drugi"
+            <RadioButton Content="{ns:Loc Pass First}"
                  GroupName="Opcije"
                  FontWeight="Bold"
                  Foreground="DeepPink"
