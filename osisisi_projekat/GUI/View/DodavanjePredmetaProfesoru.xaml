@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-       Title="Dodaj Predmet Profesoru" Height="600" Width="800"
+       Title="{ns:Loc Add Course to Professor}" Height="600" Width="800"
         WindowStartupLocation="CenterScreen">
 
     <Grid>
@@ -15,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Izaberite predmet:" FontSize="16" FontWeight="Bold"
+        <TextBlock Text="{ns:Loc Choose Course}" FontSize="16" FontWeight="Bold"
                    Margin="10" VerticalAlignment="Center"/>
 
         <ListBox x:Name="listBox" Grid.Row="1" Margin="10"
@@ -23,8 +24,8 @@
                  SelectionMode="Multiple"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Content="Potvrdi" Width="100" Margin="5" Click="Dodaj_Click"/>
-            <Button Content="Odustani" Width="100" Margin="5" Click="Odustani_Click"/>
+            <Button Content="{ns:Loc Confirm}" Width="100" Margin="5" Click="Dodaj_Click"/>
+            <Button Content="{ns:Loc Cancel}" Width="100" Margin="5" Click="Odustani_Click"/>
         </StackPanel>
     </Grid>
 </Window>
