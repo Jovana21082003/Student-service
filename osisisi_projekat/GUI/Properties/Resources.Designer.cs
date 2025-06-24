@@ -124,6 +124,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dodaj studenta.
+        /// </summary>
+        public static string Add_Student {
+            get {
+                return ResourceManager.GetString("Add Student", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Adresa.
         /// </summary>
         public static string Address {

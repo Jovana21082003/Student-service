@@ -138,6 +138,9 @@
   <data name="Add Professor" xml:space="preserve">
     <value>Add Professor</value>
   </data>
+  <data name="Add Student" xml:space="preserve">
+    <value>Add Student</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
@@ -211,7 +214,7 @@
     <value>Edit Student</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>Professor's Email</value>
+    <value>Email</value>
   </data>
   <data name="English" xml:space="preserve">
     <value>English</value>
