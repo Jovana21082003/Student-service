@@ -424,7 +424,7 @@ namespace GUI
 
 
         //FILE SAVE
-
+        /*
         public void SaveData()
         {
             try
@@ -459,6 +459,59 @@ namespace GUI
 
 
         }
+
+        */
+
+        public void SaveData()
+        {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            try
+            {
+                var podaci = new
+                {
+                    Predmeti = Predmeti,
+                    Katedre = Katedre,
+                    Studenti = Studenti,
+                    Profesori = Profesori,
+                    Indeksi = Indeksi,
+                    Adrese = Adrese
+                };
+
+                // Serijalizacija u JSON format
+                string json = JsonConvert.SerializeObject(podaci, Formatting.Indented);
+
+                // Sačuvaj u fajl
+                File.WriteAllText("podaci.json", json);
+
+                string successMessage = currentLanguage == "en-US"
+                    ? "Data saved successfully!"
+                    : "Podaci su uspešno sačuvani!";
+                string successTitle = currentLanguage == "en-US"
+                    ? "Saved"
+                    : "Sačuvano";
+
+                System.Windows.MessageBox.Show(successMessage, successTitle, MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "Error while saving: " + ex.Message
+                    : "Greška pri čuvanju: " + ex.Message;
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                System.Windows.MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            SaveData();
+        }
+
+
         //FILE OPEN
         private void OpenStudentiTab_Click(object sender, RoutedEventArgs e)
         {
@@ -799,7 +852,7 @@ namespace GUI
         }
 
         //AKCELERATORI
-        
+
         private void Akcelerator(object sender, KeyEventArgs e)
         {
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isPredmetClicked)
@@ -890,7 +943,7 @@ namespace GUI
                     editStudent.Show();
                     Update();
                 }
-               
+
                 else
                 {
                     // Prikazivanje odgovarajuće greške ako su podaci nevalidni
@@ -903,6 +956,7 @@ namespace GUI
 
             }
             //BRISANJE
+            /*
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
             {
                 CustomMessageBox dialog = new CustomMessageBox();
@@ -975,9 +1029,127 @@ namespace GUI
                 e.Handled = true;  
             }
         }
+        */
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D)
+            {
+                string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
 
-        //SORITRANJE
-        bool nazivRastuce = false;
+                if (SelectedPredmet != null)
+                {
+                    CustomMessageBox dialog = new CustomMessageBox();
+                    dialog.ShowDialog();
+
+                    if (dialog.IsConfirmed)
+                    {
+                        subjectsController.Delete(SelectedPredmet.Id);
+                        string successMsg = currentLanguage == "en-US"
+                            ? "Subject was successfully deleted."
+                            : "Predmet je uspešno obrisan.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(successMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    else
+                    {
+                        string cancelMsg = currentLanguage == "en-US"
+                            ? "Deletion was cancelled."
+                            : "Brisanje je otkazano.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(cancelMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    Update();
+                }
+                else if (SelectedProfesor != null)
+                {
+                    CustomMessageBoxProf dialog = new CustomMessageBoxProf();
+                    dialog.ShowDialog();
+
+                    if (dialog.IsConfirmed)
+                    {
+                        professorsController.Delete(SelectedProfesor.Id);
+                        string successMsg = currentLanguage == "en-US"
+                            ? "Professor was successfully deleted."
+                            : "Profesor je uspešno obrisan.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(successMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    else
+                    {
+                        string cancelMsg = currentLanguage == "en-US"
+                            ? "Deletion was cancelled."
+                            : "Brisanje je otkazano.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(cancelMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    Update();
+                }
+                else if (SelectedStudent != null)
+                {
+                    CustomMessageBoxStudent dialog = new CustomMessageBoxStudent();
+                    dialog.ShowDialog();
+
+                    if (dialog.IsConfirmed)
+                    {
+                        studentsController.Delete(SelectedStudent.Id);
+                        string successMsg = currentLanguage == "en-US"
+                            ? "Student was successfully deleted."
+                            : "Student je uspešno obrisan.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(successMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    else
+                    {
+                        string cancelMsg = currentLanguage == "en-US"
+                            ? "Deletion was cancelled."
+                            : "Brisanje je otkazano.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(cancelMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    Update();
+                }
+                else if (SelectedKatedra != null)
+                {
+                    CustomMessageBoxKatedra dialog = new CustomMessageBoxKatedra();
+                    dialog.ShowDialog();
+
+                    if (dialog.IsConfirmed)
+                    {
+                        katedraController.Delete(SelectedKatedra.Id);
+                        string successMsg = currentLanguage == "en-US"
+                            ? "Department was successfully deleted."
+                            : "Katedra je uspešno obrisana.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(successMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    else
+                    {
+                        string cancelMsg = currentLanguage == "en-US"
+                            ? "Deletion was cancelled."
+                            : "Brisanje je otkazano.";
+                        string infoTitle = currentLanguage == "en-US" ? "Information" : "Obaveštenje";
+
+                        System.Windows.MessageBox.Show(cancelMsg, infoTitle, MessageBoxButton.OK);
+                    }
+                    Update();
+                }
+            }
+            else if (e.Key == Key.F1)
+            {
+                AboutWindow about = new AboutWindow();
+                about.ShowDialog();
+
+                e.Handled = true;
+            }
+        }
+
+            //SORITRANJE
+            bool nazivRastuce = false;
         private void SortAscendingIconNaziv_Click(object sender, MouseButtonEventArgs e)
         {
             nazivRastuce = true;
@@ -1837,7 +2009,7 @@ namespace GUI
             openstudentprofesor = true;
             prikaziProfesore();
         }
-
+        /*
         private void prikaziProfesore()
         {
             if (openstudentprofesor && SelectedStudent != null)
@@ -1852,9 +2024,33 @@ namespace GUI
                 MessageBox.Show("Morate izabrati studenta!", "Upozorenje", MessageBoxButton.OK);
             }
 
+        }*/
+        private void prikaziProfesore()
+        {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (openstudentprofesor && SelectedStudent != null)
+            {
+                ProfesoriZaStudenta k = new ProfesoriZaStudenta(SelectedStudent);
+                k.Show();
+                openstudentprofesor = false;
+            }
+            else if (openstudentprofesor && SelectedStudent == null)
+            {
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select a student!"
+                    : "Morate izabrati studenta!";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                System.Windows.MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
+            }
         }
 
         //funkcija za open profesor student
+
+        /*
         private void OpenProfesorStudent_Click(object sender, RoutedEventArgs e)
         {
           
@@ -1869,7 +2065,29 @@ namespace GUI
             }
         }
 
+        */
 
+        private void OpenProfesorStudent_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (SelectedProfesor != null)
+            {
+                ProfesorStudentWindow window = new ProfesorStudentWindow(SelectedProfesor);
+                window.ShowDialog();
+            }
+            else
+            {
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select a professor."
+                    : "Morate selektovati profesora.";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                System.Windows.MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
+            }
+        }
 
         private void OpenStudentUslovPredmet_Click(object sender, RoutedEventArgs e)
         {

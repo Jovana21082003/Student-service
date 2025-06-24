@@ -1,4 +1,4 @@
-0|BVK|22a|Vrbas|Srbija
+0|BVK|22|Vrbas|Srbija
 1|partizanska|112|novi sad|srbija
 2|kisacka|12|ns|srb
 3|kosovska|122|ns|srb
