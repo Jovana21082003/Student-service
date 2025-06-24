@@ -30,8 +30,12 @@ namespace GUI.View
         private StudentController studentsController;
         private AdresaController adressController;
         private IndeksController indeksController;
+        private PredmetController _predmetController;
+        private OcenaController _ocenaController;
         private StudentPredmetController studentPredmetController;
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
+
+        public ObservableCollection<OcenaDTO> PolozeniPredmeti { get; set; } = new ObservableCollection<OcenaDTO>();
         public PredmetDTO SelectedPredmet { get; set; }
 
 
@@ -47,19 +51,22 @@ namespace GUI.View
 
         public EditStudent(StudentController studentsController, StudentDTO studentDTO, AdresaController adressController, IndeksController indeksController)
         {
-            //InitializeComponent(); // Always call InitializeComponent first
+            InitializeComponent(); // Always call InitializeComponent first
             this.adressController = adressController;
             this.indeksController = indeksController;
             this.studentsController = studentsController;
+            this._ocenaController = new OcenaController();
+            this._predmetController = new PredmetController();
             this.Student = new StudentDTO(); 
             CopyProperties(studentDTO, this.Student);
             studentsDTO = studentDTO;
             DataContext = this;
 
+            LoadPolozeniPredmeti();
             LoadNepolozeniPredmeti();
 
 
-            InitializeComponent();
+          //  InitializeComponent();
 
         }
 
@@ -93,10 +100,51 @@ namespace GUI.View
 
         private void LoadPolozeniPredmeti() 
         
-        { 
-        
-        
-        
+        {
+
+            var student = new Student { Id = studentsDTO.Id };
+
+            var oceneStudenta = _ocenaController.SviPolozeniStudent(student);
+            var prikazOcena = new List<OcenaDTO>();
+
+            foreach (var ocena in oceneStudenta)
+            {
+                if (ocena.Ocena >= 6)
+                {
+                    var predmet = _predmetController.GetPredmetById(ocena.PredmetId);
+                    if (predmet != null)
+                    {
+                        prikazOcena.Add(new OcenaDTO
+                        {
+                            Id = ocena.Id,
+                            PredmetId = predmet.Id,
+                            StudentId = student.Id,
+                            Ocena = ocena.Ocena,
+                            DatumIspita = ocena.DatumIspita,
+                            NazivPredmeta = predmet.NazivPredmeta,
+                            ESPB = predmet.BrESPB
+                        });
+                    }
+                }
+            }
+
+            PolozeniGrid.ItemsSource = prikazOcena;
+
+            if (prikazOcena.Count > 0)
+            {
+                double prosek = prikazOcena.Average(o => o.Ocena);
+                int ukupnoESPB = prikazOcena.Sum(o => o.ESPB);
+
+                ProsekText.Text = prosek.ToString("0.00");
+                ESPBText.Text = ukupnoESPB.ToString();
+            }
+            else
+            {
+                ProsekText.Text = "-";
+                ESPBText.Text = "0";
+            }
+
+
         }
         /*
 
@@ -277,17 +325,7 @@ namespace GUI.View
         
         {
 
-            var prikazPolozeni = new PrikazPolozeni(Student);
-
-            // Kada se ocena poništi, osveži nepoložene
-            prikazPolozeni.OnOcenaPonistena = () =>
-            {
-                LoadNepolozeniPredmeti();
-                OnPropertyChanged(nameof(Predmeti));
-            };
-
-            prikazPolozeni.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-            prikazPolozeni.ShowDialog();
+            LoadPolozeniPredmeti();
 
 
         }
