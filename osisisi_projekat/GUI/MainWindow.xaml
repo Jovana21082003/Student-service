@@ -418,7 +418,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Indeks " Margin="0,0,6,0" />
+                                        <TextBlock Text="{ns:Loc Index}" Margin="0,0,6,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIndex_Click"/>
@@ -432,7 +432,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Ime " Margin="0,0,5,0" />
+                                        <TextBlock Text="{ns:Loc Name}" Margin="0,0,5,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconIme_Click"/>
@@ -447,7 +447,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Prezime " Margin="0,0,5,0" />
+                                        <TextBlock Text="{ns:Loc Surname}" Margin="0,0,5,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconPrezime_Click"/>
@@ -461,7 +461,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                        <TextBlock Text="Godina studija" Margin="0,0,5,0" />
+                                            <TextBlock Text="{ns:Loc Academic Year Attended}" Margin="0,0,5,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconGodina_Click"/>
@@ -478,7 +478,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="StatusStudiranja" Margin="0,0,5,0" />
+                                        <TextBlock Text="{ns:Loc Funding Status}" Margin="0,0,5,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconStatus_Click"/>
@@ -492,7 +492,7 @@ BorderThickness="0.7">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Prosek" Margin="0,0,5,0" />
+                                        <TextBlock Text="{ns:Loc GPA}" Margin="0,0,5,0" />
                                         <StackPanel Orientation="Vertical" VerticalAlignment="Center">
 
                                             <Image x:Name="SortAscendingIcon" Source="/Ikone/up-arrow.ico" Width="16" Height="10" MouseDown="SortAscendingIconProsek_Click"/>

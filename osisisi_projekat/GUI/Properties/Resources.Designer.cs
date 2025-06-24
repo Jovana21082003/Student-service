@@ -403,11 +403,29 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Status studiranja.
+        /// </summary>
+        public static string Funding_Status {
+            get {
+                return ResourceManager.GetString("Funding Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ocena.
         /// </summary>
         public static string G {
             get {
                 return ResourceManager.GetString("G", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prosek.
+        /// </summary>
+        public static string GPA {
+            get {
+                return ResourceManager.GetString("GPA", resourceCulture);
             }
         }
         
@@ -457,6 +475,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Indeks.
+        /// </summary>
+        public static string Index {
+            get {
+                return ResourceManager.GetString("Index", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Informacija.
         /// </summary>
         public static string Information {
@@ -480,6 +507,15 @@ namespace GUI.Properties {
         public static string Localization {
             get {
                 return ResourceManager.GetString("Localization", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        public static string Name {
+            get {
+                return ResourceManager.GetString("Name", resourceCulture);
             }
         }
         
@@ -750,6 +786,15 @@ namespace GUI.Properties {
         public static string Subjects {
             get {
                 return ResourceManager.GetString("Subjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        public static string Surname {
+            get {
+                return ResourceManager.GetString("Surname", resourceCulture);
             }
         }
         
