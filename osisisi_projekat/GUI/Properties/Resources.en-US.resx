@@ -141,6 +141,9 @@
   <data name="Add Student" xml:space="preserve">
     <value>Add Student</value>
   </data>
+  <data name="Add StudentPredmet" xml:space="preserve">
+    <value>Add Student on Subject</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
@@ -164,6 +167,9 @@
   </data>
   <data name="Course Code" xml:space="preserve">
     <value>Course Code</value>
+  </data>
+  <data name="Course ID" xml:space="preserve">
+    <value>Course ID</value>
   </data>
   <data name="Course Name" xml:space="preserve">
     <value>Course Name</value>

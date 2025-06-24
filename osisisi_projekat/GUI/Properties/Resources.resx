@@ -141,6 +141,9 @@
   <data name="Add Student" xml:space="preserve">
     <value>Dodaj studenta</value>
   </data>
+  <data name="Add StudentPredmet" xml:space="preserve">
+    <value>Dodavanje studenta na predmet</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adresa</value>
   </data>
@@ -164,6 +167,9 @@
   </data>
   <data name="Course Code" xml:space="preserve">
     <value>Šifra predmeta</value>
+  </data>
+  <data name="Course ID" xml:space="preserve">
+    <value>ID predmeta</value>
   </data>
   <data name="Course Name" xml:space="preserve">
     <value>Naziv predmeta</value>

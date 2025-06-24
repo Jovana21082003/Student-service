@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="Dodavanje predmeta" Height="450" Width="600">
+        Title="{ns:Loc Add StudentPredmet}" Height="450" Width="600">
 
     <Window.Resources>
         <!-- Style for DataGrid headers -->
@@ -49,15 +50,15 @@
 
                 <DataGrid.Columns>
                     <!-- Styled Columns -->
-                    <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding NazivPredmeta}" Width="*" />
-                    <DataGridTextColumn Header="ID predmeta" Binding="{Binding PredmetID}" Width="1*" />
+                    <DataGridTextColumn Header="{ns:Loc Course Name}" Binding="{Binding NazivPredmeta}" Width="*" />
+                    <DataGridTextColumn Header="{ns:Loc Course ID}" Binding="{Binding PredmetID}" Width="1*" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,20">
             <!-- Dugme Dodaj -->
-            <Button Content="Dodaj" Margin="60,0" Width="150" Height="30" FontSize="16" Click="Dodaj_Click">
+            <Button Content="{ns:Loc Add}" Margin="60,0" Width="150" Height="30" FontSize="16" Click="Dodaj_Click">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
@@ -68,7 +69,7 @@
             </Button>
 
             <!-- Dugme Odustani -->
-            <Button Content="Odustani" Margin="60,0" Width="150" Height="30" FontSize="16" Click="Odustani_Click">
+            <Button Content="{ns:Loc Cancel}" Margin="60,0" Width="150" Height="30" FontSize="16" Click="Odustani_Click">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black" Offset="1"/>
