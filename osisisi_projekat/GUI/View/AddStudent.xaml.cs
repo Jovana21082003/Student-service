@@ -44,18 +44,43 @@ namespace GUI.View
             datumPicker.DisplayDate = new DateTime(1980, 01, 01);
             DataContext = this;
         }
+
+        /*
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Student.IsValid)
             {
-                Debug.WriteLine("Student je validan.");
+              
                 studentsController.Add(Student.ToStudent());
                 Close();
             }
             else
             {
-                Debug.WriteLine("Student nije validan.");
+               
                 MessageBox.Show("Student ne moze biti kreiran.Nisu validna sva polja.");
+            }
+        }*/
+
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Student.IsValid)
+            {
+                studentsController.Add(Student.ToStudent());
+                Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The student could not be created. Not all fields are valid."
+                    : "Student ne može biti kreiran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)

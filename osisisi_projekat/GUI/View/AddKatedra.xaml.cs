@@ -40,7 +40,7 @@ namespace GUI.View
             this.katedreController = katedreController;
 
         }
-
+        /*
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Katedra.IsValid)
@@ -54,6 +54,31 @@ namespace GUI.View
                 MessageBox.Show("Katedra ne moze biti kreirana. Nisu validna sva polja.");
             }
         }
+        */
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Katedra.IsValid)
+            {
+                Katedra.setProfesor(null);
+                katedreController.Add(Katedra.ToKatedra());
+                Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The department could not be created. Not all fields are valid."
+                    : "Katedra ne može biti kreirana. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();

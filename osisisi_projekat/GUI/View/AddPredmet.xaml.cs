@@ -60,7 +60,7 @@ namespace GUI.View
             Profesori.Clear();
             foreach (Profesor p in professorsController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(p));
         }
-
+        /*
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Predmet.IsValid)
@@ -75,6 +75,34 @@ namespace GUI.View
             else
             {
                 MessageBox.Show("Predmet ne moze biti kreiran. Nisu validna sva polja.");
+            }
+        }
+
+        */
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Predmet.IsValid)
+            {
+                if (SelectedProfesorDTO == null)
+                {
+                    Predmet.setProfesor(null);
+                }
+                subjectsController.Add(Predmet.ToPredmet());
+                Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The subject could not be created. Not all fields are valid."
+                    : "Predmet ne može biti kreiran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)

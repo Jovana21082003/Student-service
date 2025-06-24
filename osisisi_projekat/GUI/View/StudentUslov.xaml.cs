@@ -48,12 +48,53 @@ namespace GUI.View
             Predmeti.Clear();
             foreach (Predmet p in subjectsController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(p));
         }
+        /*
+                private void BtnSlusajuOba_Click(object sender, RoutedEventArgs e)
+                {
+                    if(SelectedPredmet1==null || SelectedPredmet2 == null)
+                    {
+                        MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
+                        return;
+                    }
+
+                    Studenti.Clear();
+                    foreach (Student p in studentpredmetcontoller.SlusajuObaPredmeta(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet()))
+                    {
+                        Studenti.Add(new StudentDTO(p));
+                    }
+
+                }
+
+                private void BtnPoloziliJedanNisuDrugi_Click(object sender, RoutedEventArgs e)
+                {
+                    if (SelectedPredmet1 == null || SelectedPredmet2 == null)
+                    {
+                        MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
+                        return; 
+                    }
+                    Studenti.Clear();
+                    foreach (Student p in studentpredmetcontoller.PaoDrugi(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet()))
+                    {
+                        Studenti.Add(new StudentDTO(p));
+                    }
+
+                }
+        */
 
         private void BtnSlusajuOba_Click(object sender, RoutedEventArgs e)
         {
-            if(SelectedPredmet1==null || SelectedPredmet2 == null)
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (SelectedPredmet1 == null || SelectedPredmet2 == null)
             {
-                MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select both subjects!"
+                    : "Morate izabrati oba predmeta!";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
                 return;
             }
 
@@ -62,23 +103,33 @@ namespace GUI.View
             {
                 Studenti.Add(new StudentDTO(p));
             }
-
         }
 
         private void BtnPoloziliJedanNisuDrugi_Click(object sender, RoutedEventArgs e)
         {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
             if (SelectedPredmet1 == null || SelectedPredmet2 == null)
             {
-                MessageBox.Show("Morate izabrati oba predmeta!", "Upozorenje", MessageBoxButton.OK);
-                return; 
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select both subjects!"
+                    : "Morate izabrati oba predmeta!";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
+                return;
             }
+
             Studenti.Clear();
             foreach (Student p in studentpredmetcontoller.PaoDrugi(SelectedPredmet1.ToPredmet(), SelectedPredmet2.ToPredmet()))
             {
                 Studenti.Add(new StudentDTO(p));
             }
-
         }
+
+
 
     }
 }

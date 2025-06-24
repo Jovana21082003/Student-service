@@ -51,7 +51,7 @@ namespace GUI.View
         
 
         }
-
+        /*
         private void LoadPredmeti() { 
         
             DostupniPredmeti.Clear();
@@ -107,6 +107,86 @@ namespace GUI.View
                //Close();
             }
         }
+        */
+
+
+        private void LoadPredmeti()
+        {
+            DostupniPredmeti.Clear();
+
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (_profesor == null)
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "Professor not found!"
+                    : "Profesor nije pronađen!";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+                return;
+            }
+
+            // Pronalazimo predmete koje još ne predaje
+            List<Predmet> predmetiKojeNePredaje = _predmetController.GetNePredaje(_profesor);
+
+            foreach (var predmet in predmetiKojeNePredaje)
+            {
+                DostupniPredmeti.Add(new PredmetDTO(predmet));
+            }
+
+            listBox.ItemsSource = DostupniPredmeti;
+        }
+
+        private void Dodaj_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            var selektovaniPredmeti = listBox.SelectedItems.Cast<PredmetDTO>().ToList();
+
+            if (selektovaniPredmeti.Count == 0)
+            {
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select at least one subject to assign to the professor."
+                    : "Morate izabrati bar jedan predmet koji želite da dodate profesoru";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
+                return;
+            }
+
+            var customMsgBox = new CustomMessageBoxIzmenaProfesora();
+            customMsgBox.ShowDialog();
+
+            if (customMsgBox.IsConfirmed)
+            {
+                foreach (var predmet in selektovaniPredmeti)
+                {
+                    predmet.setProfesor(_profesor);
+                    predmet.ToPredmet().ProfesorId = _profesor.Id;
+                    _predmetController.Update(predmet.ToPredmet());
+                }
+                LoadPredmeti();
+                DataContext = null;
+                DataContext = this;
+                //Close(); // ostavi ako želiš da ne zatvaraš odmah prozor
+            }
+            else
+            {
+                //Close(); // ako želiš da zatvoriš prozor kod otkazivanja
+            }
+        }
+
+
+
+
+
+
 
 
         private void Odustani_Click(object sender, RoutedEventArgs e) {

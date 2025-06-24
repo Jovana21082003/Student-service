@@ -98,10 +98,33 @@ namespace GUI.View
         
         
         }
-    
+        /*
+
+            private void Potvrdi_Click(object sender, RoutedEventArgs e)
+            {
+                if (Student.IsValid)
+                {
+                    Student s = studentsController.Update(Student.ToStudent());
+                    Adresa a = new Adresa(s.AdresaId, Student.Ulica, Student.Broj, Student.Grad, Student.Drzava);
+                    adressController.Update(a);
+                    Indeks i = new Indeks(s.IndeksId, Student.Smer, Student.BrojUpisa, Student.GodUpisa);
+                    indeksController.Update(i);
+                    Close();
+
+                }
+                else
+                {
+                    MessageBox.Show("Student ne moze biti azuriran. Nisu validna sva polja.");
+                }
+
+
+            }*/
+
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
             if (Student.IsValid)
             {
                 Student s = studentsController.Update(Student.ToStudent());
@@ -110,15 +133,21 @@ namespace GUI.View
                 Indeks i = new Indeks(s.IndeksId, Student.Smer, Student.BrojUpisa, Student.GodUpisa);
                 indeksController.Update(i);
                 Close();
-
             }
             else
             {
-                MessageBox.Show("Student ne moze biti azuriran. Nisu validna sva polja.");
-            }
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The student could not be updated. Not all fields are valid."
+                    : "Student ne može biti ažuriran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
 
-            
+                System.Windows.MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
+
+
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();

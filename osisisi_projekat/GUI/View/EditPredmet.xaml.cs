@@ -78,6 +78,9 @@ namespace GUI.View
                 MinusButton.IsEnabled = true;
             }
         }
+
+        /*
+
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Predmet.IsValid)
@@ -92,6 +95,28 @@ namespace GUI.View
             }
 
 
+        }*/
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Predmet.IsValid)
+            {
+                subjectsController.Update(Predmet.ToPredmet());
+                this.Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The subject could not be updated. Not all fields are valid."
+                    : "Predmet ne može biti ažuriran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {

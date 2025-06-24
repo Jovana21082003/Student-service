@@ -53,6 +53,33 @@ namespace GUI.View
             Katedre.Clear();
             foreach (Katedra p in katedreController.GetAllKatedre()) Katedre.Add(new KatedraDTO(p));
         }
+
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Profesor.IsValid)
+            {
+                professorsController.Add(Profesor.ToProfesor());
+                Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The professor could not be created. Not all fields are valid."
+                    : "Profesor ne može biti kreiran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+
+
+        /*
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (Profesor.IsValid)
@@ -64,11 +91,13 @@ namespace GUI.View
             {
                 MessageBox.Show("Profesor ne moze biti kreiran. Nisu validna sva polja.");
             }
-        }
+        }  */
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
+      
+
 
         private void KatedraComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

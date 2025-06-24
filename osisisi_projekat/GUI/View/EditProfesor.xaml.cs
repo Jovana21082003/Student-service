@@ -121,7 +121,7 @@ namespace GUI.View
                 }
 
         }
-
+        /*
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e) {
 
             var selektovaniPredmeti = PredmetiDataGrid.SelectedItems.OfType<PredmetDTO>().ToList();
@@ -169,7 +169,71 @@ namespace GUI.View
                 System.Windows.MessageBox.Show("Profesor ne moze biti azuriran. Nisu validna sva polja.");
             }
 
+        }*/
+
+
+        private void UkloniPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            var selektovaniPredmeti = PredmetiDataGrid.SelectedItems.OfType<PredmetDTO>().ToList();
+
+            if (selektovaniPredmeti.Count == 0)
+            {
+                string warningMessage = currentLanguage == "en-US"
+                    ? "You must select at least one subject to remove from the professor."
+                    : "Morate izabrati bar jedan predmet koji želite da dodate profesoru";
+                string warningTitle = currentLanguage == "en-US"
+                    ? "Warning"
+                    : "Upozorenje";
+
+                System.Windows.MessageBox.Show(warningMessage, warningTitle, MessageBoxButton.OK);
+                return;
+            }
+
+            CustomMessageBoxUkloniPredmet customMsgBox = new CustomMessageBoxUkloniPredmet();
+            customMsgBox.ShowDialog();
+
+            if (customMsgBox.IsConfirmed)
+            {
+                foreach (PredmetDTO p in selektovaniPredmeti)
+                {
+                    predmetController.UklanjanjePredmeta(p.Id);
+                }
+
+                LoadPredmeti();
+            }
+            else
+            {
+                Close();
+            }
         }
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";
+
+            if (Profesor.IsValid && Profesor.getKatedraFakulteta() != null)
+            {
+                Profesor p = professorsController.Update(Profesor.ToProfesor());
+                Adresa a = new Adresa(p.AdresaId, Profesor.Ulica, Profesor.Broj, Profesor.Grad, Profesor.Drzava);
+                adressController.Update(a);
+
+                Close();
+            }
+            else
+            {
+                string errorMessage = currentLanguage == "en-US"
+                    ? "The professor could not be updated. Not all fields are valid."
+                    : "Profesor ne može biti ažuriran. Nisu validna sva polja.";
+                string errorTitle = currentLanguage == "en-US"
+                    ? "Error"
+                    : "Greška";
+
+                System.Windows.MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
