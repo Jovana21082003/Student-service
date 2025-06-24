@@ -189,8 +189,14 @@
   <data name="Delete Course" xml:space="preserve">
     <value>Ukloni predmet</value>
   </data>
+  <data name="Delete Departmant" xml:space="preserve">
+    <value>Brisanje katedre</value>
+  </data>
   <data name="Delete Professor" xml:space="preserve">
     <value>Ukloni profesora</value>
+  </data>
+  <data name="Delete Student" xml:space="preserve">
+    <value>Brisanje studenta</value>
   </data>
   <data name="Department" xml:space="preserve">
     <value>Katedra</value>
@@ -371,6 +377,15 @@
   </data>
   <data name="Surname" xml:space="preserve">
     <value>Prezime</value>
+  </data>
+  <data name="text1" xml:space="preserve">
+    <value>Da li ste sigurni da želite da dodate predmet profesor? Stari profesor ce biti zamenjen novim.</value>
+  </data>
+  <data name="text2" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete katedru?</value>
+  </data>
+  <data name="text3" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete studenta?</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Zvanje profesora</value>

@@ -189,8 +189,14 @@
   <data name="Delete Course" xml:space="preserve">
     <value>Delete Course</value>
   </data>
+  <data name="Delete Departmant" xml:space="preserve">
+    <value>Delete Departmant</value>
+  </data>
   <data name="Delete Professor" xml:space="preserve">
     <value>Delete Professor</value>
+  </data>
+  <data name="Delete Student" xml:space="preserve">
+    <value>Delete Student</value>
   </data>
   <data name="Department" xml:space="preserve">
     <value>Department</value>
@@ -374,6 +380,15 @@
   </data>
   <data name="Surname" xml:space="preserve">
     <value>Surname</value>
+  </data>
+  <data name="text1" xml:space="preserve">
+    <value>Are you sure you want to assign this subject to the professor? The current professor will be replaced by the newly selected one.</value>
+  </data>
+  <data name="text2" xml:space="preserve">
+    <value>Are you sure you want to delete the department?</value>
+  </data>
+  <data name="text3" xml:space="preserve">
+    <value>Are you sure you want to delete the student?</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Professor's Title</value>

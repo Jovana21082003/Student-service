@@ -277,11 +277,29 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Brisanje katedre.
+        /// </summary>
+        public static string Delete_Departmant {
+            get {
+                return ResourceManager.GetString("Delete Departmant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ukloni profesora.
         /// </summary>
         public static string Delete_Professor {
             get {
                 return ResourceManager.GetString("Delete Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Brisanje studenta.
+        /// </summary>
+        public static string Delete_Student {
+            get {
+                return ResourceManager.GetString("Delete Student", resourceCulture);
             }
         }
         
@@ -822,6 +840,33 @@ namespace GUI.Properties {
         public static string Surname {
             get {
                 return ResourceManager.GetString("Surname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da dodate predmet profesor? Stari profesor ce biti zamenjen novim..
+        /// </summary>
+        public static string text1 {
+            get {
+                return ResourceManager.GetString("text1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete katedru?.
+        /// </summary>
+        public static string text2 {
+            get {
+                return ResourceManager.GetString("text2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete studenta?.
+        /// </summary>
+        public static string text3 {
+            get {
+                return ResourceManager.GetString("text3", resourceCulture);
             }
         }
         
