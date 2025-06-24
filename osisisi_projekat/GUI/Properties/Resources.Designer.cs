@@ -70,6 +70,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O autorima:.
+        /// </summary>
+        public static string About_the_Authors {
+            get {
+                return ResourceManager.GetString("About the Authors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Godina slušanja.
         /// </summary>
         public static string Academic_Year_Attended {
@@ -120,6 +129,33 @@ namespace GUI.Properties {
         public static string Address {
             get {
                 return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jovana je student na Fakultetu tehničkih nauka u Novom Sadu, trenutno je na trećoj godini. Završila je gimnaziju „Jovan Jovanović Zmaj“ u Novom Sadu..
+        /// </summary>
+        public static string BioJovana {
+            get {
+                return ResourceManager.GetString("BioJovana", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teodora je student na Fakultetu tehničkih nauka u Novom Sadu, trenutno je na trećoj godini. Završila je gimnaziju „Isidora Sekulić“ u Novom Sadu..
+        /// </summary>
+        public static string BioTeodora {
+            get {
+                return ResourceManager.GetString("BioTeodora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kliknite na sliku autora da biste prikazali biografiju..
+        /// </summary>
+        public static string BioText {
+            get {
+                return ResourceManager.GetString("BioText", resourceCulture);
             }
         }
         
@@ -723,6 +759,15 @@ namespace GUI.Properties {
         public static string Title {
             get {
                 return ResourceManager.GetString("Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verzija aplikacije: {0}.
+        /// </summary>
+        public static string VersionApp {
+            get {
+                return ResourceManager.GetString("VersionApp", resourceCulture);
             }
         }
         

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GUI.Localization;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -20,25 +21,37 @@ namespace GUI.View
     /// </summary>
     public partial class AboutWindow : Window
     {
+
+
+
+        private string currentBioKey = "BioText";
+
         public AboutWindow()
         {
             InitializeComponent();
+            /*  var version = Assembly.GetExecutingAssembly().GetName().Version;
+              VersionText.Text = $"Verzija aplikacije: {version}";
+      */
             var version = Assembly.GetExecutingAssembly().GetName().Version;
-            VersionText.Text = $"Verzija aplikacije: {version}";
+
+            // Uzmi lokalizovani tekst i umetni verziju
+            var localizedTemplate = TranslationSource.Instance["VersionApp"];
+            VersionText.Text = string.Format(localizedTemplate, version);
+
+            BioText.Text = TranslationSource.Instance["BioText"];
+            currentBioKey = "BioText";
+
+
         }
 
 
-        private void Teodora_Click(object sender, RoutedEventArgs e)
-        {
-            BioText.Text = "Teodora Milicevic je studentkinja 3. godine Fakulteta tehnhickih nauka u Novom Sadu, rodjena je 24.09.2003 godine. Zavrsila je gimnaziju Isidora Sekulic u Novom Sadu";
-                
-                
-        }
+        
 
         private void TeodoraImage_Click(object sender, MouseButtonEventArgs e)
         {
 
-            BioText.Text = "Teodora Milicevic je studentkinja 3. godine Fakulteta tehnhickih nauka u Novom Sadu";
+            BioText.Text = TranslationSource.Instance["BioTeodora"];
+            currentBioKey = "BioTeodora";
 
         }
 
@@ -46,16 +59,11 @@ namespace GUI.View
         
         {
 
-            BioText.Text = "Jovana Vlaskalic je studetkinja 3.godine Fakulteta tehnickihh nauka u Novom Sadu";
+            BioText.Text = TranslationSource.Instance["BioJovana"];
+            currentBioKey = "BioJovana";
 
         }
 
-
-
-        private void Jovana_Click(object sender, RoutedEventArgs e)
-        {
-            
-        }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {

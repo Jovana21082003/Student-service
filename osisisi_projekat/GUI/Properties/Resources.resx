@@ -120,6 +120,9 @@
   <data name="About" xml:space="preserve">
     <value>O aplikaciji</value>
   </data>
+  <data name="About the Authors" xml:space="preserve">
+    <value>O autorima:</value>
+  </data>
   <data name="Academic Year Attended" xml:space="preserve">
     <value>Godina slušanja</value>
   </data>
@@ -137,6 +140,15 @@
   </data>
   <data name="Address" xml:space="preserve">
     <value>Adresa</value>
+  </data>
+  <data name="BioJovana" xml:space="preserve">
+    <value>Jovana je student na Fakultetu tehničkih nauka u Novom Sadu, trenutno je na trećoj godini. Završila je gimnaziju „Jovan Jovanović Zmaj“ u Novom Sadu.</value>
+  </data>
+  <data name="BioTeodora" xml:space="preserve">
+    <value>Teodora je student na Fakultetu tehničkih nauka u Novom Sadu, trenutno je na trećoj godini. Završila je gimnaziju „Isidora Sekulić“ u Novom Sadu.</value>
+  </data>
+  <data name="BioText" xml:space="preserve">
+    <value>Kliknite na sliku autora da biste prikazali biografiju.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
@@ -338,6 +350,9 @@
   </data>
   <data name="Title" xml:space="preserve">
     <value>Zvanje profesora</value>
+  </data>
+  <data name="VersionApp" xml:space="preserve">
+    <value>Verzija aplikacije: {0}</value>
   </data>
   <data name="Years of Experience" xml:space="preserve">
     <value>Godine staža</value>

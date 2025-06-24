@@ -120,6 +120,9 @@
   <data name="About" xml:space="preserve">
     <value>About</value>
   </data>
+  <data name="About the Authors" xml:space="preserve">
+    <value>About the Authors:</value>
+  </data>
   <data name="Academic Year Attended" xml:space="preserve">
     <value>Academic Year Attended</value>
   </data>
@@ -137,6 +140,15 @@
   </data>
   <data name="Address" xml:space="preserve">
     <value>Address</value>
+  </data>
+  <data name="BioJovana" xml:space="preserve">
+    <value>Jovana is a student at the Faculty of Technical Sciences in Novi Sad, currently in her third year. She graduated from the "Jovan Jovanović Zmaj" high school in Novi Sad.</value>
+  </data>
+  <data name="BioTeodora" xml:space="preserve">
+    <value>Teodora is a student at the Faculty of Technical Sciences in Novi Sad, currently in her third year. She graduated from the "Isidora Sekulić" high school in Novi Sad.</value>
+  </data>
+  <data name="BioText" xml:space="preserve">
+    <value>Click on the author's image to view the biography.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -341,6 +353,9 @@
   </data>
   <data name="Title" xml:space="preserve">
     <value>Professor's Title</value>
+  </data>
+  <data name="VersionApp" xml:space="preserve">
+    <value>Application version: {0}</value>
   </data>
   <data name="Years of Experience" xml:space="preserve">
     <value>Years of Experience</value>
