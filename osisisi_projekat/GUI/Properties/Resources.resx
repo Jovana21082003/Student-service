@@ -330,6 +330,9 @@
   <data name="Professors in Department" xml:space="preserve">
     <value>Profesori na katedri</value>
   </data>
+  <data name="ProfessorStudent" xml:space="preserve">
+    <value>Studenti profesora</value>
+  </data>
   <data name="r1" xml:space="preserve">
     <value>Da li želite da zamenite trenutnog šefa katedre?</value>
   </data>

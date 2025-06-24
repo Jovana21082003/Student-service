@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="Studenti profesora" Height="400" Width="600">
+        Title="{ns:Loc ProfessorStudent}" Height="400" Width="600">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -16,9 +17,9 @@
 
         <DataGrid x:Name="studentiGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
-                <DataGridTextColumn Header="Broj indeksa" Binding="{Binding IndeksString}"/>
+                <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Ime}"/>
+                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}"/>
+                <DataGridTextColumn Header="{ns:Loc Index}" Binding="{Binding IndeksString}"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

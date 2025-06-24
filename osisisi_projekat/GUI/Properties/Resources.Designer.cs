@@ -700,6 +700,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Studenti profesora.
+        /// </summary>
+        public static string ProfessorStudent {
+            get {
+                return ResourceManager.GetString("ProfessorStudent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Da li želite da zamenite trenutnog šefa katedre?.
         /// </summary>
         public static string r1 {
