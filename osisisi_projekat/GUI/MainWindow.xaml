@@ -10,7 +10,7 @@
        Title="{ns:Loc Student service}"
        WindowStartupLocation="Manual"
        KeyDown="Akcelerator"
-       
+        Loaded="Window_Loaded"
         >
 
     <DockPanel>
@@ -22,7 +22,7 @@
 
             <TextBlock Text="{ns:Loc Student service}"/>
 
-
+            <TextBlock x:Name="ActiveTabTextBlock" Margin="0,0,10,0"/>
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock x:Name="TimeTextBlock" />
             </StatusBarItem>

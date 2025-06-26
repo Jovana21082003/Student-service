@@ -90,8 +90,6 @@ namespace GUI
 
 
 
-
-
             // Dobavljanje dimenzija ekrana
             var screenWidth = SystemParameters.PrimaryScreenWidth;
             var screenHeight = SystemParameters.PrimaryScreenHeight;
@@ -137,6 +135,7 @@ namespace GUI
         }
 
 
+    
         private void Timer_Tick(object sender, EventArgs e)
         {
             TimeTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy. HH:mm:ss");
@@ -304,11 +303,28 @@ namespace GUI
                 isPredmetClicked = false;
                
             }
-            
+
+
+
+            if (MainTabControl.SelectedItem is TabItem selectedTab)
+            {
+                ActiveTabTextBlock.Text = "- " + selectedTab.Header.ToString();
+            }
+
+
 
         }
 
-            private void DeleteIcon_Click(object sender, RoutedEventArgs e) { 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Inicijalno postavljanje imena taba
+            if (MainTabControl.SelectedItem is TabItem selectedTab)
+            {
+                ActiveTabTextBlock.Text = "- " + selectedTab.Header.ToString();
+            }
+        }
+
+        private void DeleteIcon_Click(object sender, RoutedEventArgs e) { 
             
             isDeleteIconClicked = true;
             DeletePredmet();
