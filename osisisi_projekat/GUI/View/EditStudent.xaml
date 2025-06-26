@@ -348,10 +348,10 @@
                                 </Style>
                             </DataGrid.Resources>
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Predmet" Binding="{Binding NazivPredmeta}" Width="2*" />
-                                <DataGridTextColumn Header="Ocena" Binding="{Binding Ocena}" Width="150" />
-                                <DataGridTextColumn Header="Datum" Binding="{Binding DatumIspita, StringFormat=d}" Width="150" />
-                                <DataGridTextColumn Header="ESPB" Binding="{Binding ESPB}" Width="150"/>
+                                <DataGridTextColumn Header="{ns:Loc Course Name}" Binding="{Binding NazivPredmeta}" Width="2*" />
+                                <DataGridTextColumn Header="{ns:Loc G}" Binding="{Binding Ocena}" Width="150" />
+                                <DataGridTextColumn Header="{ns:Loc Date}" Binding="{Binding DatumIspita, StringFormat=d}" Width="150" />
+                                <DataGridTextColumn Header="{ns:Loc Number of ECTS Credits}" Binding="{Binding ESPB}" Width="150"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Border>

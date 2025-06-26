@@ -189,6 +189,9 @@
   <data name="Courses in Department" xml:space="preserve">
     <value>Courses in Department</value>
   </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
   <data name="Date of Birth" xml:space="preserve">
     <value>Date of Birth</value>
   </data>

@@ -189,6 +189,9 @@
   <data name="Courses in Department" xml:space="preserve">
     <value>Predmeti na katedri</value>
   </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
   <data name="Date of Birth" xml:space="preserve">
     <value>Datum rođenja</value>
   </data>
