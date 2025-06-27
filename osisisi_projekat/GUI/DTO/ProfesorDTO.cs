@@ -280,11 +280,10 @@ namespace GUI.DTO
 
         public void SetKatedraName(string Name)
         {
-            var names = Name.Split(' ');
-            if (names.Length == 1)
+            var trimmedName = Name.Trim();
+            if (!string.IsNullOrEmpty(trimmedName))
             {
-                _katedra.NazivKatedre = names[0];
-                
+                _katedra.NazivKatedre = trimmedName;
                 OnPropertyChanged("KatedraName");
             }
         }

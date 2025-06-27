@@ -19,6 +19,6 @@
 18|E5|Servisno orijentisane arhitekture|LETNJI|6|DRUGA|7
 19|E62|Sistemi bazirani na znanju|LETNJI|8|TRECA|4
 20||Matematika|LETNJI|-1|PRVA|0
-21||oisisi|LETNJI|-1|PRVA|0
+21||oisisi|LETNJI|0|PRVA|0
 22||Matematika|LETNJI|-1|PRVA|0
 23||oisisi|LETNJI|-1|PRVA|0

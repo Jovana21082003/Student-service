@@ -110,6 +110,7 @@ namespace GUI.View
                 PomocniPredmet = new PredmetDTO();
                 CopyProperties(SelectedPredmet,PomocniPredmet);
                 Update();
+                this.Close();
             }
            
         }

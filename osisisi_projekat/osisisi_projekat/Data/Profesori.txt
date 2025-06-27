@@ -1,4 +1,4 @@
-0|Dragoslava|Popovic|01.04.1984. 00:00:00|+38168734572|dragoslava.raspopovic@uns.ac.rs|20|276681361|docent|8|0
+0|Dragoslava|Popovic|01.04.1984. 00:00:00|+38168734572|dragoslava.raspopovic@uns.ac.rs|20|276681361|docent|8|1
 1|Stojko|Prvanović|14.02.1984. 00:00:00|+38164533567|stojko.prvanovic@uns.ac.rs|21|403390402|redovni profesor|29|1
 2|Budimir|Talović|13.11.1993. 00:00:00|+38163433336|budimir.talovic@uns.ac.rs|22|176283015|redovni profesor|25|2
 3|Dobrica|Batrović|31.05.1977. 00:00:00|+38163651140|dobrica.batrovic@uns.ac.rs|23|396069431|docent|26|3
@@ -7,7 +7,7 @@
 6|Bogdanka|Ložnjaković|26.11.1971. 00:00:00|+38163904215|bogdanka.loznjakovic@uns.ac.rs|26|306180424|vanredni profesor|14|2
 7|Veljko|Miočinović|24.06.1970. 00:00:00|+38169997020|veljko.miocinovic@uns.ac.rs|27|125955509|vanredni profesor|8|1
 8|Igor|Krečković|17.05.1986. 00:00:00|+3816101030|igor.kreckovic@uns.ac.rs|28|973133377|redovni profesor|5|2
-9|Steva|Iljanović|15.07.1973. 00:00:00|+38164163699|steva.iljanovic@uns.ac.rs|29|914012289|vanredni profesor|9|1
+9|Steva|Iljanović|15.07.1973. 00:00:00|+38164163699|steva.iljanovic@uns.ac.rs|29|914012289|vanredni profesor|9|0
 10|Jevrosima|Toskić|17.10.1971. 00:00:00|+38165326720|jevrosima.toskic@uns.ac.rs|30|800155523|redovni profesor|11|2
 11|Aćim|Čaluković|25.02.1991. 00:00:00|+38165602843|acim.calukovic@uns.ac.rs|31|884798807|docent|5|1
 12|Gaga|Dabarčić|14.12.1965. 00:00:00|+38163466502|gaga.dabarcic@uns.ac.rs|32|263457325|vanredni profesor|11|2

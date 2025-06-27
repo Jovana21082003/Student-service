@@ -417,7 +417,7 @@ namespace GUI.DTO
 
 
         private Regex _indeksSmerRegex = new Regex("[A-Za-z]{2}"); //ispraviti da budu 2 slova
-        private Regex _indeksBrojRegex = new Regex("[0-9]{2,3}"); 
+        private Regex _indeksBrojRegex = new Regex("[0-9]{1,3}"); 
         private Regex _indeksGodinaRegex = new Regex("([0-9]{4})$"); 
 
 
