@@ -25,7 +25,7 @@ namespace GUI.View
     {
         private readonly StudentPredmetController _controller;
         private readonly PredmetController _predmetController;
-        private List<StudentDTO> _sviStudenti; // DTO lista
+        
 
         public ProfesorStudentWindow(ProfesorDTO profesor)
         {

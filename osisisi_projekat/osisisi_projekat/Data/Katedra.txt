@@ -1,5 +1,3 @@
-0|R1231|RTRK|1
-1|A123|Automatika|4
-2|a121|ACS|-1
-3|121212|IT|3
-4|sss|sss|-1
+0|k1|Katedra za informatiku|-1
+1|k2|Katedra|0
+2|1221|RTRKK|2
