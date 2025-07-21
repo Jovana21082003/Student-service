@@ -218,6 +218,8 @@ namespace GUI
             filteredProfesori = Profesori.ToList(); //zbog paginacije
             UpdateProfesorDataGrid();
 
+
+
         }
 
         private void MenuItem_Click_Serbian(object sender, RoutedEventArgs e)
@@ -594,8 +596,8 @@ namespace GUI
 
             }
         }
-        private void EditStudent() {
-
+        private void EditStudent()
+        {
             if (isEditIconClicked && SelectedStudent != null)
             {
                 int broj = SelectedStudent.Id;
@@ -621,12 +623,33 @@ namespace GUI
                 editStudent.WindowStartupLocation = WindowStartupLocation.Manual;
                 editStudent.Left = this.Left + (this.Width - editStudent.Width) / 2;
                 editStudent.Top = this.Top + (this.Height - editStudent.Height) / 2;
-                editStudent.Show();
-                Update();
-                isEditIconClicked = false;
 
+                bool? result = editStudent.ShowDialog();
+
+                if (result == true) // ako je korisnik sačuvao izmene
+                {
+                    // Ponovo učitaj studenta iz baze (da bude sve ažurno)
+                    Student updatedStudent = studentsController._studenti.GetStudentById(broj);
+
+                    // Izračunaj novi prosek
+                    List<OcenaNaIspitu> sveOcene = ocenaController.SviPolozeniStudent(updatedStudent);
+                    double noviProsek = sveOcene.Any() ? sveOcene.Average(o => o.Ocena) : 0;
+
+                    // Nađi DTO u ObservableCollection
+                    var studentDTO = Studenti.FirstOrDefault(st => st.Id == broj);
+                    if (studentDTO != null)
+                    {
+                        // Postavi novi prosek, ovo treba da podigne PropertyChanged i osveži UI
+                        studentDTO.Prosek = noviProsek;
+
+                        // Po potrebi možeš osvežiti i ostale podatke iz updatedStudent ako želiš
+                    }
+                }
+
+                isEditIconClicked = false;
             }
         }
+
 
         private void EditProfesor()
         {

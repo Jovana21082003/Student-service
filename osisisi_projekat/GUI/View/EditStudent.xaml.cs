@@ -72,18 +72,17 @@ namespace GUI.View
             this.studentsController = studentsController;
             this._ocenaController = new OcenaController();
             this._predmetController = new PredmetController();
-            this.Student = new StudentDTO(); 
-            CopyProperties(studentDTO, this.Student);
-            studentsDTO = studentDTO;
+
+            
+            this.studentsDTO = studentDTO;
+            this.Student = studentsDTO;
+
             DataContext = this;
 
             LoadPolozeniPredmeti();
             LoadNepolozeniPredmeti();
-
-
-          //  InitializeComponent();
-
         }
+
 
         private void LoadNepolozeniPredmeti()
         {
@@ -148,7 +147,19 @@ namespace GUI.View
             UpdatePolozeniStatistika();
             OnPropertyChanged(nameof(PolozeniPredmeti));
 
+            SyncProsekToParent();
+
         }
+
+
+        private void SyncProsekToParent()
+        {
+            double prosek = PolozeniPredmeti.Any() ? PolozeniPredmeti.Average(o => o.Ocena) : 0;
+            studentsDTO.Prosek = prosek;   
+                                           
+        }
+
+
         private void UpdatePolozeniStatistika()                // *** NEW helper
         {
             if (PolozeniPredmeti.Count > 0)
@@ -259,6 +270,10 @@ namespace GUI.View
                 adressController.Update(a);
                 Indeks i = new Indeks(s.IndeksId, Student.Smer, Student.BrojUpisa, Student.GodUpisa);
                 indeksController.Update(i);
+
+
+                this.DialogResult = true;
+
                 Close();
             }
             else
@@ -272,6 +287,8 @@ namespace GUI.View
 
                 System.Windows.MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+
+
         }
 
 

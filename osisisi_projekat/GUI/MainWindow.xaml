@@ -488,7 +488,7 @@ BorderThickness="0.7">
                                 </DataTemplate>
                             </DataGridTextColumn.HeaderTemplate>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Prosek " Binding="{Binding Prosek}">
+                            <DataGridTextColumn Header="Prosek " Binding="{Binding Prosek, UpdateSourceTrigger=PropertyChanged}">
                             <DataGridTextColumn.HeaderTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
