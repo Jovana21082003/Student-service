@@ -893,7 +893,62 @@ namespace GUI
         //AKCELERATORI
 
         private void Akcelerator(object sender, KeyEventArgs e)
+
         {
+
+            if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                switch (e.Key)
+                {
+                    case Key.D1:
+                    case Key.NumPad1:
+                        OpenStudentiTab_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D2:
+                    case Key.NumPad2:
+                        OpenPredmetiTab_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D3:
+                    case Key.NumPad3:
+                        OpenProfesoriTab_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D4:
+                    case Key.NumPad4:
+                        OpenKatedreTab_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D5:
+                    case Key.NumPad5:
+                        OpenStudentProfesori_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D6:
+                    case Key.NumPad6:
+                        OpenStudentUslovPredmet_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+
+                    case Key.D7:
+                    case Key.NumPad7:
+                        OpenProfesorStudent_Click(this, new RoutedEventArgs());
+                        e.Handled = true;
+                        return;
+                }
+            }
+
+
+
+
+
+
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N && isPredmetClicked)
             {
                 AddPredmet addPredmet = new AddPredmet(subjectsController);
@@ -994,81 +1049,7 @@ namespace GUI
                 this.Close();
 
             }
-            //BRISANJE
-            /*
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedPredmet != null)
-            {
-                CustomMessageBox dialog = new CustomMessageBox();
-                dialog.ShowDialog();
-
-                if (dialog.IsConfirmed)
-                {
-                    subjectsController.Delete(SelectedPredmet.Id);
-                    MessageBox.Show("Predmet je uspešno obrisan.");
-                }
-                else
-                {
-                    MessageBox.Show("Brisanje je otkazano.");
-                }
-                Update();
-            }
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedProfesor != null)
-            {
-                CustomMessageBoxProf dialog = new CustomMessageBoxProf();
-                dialog.ShowDialog();
-
-                if (dialog.IsConfirmed)
-                {
-                    professorsController.Delete(SelectedProfesor.Id);
-                    MessageBox.Show("Profesor je uspešno obrisan.");
-                }
-                else
-                {
-                    MessageBox.Show("Brisanje je otkazano.");
-                }
-                Update();
-            }
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedStudent != null)
-            {
-                CustomMessageBoxStudent dialog = new CustomMessageBoxStudent();
-                dialog.ShowDialog();
-
-                if (dialog.IsConfirmed)
-                {
-                    studentsController.Delete(SelectedStudent.Id);
-                    MessageBox.Show("Student je uspešno obrisan.");
-                }
-                else
-                {
-                    MessageBox.Show("Brisanje je otkazano.");
-                }
-                Update();
-            }
-            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D && SelectedKatedra != null)
-            {
-                CustomMessageBoxKatedra dialog = new CustomMessageBoxKatedra();
-                dialog.ShowDialog();
-
-                if (dialog.IsConfirmed)
-                {
-                    katedraController.Delete(SelectedKatedra.Id);
-                    MessageBox.Show("Katedra je uspešno obrisana.");
-                }
-                else
-                {
-                    MessageBox.Show("Brisanje je otkazano.");
-                }
-                Update();
-            }
-            else if (e.Key == Key.F1)
-            {
-                AboutWindow about = new AboutWindow();
-                about.ShowDialog();
-
-                e.Handled = true;  
-            }
-        }
-        */
+           
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D)
             {
                 string currentLanguage = (System.Windows.Application.Current as App)?.CurrentLanguage() ?? "sr-RS";

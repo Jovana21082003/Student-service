@@ -53,13 +53,13 @@
                     <MenuItem.Icon>
                         <Image Source="/Ikone/open-folder.ico" Width="16" Height="18"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="{ns:Loc Students}" Click="OpenStudentiTab_Click" />
-                    <MenuItem Header="{ns:Loc Subjects}" Click="OpenPredmetiTab_Click" />
-                    <MenuItem Header="{ns:Loc Professors}" Click="OpenProfesoriTab_Click" />
-                    <MenuItem Header="{ns:Loc Departments}" Click="OpenKatedreTab_Click" />
-                    <MenuItem Header="{ns:Loc Student-Professors}" Click="OpenStudentProfesori_Click"/>
-                    <MenuItem Header="{ns:Loc Student-Course Condition}" Click="OpenStudentUslovPredmet_Click"/>
-                    <MenuItem Header="{ns:Loc  Professor-Students}" Click="OpenProfesorStudent_Click"/>
+                    <MenuItem Header="{ns:Loc Students}" Click="OpenStudentiTab_Click" InputGestureText="Ctrl+1" />
+                    <MenuItem Header="{ns:Loc Subjects}" Click="OpenPredmetiTab_Click" InputGestureText="Ctrl+2" />
+                    <MenuItem Header="{ns:Loc Professors}" Click="OpenProfesoriTab_Click" InputGestureText="Ctrl+3" />
+                    <MenuItem Header="{ns:Loc Departments}" Click="OpenKatedreTab_Click" InputGestureText="Ctrl+4" />
+                    <MenuItem Header="{ns:Loc Student-Professors}" Click="OpenStudentProfesori_Click" InputGestureText="Ctrl+5" />
+                    <MenuItem Header="{ns:Loc Student-Course Condition}" Click="OpenStudentUslovPredmet_Click" InputGestureText="Ctrl+6" />
+                    <MenuItem Header="{ns:Loc Professor-Students}" Click="OpenProfesorStudent_Click" InputGestureText="Ctrl+7" />
                 </MenuItem>
                 <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + C">
                     <MenuItem.Icon>
