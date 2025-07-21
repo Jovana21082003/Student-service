@@ -1565,6 +1565,8 @@ namespace GUI
                     filteredStudenti = Studenti.OrderByDescending(s => s.Ime).ToList();
                 }
                 imeOpadajuce = false;
+
+                
             }
 
 
@@ -1758,6 +1760,7 @@ namespace GUI
         private void DataGrid_Sorting(object sender, DataGridSortingEventArgs e)
         { 
             e.Handled = true;
+            
             SortBy();   
 
         }
@@ -1825,13 +1828,17 @@ namespace GUI
                 UpdatePredmetDataGrid();
             }
 
-            //dodati slicno za studenta
+           
             if (isStudentClicked)
             {
                 if (string.IsNullOrWhiteSpace(searchText))
                 {
 
                     filteredStudenti = Studenti.ToList();
+                    currentPageStudent = 1;      
+                    isStudentClicked = false;    
+                    UpdateStudentDataGrid();
+
                 }
                 else
                 {
@@ -1864,6 +1871,8 @@ namespace GUI
                     currentPageStudent = 1;
                     isStudentClicked = false;
                     UpdateStudentDataGrid();
+
+                    StudentiDataGrid.SelectedItem = null;
                 }
 
             }
