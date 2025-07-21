@@ -1,92 +1,71 @@
-﻿using GUI.DTO;
-using osisisi_projekat.Controller;
-using osisisi_projekat.DAO;
-using osisisi_projekat.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using GUI.DTO;
+using osisisi_projekat.Controller;
+using osisisi_projekat.Model;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for ProfesorStudentWindow.xaml
-    /// </summary>
     public partial class ProfesorStudentWindow : Window
     {
-        private readonly StudentPredmetController _controller;
+        private readonly StudentPredmetController _studentPredmetController;
         private readonly PredmetController _predmetController;
-        
+        private readonly IndeksController _indeksController;
+
+        private List<StudentDTO> _filtriraniStudenti;
+        private List<StudentDTO> _sviStudentiDto;
 
         public ProfesorStudentWindow(ProfesorDTO profesor)
         {
             InitializeComponent();
 
-           
-                _predmetController = new PredmetController();
-                _controller = new StudentPredmetController();
+            _predmetController = new PredmetController();
+            _studentPredmetController = new StudentPredmetController();
+            _indeksController = new IndeksController();
 
-                List<Predmet> sviPredmeti = _predmetController.GetPredaje(profesor.ToProfesor());
-                List<Student> _sviStudenti = _controller.GetSviStudenti(sviPredmeti);   
-
-          
-                studentiGrid.ItemsSource = _sviStudenti;
-            DataContext = this;
+            UcitajStudente(profesor);
         }
-        /*
-        private StudentDTO MapirajStudentUDTO(Student s)
-        {
-            try
-            {
-                var indeks = s.getIndeks();
 
-                return new StudentDTO
-                {
-                    Id = s.Id,
-                    Ime = s.Ime,
-                    Prezime = s.Prezime,
-                    TrenutnaGod = s.TrenutnaGod,
-                    Smer = indeks?.Smer,
-                    BrojUpisa = indeks?.BrojUpisa,
-                    GodUpisa = indeks?.GodUpisa,
-                    IndeksString = indeks != null ? $"{indeks.Smer} {indeks.BrojUpisa}/{indeks.GodUpisa}" : ""
-                };
-            }
-            catch (Exception ex)
+        private void UcitajStudente(ProfesorDTO profesor)
+        {
+            List<Predmet> sviPredmeti = _predmetController.GetPredaje(profesor.ToProfesor());
+
+            List<Student> studenti = _studentPredmetController.GetSviStudentiSaDuplikatima(sviPredmeti);
+
+            _sviStudentiDto = new List<StudentDTO>();
+
+            foreach (var s in studenti)
             {
-                MessageBox.Show("Greška u mapiranju studenta: " + ex.Message);
-                return new StudentDTO
-                {
-                    Id = s.Id,
-                    Ime = s.Ime,
-                    Prezime = s.Prezime,
-                    IndeksString = "N/A"
-                };
+                var indeks = _indeksController._indeksi.GetIndeksById(s.IndeksId);
+                s.setIndeks(indeks);
+
+                _sviStudentiDto.Add(new StudentDTO(s));
             }
+
+            studentiGrid.ItemsSource = _sviStudentiDto;
         }
 
         private void searchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string tekst = searchBox.Text.ToLower();
+            string query = searchBox.Text.ToLower();
 
-            var filtrirano = _sviStudenti
-                .Where(s => s.Ime.ToLower().Contains(tekst)
-                         || s.Prezime.ToLower().Contains(tekst)
-                         || s.IndeksString.ToLower().Contains(tekst))
-                .ToList();
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                studentiGrid.ItemsSource = _sviStudentiDto;
+            }
+            else
+            {
+                _filtriraniStudenti = _sviStudentiDto
+                    .Where(s => s.Ime.ToLower().Contains(query)
+                             || s.Prezime.ToLower().Contains(query)
+                             || s.IndeksString.ToLower().Contains(query))
+                    .ToList();
 
-            studentiGrid.ItemsSource = filtrirano;
+                studentiGrid.ItemsSource = _filtriraniStudenti;
+            }
         }
-
-        */
     }
 }

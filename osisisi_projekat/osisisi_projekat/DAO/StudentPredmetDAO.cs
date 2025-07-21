@@ -15,10 +15,10 @@ namespace osisisi_projekat.DAO
         private readonly List<StudentPredmet> _nepolozeni;
         private readonly Storage<StudentPredmet> _storage;
 
-        private readonly PredmetDAO _predmetDAO;
+        public readonly PredmetDAO _predmetDAO;
         private readonly ProfesorDAO _profesorDAO;
-        private readonly StudentDao _studentDao;
-        private readonly OcenaDAO _ocenaDAO;
+        public readonly StudentDao _studentDao;
+        public readonly OcenaDAO _ocenaDAO;
 
         public Subject _subject;
 
@@ -306,9 +306,48 @@ namespace osisisi_projekat.DAO
         }
 
         //funkcija za dobavljanje sve predmete koje prof predaje 
-        
-    
-    
+
+        public List<Predmet> dobaviPolozenePredmete(Student s)
+        {
+            List<Predmet> sviPolozeni = new List<Predmet>();
+
+            foreach (OcenaNaIspitu odnos in _ocenaDAO.GetAllOcene())
+            {
+                if (odnos.StudentId == s.Id)
+                {
+                    Predmet p = _predmetDAO.GetPredmetById(odnos.PredmetId);
+                    if (p != null)
+                    {
+                        sviPolozeni.Add(p);
+                    }
+                }
+            }
+
+            return sviPolozeni;
+        }
+
+        //test
+        public List<Student> GetSviStudentiSaDuplikatima(List<Predmet> predmeti)
+        {
+            List<Student> studentiSaDuplikatima = new List<Student>();
+
+            foreach (var predmet in predmeti)
+            {
+                foreach (var odnos in _nepolozeni)
+                {
+                    if (odnos.PredmetId == predmet.Id)
+                    {
+                        Student s = _studentDao.GetStudentById(odnos.StudentId);
+                        if (s != null)
+                        {
+                            studentiSaDuplikatima.Add(s);
+                        }
+                    }
+                }
+            }
+
+            return studentiSaDuplikatima;
+        }
 
     }
 }

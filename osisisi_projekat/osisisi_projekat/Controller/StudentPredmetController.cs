@@ -13,10 +13,13 @@ namespace osisisi_projekat.Controller
     public class StudentPredmetController
     {
         private readonly StudentPredmetDAO _studentpredmet;
+        private readonly OcenaDAO _ocenaDAO;
 
         public StudentPredmetController()
         {
             _studentpredmet = new StudentPredmetDAO();
+            _ocenaDAO = new OcenaDAO();
+     
             _studentpredmet._subject = new Subject();
         }
 
@@ -79,9 +82,17 @@ namespace osisisi_projekat.Controller
            _studentpredmet._subject.NotifyObservers();
         }
 
-        //za profStudent
+        //test
+
        
-    
+
+
+        public List<Student> GetSviStudentiSaDuplikatima(List<Predmet> predmeti)
+        {
+            return _studentpredmet.GetSviStudentiSaDuplikatima(predmeti);
+        }
+
+        //
         public void Subscribe(IObserver observer)
         {
             _studentpredmet._subject.Subscribe(observer);
