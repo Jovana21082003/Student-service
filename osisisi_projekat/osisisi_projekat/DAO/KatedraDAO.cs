@@ -65,8 +65,8 @@ namespace osisisi_projekat.DAO
             oldKatedra.ProfesorId = k.ProfesorId;
             oldKatedra.setNastavnik(k.getNastavnik());
             oldKatedra.setSpisakProfesora(k.getSpisakProfesora());
-            KatedraSubject.NotifyObservers();
             _storage.Save(_katedre);
+            KatedraSubject.NotifyObservers();
             return oldKatedra;
         }
 

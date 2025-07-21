@@ -22,10 +22,6 @@ namespace GUI.View
     public partial class AboutWindow : Window
     {
 
-
-
-        private string currentBioKey = "BioText";
-
         public AboutWindow()
         {
             InitializeComponent();
@@ -39,7 +35,6 @@ namespace GUI.View
             VersionText.Text = string.Format(localizedTemplate, version);
 
             BioText.Text = TranslationSource.Instance["BioText"];
-            currentBioKey = "BioText";
 
 
         }
@@ -51,7 +46,6 @@ namespace GUI.View
         {
 
             BioText.Text = TranslationSource.Instance["BioTeodora"];
-            currentBioKey = "BioTeodora";
 
         }
 
@@ -60,7 +54,6 @@ namespace GUI.View
         {
 
             BioText.Text = TranslationSource.Instance["BioJovana"];
-            currentBioKey = "BioJovana";
 
         }
 

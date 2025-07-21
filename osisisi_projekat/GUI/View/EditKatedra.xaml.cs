@@ -50,8 +50,6 @@ namespace GUI.View
             }
             else s = string.Empty;
 
-            System.Diagnostics.Debug.WriteLine("s = " + s);
-
             this.Katedra.SetFullName(s);
             
             catedraDTO = katedraDTO;
@@ -59,22 +57,8 @@ namespace GUI.View
            
 
         }
-        /*
-        private void Potvrdi_Click(object sender, RoutedEventArgs e)
-        {
-            if (Katedra.IsValid)
-            {
-               
-                katedreController.Update(Katedra.ToKatedra());
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Katedra ne moze biti azurirana. Nisu validna sva polja.");
-            }
 
-        }*/
-        
+ 
 
 
 
@@ -99,6 +83,7 @@ namespace GUI.View
                 MessageBox.Show(errorMessage, errorTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+        
 
 
         private void Odustani_Click(object sender, RoutedEventArgs e)

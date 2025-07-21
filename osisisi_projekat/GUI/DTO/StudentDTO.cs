@@ -406,18 +406,18 @@ namespace GUI.DTO
         }
 
         public string Error => null;
-        private Regex _imeStudentaRegex = new Regex("[A-Za-z]+");
-        private Regex _prezimeStudentaRegex = new Regex("[A-Za-z0-9-]+");
+        private Regex _imeStudentaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _prezimeStudentaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
 
-        private Regex _adresaUlicaRegex = new Regex("[A-Za-z]+");
-        private Regex _adresaBrojRegex = new Regex("[0-9]+[A-Za-z]*");
-        private Regex _adresaGradRegex = new Regex("[A-Za-z]+");
-        private Regex _adresaDrzavaRegex = new Regex("[A-Za-z]+");
+        private Regex _adresaUlicaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _adresaBrojRegex = new Regex("[0-9]+[A-Za-zčćšđžČĆŠĐŽ]*");
+        private Regex _adresaGradRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _adresaDrzavaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
 
 
 
         private Regex _indeksSmerRegex = new Regex("[A-Za-z]{2}"); //ispraviti da budu 2 slova
-        private Regex _indeksBrojRegex = new Regex("[0-9]{2,3}"); 
+        private Regex _indeksBrojRegex = new Regex("[0-9]{1,3}"); 
         private Regex _indeksGodinaRegex = new Regex("([0-9]{4})$"); 
 
 
@@ -505,7 +505,7 @@ namespace GUI.DTO
                             ? "Please enter the country."
                             : "Unesite državu.";
 
-                    Match match = _adresaGradRegex.Match(Drzava);
+                    Match match = _adresaDrzavaRegex.Match(Drzava);
                     if (!match.Success)
                         return currentLanguage == "en-US"
                             ? "Invalid format. Please try again."

@@ -1858,7 +1858,7 @@ namespace GUI
         private int currentPageProfesor = 1;
         private int currentPagePredmet = 1;
         private int currentPageKatedra = 1;
-        private const int itemsPerPage = 2; // Broj stavki po stranici
+        private const int itemsPerPage = 10; // Broj stavki po stranici
         private void NextPage_Click(object sender, RoutedEventArgs e)
         {
             int totalPages = (int)Math.Ceiling((double)filteredProfesori.Count / itemsPerPage);

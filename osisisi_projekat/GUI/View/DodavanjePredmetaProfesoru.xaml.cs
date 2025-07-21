@@ -32,7 +32,7 @@ namespace GUI.View
         private readonly ProfesorController _profesorController;
         private readonly PredmetController _predmetController;
 
-        public event Action<List<PredmetDTO>> PredmetiDodati;
+        
 
         public DodajPredmetProfesoru(int profesorId) {
             InitializeComponent();

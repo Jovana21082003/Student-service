@@ -280,11 +280,10 @@ namespace GUI.DTO
 
         public void SetKatedraName(string Name)
         {
-            var names = Name.Split(' ');
-            if (names.Length == 1)
+            var trimmedName = Name.Trim();
+            if (!string.IsNullOrEmpty(trimmedName))
             {
-                _katedra.NazivKatedre = names[0];
-                
+                _katedra.NazivKatedre = trimmedName;
                 OnPropertyChanged("KatedraName");
             }
         }
@@ -339,12 +338,12 @@ namespace GUI.DTO
             }
         }
         public string Error => null;
-        private Regex _imeProfesoraRegex = new Regex("[A-Za-z]+");
-        private Regex _prezimeProfesoraRegex = new Regex("[A-Za-z0-9-]+");
-        private Regex _adresaUlicaRegex = new Regex("[A-Za-z]+");
+        private Regex _imeProfesoraRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _prezimeProfesoraRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _adresaUlicaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
         private Regex _adresaBrojRegex = new Regex("[0-9]+[A-Za-z]*");
-        private Regex _adresaGradRegex = new Regex("[A-Za-z]+");
-        private Regex _adresaDrzavaRegex = new Regex("[A-Za-z]+");
+        private Regex _adresaGradRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
+        private Regex _adresaDrzavaRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ]+");
        
 
         private Regex _emailProfesoraRegex = new Regex(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$");

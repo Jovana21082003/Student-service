@@ -136,8 +136,8 @@ namespace GUI.DTO
             setSpisakProfesora(k.getSpisakProfesora());
         }
         public string Error => null;
-        private Regex _NazivKatedreRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
-        private Regex _SifraKatedreRegex = new Regex("[A-Za-z0-9]+[A-Za-z0-9]*");
+        private Regex _NazivKatedreRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ0-9]+[A-Za-zčćšđžČĆŠĐŽ0-9]*");
+        private Regex _SifraKatedreRegex = new Regex("[A-Za-zčćšđžČĆŠĐŽ0-9]+[A-Za-zčćšđžČĆŠĐŽ0-9]*");
         
 
         public string this[string columnName]

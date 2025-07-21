@@ -1,5 +1,24 @@
-0|1221|SAU|LETNJI|5|DRUGA|7
-2|o12|OISISI|ZIMSKI|0|TRECA|6
-3|131|Baze podataka 1|LETNJI|5|TRECA|8
-5|mo333|Metode |ZIMSKI|0|TRECA|8
-6|13111|Engleski|LETNJI|0|PRVA|3
+0|E43|Tehnologije i alati u mašinskom učenju|LETNJI|6|CETVRTA|8
+1|E79|Napredni algoritmi i strukture podataka|ZIMSKI|8|CETVRTA|6
+2|E76|Testiranje softvera|LETNJI|0|PRVA|9
+3|E94|Specifikacija i modeliranje softvera|LETNJI|8|TRECA|4
+4|E12|Uvod u informacione tehnologije u geomatici|LETNJI|0|TRECA|8
+5|E23|Tehnologije i sistemi eUprave|ZIMSKI|1|PRVA|4
+6|E60|Klijentske web tehnologije|ZIMSKI|8|TRECA|5
+7|E75|Internet mreže|LETNJI|6|PRVA|7
+8|E67|XML i veb servisi|LETNJI|1|DRUGA|10
+9|E51|Metodologije razvoja softvera|ZIMSKI|9|TRECA|4
+10|E74|Uvod u informacione tehnologije u geomatici|ZIMSKI|3|TRECA|8
+11|E17|Poslovna informatika|LETNJI|4|TRECA|10
+12|E8|Mašinsko učenje|ZIMSKI|8|TRECA|10
+13|E19|Soft kompjuting|LETNJI|2|PRVA|10
+14|E24|Specifikacija i modeliranje softvera|ZIMSKI|9|DRUGA|6
+15|E38|Informaciona bezbednost|ZIMSKI|4|TRECA|7
+16|E9|Serverske web tehnologije|ZIMSKI|3|CETVRTA|4
+17|E37|Objektno orijentisano programiranje 1|ZIMSKI|8|DRUGA|7
+18|E5|Servisno orijentisane arhitekture|LETNJI|6|DRUGA|7
+19|E62|Sistemi bazirani na znanju|LETNJI|8|TRECA|4
+20||Matematika|LETNJI|-1|PRVA|0
+21||oisisi|LETNJI|0|PRVA|0
+22||Matematika|LETNJI|-1|PRVA|0
+23||oisisi|LETNJI|-1|PRVA|0
