@@ -324,18 +324,23 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <!-- Dugmad (ako ih dodaš kasnije) -->
+                      
                         <RowDefinition Height="*"/>
-                        <!-- DataGrid -->
+                       
                         <RowDefinition Height="Auto"/>
-                        <!-- Prosek, ESPB i dugme -->
+                        
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="1" Background="White" CornerRadius="8" BorderBrush="#ddd" BorderThickness="1" Padding="10" Margin="10,0">
-                        <DataGrid x:Name="PolozeniGrid" AutoGenerateColumns="False" IsReadOnly="True"
-                      RowHeight="35" ColumnHeaderHeight="40" HeadersVisibility="Column"
-                      SelectionMode="Single" GridLinesVisibility="None"
+                        <DataGrid x:Name="PolozeniGrid" AutoGenerateColumns="False" IsReadOnly="True" 
+                       
+                      RowHeight="35" ColumnHeaderHeight="40" HeadersVisibility="Column"  
+                          SelectionMode="Single" SelectionUnit="FullRow"
+                         ItemsSource="{Binding PolozeniPredmeti, UpdateSourceTrigger=PropertyChanged}"
+                      SelectedItem="{Binding SelectedOcena, Mode=TwoWay}"
+                       GridLinesVisibility="None"
                       Background="White" BorderThickness="0" 
+                                
                       AlternatingRowBackground="#f9f9f9" >
                             <DataGrid.Resources>
                                 <Style TargetType="DataGridColumnHeader">
@@ -370,7 +375,7 @@
                             <TextBlock x:Name="ESPBText" FontSize="14" Margin="0,0,0,0" Foreground="#222"/>
                         </StackPanel>
 
-                        <Button x:Name="PonistiButton" Content="Poništi ocenu"
+                        <Button x:Name="PonistiButton" Content="Poništi ocenu" Click="PonistiButton_Click"
                     Width="140" Height="40" Grid.Column="1" Foreground="Black"
                     FontWeight="Bold" BorderThickness="0"
                     Cursor="Hand" Background="#FFFFBDBD" BorderBrush="#00000000" FontSize="14">

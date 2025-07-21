@@ -18,6 +18,7 @@ using System.Windows.Shapes;
 using System.Collections.ObjectModel;
 using osisisi_projekat.DAO;
 using System.ComponentModel;
+using System.Diagnostics;
 
 namespace GUI.View
 {
@@ -38,6 +39,20 @@ namespace GUI.View
         public ObservableCollection<OcenaDTO> PolozeniPredmeti { get; set; } = new ObservableCollection<OcenaDTO>();
         public PredmetDTO SelectedPredmet { get; set; }
 
+        private OcenaDTO _selectedOcena;
+        public OcenaDTO SelectedOcena
+        {
+            get => _selectedOcena;
+            set
+            {
+                if (_selectedOcena != value)
+                {
+                    _selectedOcena = value;
+                    OnPropertyChanged(nameof(SelectedOcena));
+                }
+            }
+        }
+
 
         public static IEnumerable<GodinaStudiranja> GodinaStudiranjaValues => Enum.GetValues(typeof(GodinaStudiranja)).Cast<GodinaStudiranja>();
         public static IEnumerable<Status> StatusValues => Enum.GetValues(typeof(Status)).Cast<Status>();
@@ -51,7 +66,7 @@ namespace GUI.View
 
         public EditStudent(StudentController studentsController, StudentDTO studentDTO, AdresaController adressController, IndeksController indeksController)
         {
-            InitializeComponent(); // Always call InitializeComponent first
+            InitializeComponent();
             this.adressController = adressController;
             this.indeksController = indeksController;
             this.studentsController = studentsController;
@@ -98,14 +113,16 @@ namespace GUI.View
 
         //   realizovatiii funkciju za prikaz 
 
-        private void LoadPolozeniPredmeti() 
-        
+        private void LoadPolozeniPredmeti()
         {
-
-            var student = new Student { Id = studentsDTO.Id };
+            
+            var student = studentsController.GetStudentById(studentsDTO.Id);
 
             var oceneStudenta = _ocenaController.SviPolozeniStudent(student);
-            var prikazOcena = new List<OcenaDTO>();
+
+            PolozeniPredmeti.Clear();
+
+            Debug.WriteLine($"[DEBUG] LoadPolozeniPredmeti: pronadjeno {oceneStudenta.Count} ocena");
 
             foreach (var ocena in oceneStudenta)
             {
@@ -114,7 +131,7 @@ namespace GUI.View
                     var predmet = _predmetController.GetPredmetById(ocena.PredmetId);
                     if (predmet != null)
                     {
-                        prikazOcena.Add(new OcenaDTO
+                        PolozeniPredmeti.Add(new OcenaDTO
                         {
                             Id = ocena.Id,
                             PredmetId = predmet.Id,
@@ -128,13 +145,16 @@ namespace GUI.View
                 }
             }
 
-            PolozeniGrid.ItemsSource = prikazOcena;
+            UpdatePolozeniStatistika();
+            OnPropertyChanged(nameof(PolozeniPredmeti));
 
-            if (prikazOcena.Count > 0)
+        }
+        private void UpdatePolozeniStatistika()                // *** NEW helper
+        {
+            if (PolozeniPredmeti.Count > 0)
             {
-                double prosek = prikazOcena.Average(o => o.Ocena);
-                int ukupnoESPB = prikazOcena.Sum(o => o.ESPB);
-
+                double prosek = PolozeniPredmeti.Average(o => o.Ocena);
+                int ukupnoESPB = PolozeniPredmeti.Sum(o => o.ESPB);
                 ProsekText.Text = prosek.ToString("0.00");
                 ESPBText.Text = ukupnoESPB.ToString();
             }
@@ -143,9 +163,68 @@ namespace GUI.View
                 ProsekText.Text = "-";
                 ESPBText.Text = "0";
             }
-
-
         }
+
+
+
+
+
+
+        private void PonistiButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedOcena == null)
+            {
+                MessageBox.Show("Molimo izaberite ocenu koju želite da poništite.");
+                return;
+            }
+
+            var rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da poništite ovu ocenu?",
+                "Potvrda", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (rezultat != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                var student = studentsController.GetStudentById(studentsDTO.Id);
+                var predmet = _predmetController.GetPredmetById(SelectedOcena.PredmetId);
+
+                if (student == null || predmet == null)
+                {
+                    MessageBox.Show("Greška pri pronalaženju podataka o studentu ili predmetu.");
+                    return;
+                }
+
+                _ocenaController.Undo(student, predmet);
+
+                LoadPolozeniPredmeti();     // *** refresh položeni
+                LoadNepolozeniPredmeti();   // *** predmet se vraća u nepoložene
+
+                MessageBox.Show("Ocena je uspešno poništena.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Došlo je do greške prilikom poništavanja ocene: " + ex.Message);
+            }
+        }
+
+
+        private bool _polozeniLoadedOnTab = false;              // *** NEW guard
+
+        private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // Samo kada user stvarno izabere TabPassed (i kad je prvi put) reloaduj
+            if (TabPassed != null && TabPassed.IsSelected)
+            {
+                if (!_polozeniLoadedOnTab)
+                {
+                    LoadPolozeniPredmeti();
+                    _polozeniLoadedOnTab = true;               // *** spreči spam reload
+                }
+            }
+        }
+
         /*
 
             private void Potvrdi_Click(object sender, RoutedEventArgs e)
@@ -301,17 +380,20 @@ namespace GUI.View
 
                 if (addWindow.IsSuccess)  
                 {
-                    
                     Predmeti.Remove(SelectedPredmet);
                     SelectedPredmet = null;
-                    
+
+                    _ocenaController = new OcenaController();  // Forsira ponovni load podataka iz baze
+                    LoadPolozeniPredmeti();
+                    _polozeniLoadedOnTab = true;
+
                 }
                 
                 isPolaganje = false;
             }
         }
 
-        private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+      /*  private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             // Ignorišemo promene koje se dešavaju dok se TabControl tek učitava
             if (TabPassed!=null && TabPassed.IsSelected)
@@ -321,11 +403,13 @@ namespace GUI.View
 
         }
 
+        */
+
         private void Polozeni_Click(object sender, RoutedEventArgs e) 
         
         {
 
-            LoadPolozeniPredmeti();
+          LoadPolozeniPredmeti();
 
 
         }
