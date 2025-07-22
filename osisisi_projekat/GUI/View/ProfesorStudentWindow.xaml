@@ -25,16 +25,16 @@
             <Setter Property="FontFamily" Value="Bahnschrift Light"/>
             <Setter Property="Padding" Value="5,2"/>
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="BorderBrush" Value="#FF724879"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="DeepPink"/>
+            <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
 
         <!-- Stil za TextBox za pretragu -->
         <Style TargetType="TextBox" x:Key="SearchTextBoxStyle">
             <Setter Property="Background" Value="#FFFFF3F3"/>
-            <Setter Property="BorderBrush" Value="#FF724879"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="DeepPink"/>
+            <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="FontFamily" Value="Bahnschrift Light"/>
             <Setter Property="Padding" Value="5"/>
             <Setter Property="Foreground" Value="Black"/>
@@ -43,12 +43,12 @@
         <!-- Stil za DataGrid -->
         <Style TargetType="DataGrid">
             <Setter Property="FontFamily" Value="Bahnschrift Light"/>
-            <Setter Property="AlternatingRowBackground" Value="#FFFFEBEB"/>
-            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#FFFFBDBD"/>
+            <Setter Property="RowBackground" Value="#FFB39ABA"/>
             <Setter Property="GridLinesVisibility" Value="None"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="BorderBrush" Value="#FF724879"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="DeepPink"/>
+            <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="SelectionMode" Value="Single"/>
             <Setter Property="SelectionUnit" Value="FullRow"/>
         </Style>
@@ -58,12 +58,12 @@
             <Setter Property="Background">
                 <Setter.Value>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#FF724879" Offset="0"/>
+                        <GradientStop Color="#FFFFBDBD" Offset="0"/>
                         <GradientStop Color="#FFB39ABA" Offset="1"/>
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
             <Setter Property="Height" Value="30"/>

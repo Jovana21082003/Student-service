@@ -25,7 +25,8 @@
                         <DataTrigger Binding="{Binding IsSef}" Value="True">
                             <Setter Property="Background" Value="#FFDB7093"/>
                             <Setter Property="FontWeight" Value="Bold"/>
-                            <Setter Property="Foreground" Value="#FFDB7093"/>
+                            <Setter Property="Foreground" Value="DeepPink"/>
+                            
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -46,6 +47,8 @@
                     <Setter Property="Foreground" Value="Black" />
                     <!-- Tekst u zaglavljima -->
                     <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="1.5" />
                     <!-- Podebljan font -->
                 </Style>
             </DataGrid.ColumnHeaderStyle>
@@ -89,6 +92,8 @@
                     </Setter>
                     <Setter Property="Foreground" Value="Black" />
                     <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="2" />
                 </Style>
             </Button.Style>
         </Button>

@@ -34,6 +34,8 @@
                     </Setter>
                     <Setter Property="Foreground" Value="Black" />
                     <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="2" />
                 </Style>
             </DataGrid.ColumnHeaderStyle>
 

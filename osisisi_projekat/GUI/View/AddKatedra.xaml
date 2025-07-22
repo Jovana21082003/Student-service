@@ -31,6 +31,8 @@
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
+            <Setter Property="BorderBrush" Value="DeepPink" />
+            <Setter Property="BorderThickness" Value="2" />
         </Style>
     </Window.Resources>
     
@@ -41,7 +43,7 @@
             <!-- Name label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0">
                 <Label x:Name="nazivLbl" Content="{ns:Loc Department Name}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black" Offset="1"/>
@@ -54,7 +56,7 @@
                 <TextBox x:Name="nazivtb" Height="24" Width="310" TextWrapping="Wrap" 
                   Text="{Binding Path=Katedra.NazivKatedre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}" 
-                  VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="#FF724879" FontFamily="Bahnschrift Light" >
+                  VerticalContentAlignment="Center" Background="#FFFFF3F3" BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" >
                     <TextBox.OpacityMask>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black"/>
@@ -67,7 +69,7 @@
             <!-- Subject Code label and TextBox -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0">
                 <Label x:Name="sifraklbl" Content="{ns:Loc Department Code}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
-                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0">
+                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                     <Label.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black" Offset="1"/>
@@ -81,7 +83,7 @@
                   Text="{Binding Path=Katedra.SifraKatedre, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                   VerticalAlignment="Top" Width="310" VerticalContentAlignment="Center" Background="#FFFFF3F3"
-                  BorderBrush="#FF724879" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
+                  BorderBrush="DeepPink" BorderThickness="2" FontFamily="Bahnschrift Light" SelectionBrush="#FFFFEBEB">
                     <TextBox.OpacityMask>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="Black"/>

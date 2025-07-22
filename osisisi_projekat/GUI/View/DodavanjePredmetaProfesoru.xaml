@@ -9,6 +9,29 @@
        Title="{ns:Loc Add Course to Professor}" Height="600" Width="800"
         WindowStartupLocation="CenterScreen">
 
+    <Window.Resources>
+
+       
+
+
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="1" />
+                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="DeepPink" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+    </Window.Resources>
+    
+    
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -16,7 +39,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="{ns:Loc Choose Course}" FontSize="16" FontWeight="Bold"
+        <TextBlock Text="{ns:Loc Choose Course}" FontSize="16" FontWeight="Bold" Foreground="DeepPink"
                    Margin="10" VerticalAlignment="Center"/>
 
         <ListBox x:Name="listBox" Grid.Row="1" Margin="10"
