@@ -273,6 +273,9 @@
   <data name="Grade" xml:space="preserve">
     <value />
   </data>
+  <data name="Grade Cancellation" xml:space="preserve">
+    <value>Grade Cancellation</value>
+  </data>
   <data name="Grade Entry" xml:space="preserve">
     <value>Grade Entry</value>
   </data>

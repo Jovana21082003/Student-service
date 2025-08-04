@@ -520,6 +520,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poništi ocenu.
+        /// </summary>
+        public static string Grade_Cancellation {
+            get {
+                return ResourceManager.GetString("Grade Cancellation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unos ocene.
         /// </summary>
         public static string Grade_Entry {

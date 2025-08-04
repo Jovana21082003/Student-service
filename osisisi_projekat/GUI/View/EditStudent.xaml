@@ -47,7 +47,7 @@
                 <StackPanel VerticalAlignment="Top">
                     <!--Ime-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="imeLbl" Content="Ime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="imeLbl" Content="{ns:Loc Name}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
            FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -73,7 +73,7 @@
 
                     <!--Prezime-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="przlbl" Content="Prezime" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="przlbl" Content="{ns:Loc Surname}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
            FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -99,7 +99,7 @@
                     </StackPanel>
                     <!--Kontakt telefon-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="tellbl" Content="Broj telefona" Height="24" Width="150" FontStyle="Italic" Foreground="Black"
+                        <Label x:Name="tellbl" Content="{ns:Loc Phone Number}" Height="24" Width="150" FontStyle="Italic" Foreground="Black"
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -126,7 +126,7 @@
 
                     <!--Datum rodjenja-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label Content="Datum rođenja" Height="24" Width="150" FontStyle="Italic" 
+                        <Label Content="{ns:Loc Date of Birth}" Height="24" Width="150" FontStyle="Italic" 
                     Foreground="Black" FontFamily="Arial" FontWeight="Bold" 
                             VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
@@ -148,7 +148,7 @@
 
                     <!--Email-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="emaillbl" Content="Email" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="emaillbl" Content="{ns:Loc Email}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
         FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -174,7 +174,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
 
-                        <Label x:Name="adresalbl" Content="Adresa" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="adresalbl" Content="{ns:Loc Address}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -219,7 +219,7 @@
                     </StackPanel>
                     <!--Indeks-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="indekslbl" Content="Indeks" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="indekslbl" Content="{ns:Loc Index}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                      FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,50,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -257,7 +257,7 @@
                     <!--Godina studiranja-->
                     <!-- ComboBox sa ItemsSource vezanim za GodinaStudiranja enum -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0">
-                        <Label x:Name="godinaLbl" Content="Godina studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="godinaLbl" Content="{ns:Loc Academic Year Attended}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -290,7 +290,7 @@
                     </StackPanel>
                     <!--Status studiranja-->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0">
-                        <Label x:Name="statusLbl" Content="Status studiranja" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
+                        <Label x:Name="statusLbl" Content="{ns:Loc Funding Status}" Height="24" Width="150" FontStyle="Italic" Foreground="Black" 
                     FontFamily="Arial" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,60,0" BorderBrush="DeepPink" BorderThickness="1">
                             <Label.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -316,8 +316,8 @@
                     </StackPanel>
                 
                 <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,50,0">
-                    <Button x:Name="prihvatamBtn" Content="Potvrdi" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
-                    <Button x:Name="odbijamBtn" Content="Odustani" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
+                    <Button x:Name="prihvatamBtn" Content="{ns:Loc Confirm}" Width="150" Height="30"  Margin="50,0,150,0" Click="Potvrdi_Click" />
+                    <Button x:Name="odbijamBtn" Content="{ns:Loc Cancel}" Width="150" Height="30"  Margin="10,0,0,0"  Click="Odustani_Click" />
                 </StackPanel>
                 </StackPanel>
             </TabItem>
@@ -371,14 +371,14 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
-                            <TextBlock Text="Prosečna ocena:" FontWeight="SemiBold" FontSize="14" Foreground="DeepPink"/>
+                            <TextBlock Text="{ns:Loc GPA}" FontWeight="SemiBold" FontSize="14" Foreground="DeepPink"/>
                             <TextBlock x:Name="ProsekText" FontSize="14" Margin="5,0" Foreground="#222"/>
                             <TextBlock Text=" | " FontWeight="SemiBold" FontSize="14" Margin="10,0,0,0" Foreground="DeepPink"/>
-                            <TextBlock Text="Ukupno ESPB:" FontWeight="SemiBold" FontSize="14" Margin="0,0,5,0" Foreground="DeepPink"/>
+                            <TextBlock Text="{ns:Loc Number of ECTS Credits}" FontWeight="SemiBold" FontSize="14" Margin="0,0,5,0" Foreground="DeepPink"/>
                             <TextBlock x:Name="ESPBText" FontSize="14" Margin="0,0,0,0" Foreground="#222"/>
                         </StackPanel>
 
-                        <Button x:Name="PonistiButton" Content="Poništi ocenu" Click="PonistiButton_Click"
+                        <Button x:Name="PonistiButton" Content="{ns:Loc Grade Cancellation}" Click="PonistiButton_Click"
                     Width="140" Height="40" Grid.Column="1" Foreground="Black"
                     FontWeight="Bold" 
                     Cursor="Hand" Background="#FFFFBDBD" BorderBrush="DeepPink" BorderThickness="1" FontSize="14">

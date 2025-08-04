@@ -270,6 +270,9 @@
   <data name="GPA" xml:space="preserve">
     <value>Prosek</value>
   </data>
+  <data name="Grade Cancellation" xml:space="preserve">
+    <value>Poništi ocenu</value>
+  </data>
   <data name="Grade Entry" xml:space="preserve">
     <value>Unos ocene</value>
   </data>
