@@ -20,3 +20,4 @@
 19|Miloje|Serdarević|16.07.1993. 00:00:00|+38169893744|miloje.serdarevic@uns.ac.rs|39|904283709|redovni profesor|23|2
 20|Marko|Markovic|01.01.0001. 00:00:00|||40|||0|0
 21|Marko|Markovic|01.01.0001. 00:00:00|||41|||0|0
+22|Marko|Markovic|01.01.0001. 00:00:00|||42|||0|0

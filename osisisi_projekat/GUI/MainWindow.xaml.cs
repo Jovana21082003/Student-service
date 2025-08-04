@@ -998,11 +998,18 @@ namespace GUI
                 Profesor p = professorsController._profesori.GetProfesorById(broj);
                 Adresa a = adressaController._adrese.GetAdresaById(p.AdresaId);
 
+                if (a != null) 
+                {
 
-                SelectedProfesor.Ulica = a.Ulica;
-                SelectedProfesor.Broj = a.Broj;
-                SelectedProfesor.Grad = a.Grad;
-                SelectedProfesor.Drzava = a.Drzava;
+                    SelectedProfesor.Ulica = a.Ulica;
+                    SelectedProfesor.Broj = a.Broj;
+                    SelectedProfesor.Grad = a.Grad;
+                    SelectedProfesor.Drzava = a.Drzava;
+                }
+
+
+                Katedra k = katedraController._katedre.GetKatedraById(p.KatedraId);
+                SelectedProfesor.setKatedraFakulteta(k);
 
                 EditProfesor editProfesor = new EditProfesor(professorsController, adressaController, katedraController, SelectedProfesor);
                 editProfesor.Show();
