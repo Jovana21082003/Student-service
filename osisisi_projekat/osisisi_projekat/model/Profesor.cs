@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using osisisi_projekat.DAO;
 using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
@@ -13,17 +15,35 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-        private string _adresaProf;
+        private int _katedraId;
 
-        public string AdresaProf
+        public int KatedraId
         {
 
-            get { return _adresaProf; }
-            set { _adresaProf = value; }
-
+            get { return _katedraId; }
+            set { _katedraId = value; }
         }
 
+        private Katedra _katedra;
 
+        public void setKatedra(Katedra k)
+        {
+            _katedra = k;
+        }
+
+        public Katedra getKatedra()
+        {
+            return _katedra;
+        }
+
+        private string _fullName;
+
+        public string FullName
+        {
+
+            get { return _fullName; }
+            set { _fullName = value; }
+        }
         private String _brLicne;
 
         public string BrLicne {
@@ -56,58 +76,66 @@ namespace osisisi_projekat.Model
 
         public List<Predmet> getSpisakPredmeta()
         {
+            
+            if (_spisakPredmeta == null)
+            {
+                _spisakPredmeta = new List<Predmet>();
+            }
+
             return _spisakPredmeta;
         }
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String adresa, String brLicne, String zvanje, int godStaza) {
+       
 
-            _ime = ime;
-            _prezime = prz;
-            _datumRodjenja = datR;
-            _kontaktTelefon = kontTelefon;
-            _email = email;
-            _adresaProf = adresa;
-            _brLicne = brLicne;
-            _zvanje = zvanje;
-            _godineStaza = godStaza;
-            _spisakPredmeta = new List<Predmet>();
-        }
-        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, String brLicne, String zvanje, int godStaza)
+
+        public Profesor(int id,String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza, int k)
         {
 
-            _ime = ime;
-            _prezime = prz;
-            _datumRodjenja = datR;
-            _kontaktTelefon = kontTelefon;
-            _email = email;
-            _adresa = new Adresa();
-            _brLicne = brLicne;
-            _zvanje = zvanje;
-            _godineStaza = godStaza;
-            _spisakPredmeta = new List<Predmet>();
-        }
 
-        public Profesor(int id, String ime, String prz, DateTime datR, String kontTelefon, String email, String adresa, String brLicne, String zvanje, int godStaza)
-        {
+
             Id = id;
             _ime = ime;
             _prezime = prz;
             _datumRodjenja = datR;
             _kontaktTelefon = kontTelefon;
             _email = email;
-            _adresaProf = adresa;
+            _adresa = new Adresa(ulica, broj, grad, drzava);
             _brLicne = brLicne;
             _zvanje = zvanje;
             _godineStaza = godStaza;
             _spisakPredmeta = new List<Predmet>();
+            _katedraId = k;
+            _katedra = new Katedra();
 
 
-        } 
+        }
+        
 
-        public Profesor() { }
+        public Profesor(String ime, String prz, DateTime datR, String kontTelefon, String email, string ulica, string broj, string grad, string drzava, String brLicne, String zvanje, int godStaza, int k)
+        {
+            _ime = ime;
+            _prezime = prz;
+            _datumRodjenja = datR;
+            _kontaktTelefon = kontTelefon;
+            _email = email;
+            _adresa = new Adresa(ulica, broj,grad,drzava);
+            _brLicne = brLicne;
+            _zvanje = zvanje;
+            _godineStaza = godStaza;
+            _spisakPredmeta = new List<Predmet>();
+            _katedraId = k;
+            _katedra = new Katedra();
+
+
+        }
+
+        public Profesor() {
+
+            _katedra = new Katedra();
+        }
 
         public override string ToString()
         {
-            String poruka_prof = "Profesor: \n" + "id je: " + Id + " ime: "+ _ime + "\n prezime: "  + _prezime +  " \n datum rodjenja: "+_datumRodjenja.ToString()+"\n kontakt telefon: "+_kontaktTelefon+ "\n adresa: " + _adresaProf + "\n email: "+_email +"\n zvanje: " + _zvanje + "\n godine staza: "+ _godineStaza  + "\n broj licne karte je: "+_brLicne ;
+            String poruka_prof = "Profesor: \n" + "id je: " + Id + " ime: "+ _ime + "\n prezime: "  + _prezime +  " \n datum rodjenja: "+_datumRodjenja.ToString()+"\n kontakt telefon: "+_kontaktTelefon+ "\n adresa: " + _adresaId + "\n email: "+_email +"\n zvanje: " + _zvanje + "\n godine staza: "+ _godineStaza  + "\n broj licne karte je: "+_brLicne ;
             poruka_prof += "\n Lista predmeta koju predaje je: "; 
 
             return poruka_prof;
@@ -115,6 +143,8 @@ namespace osisisi_projekat.Model
 
         public string[] ToCSV()
         {
+            
+           
             string[] csvValues =
             {
                  Id.ToString(),
@@ -123,10 +153,11 @@ namespace osisisi_projekat.Model
                  _datumRodjenja.ToString(),
                  _kontaktTelefon,
                  _email,
-                 _adresaProf,
+                _adresaId.ToString(),
                 _brLicne,
                  _zvanje,
-                 _godineStaza.ToString()
+                 _godineStaza.ToString(),
+                 _katedraId.ToString()
                 
 
 
@@ -142,13 +173,16 @@ namespace osisisi_projekat.Model
             _datumRodjenja = DateTime.Parse(values[3]);
             _kontaktTelefon = values[4];
             _email = values[5];
-            _adresaProf = values[6];
-          _brLicne = values[7];
+            _adresaId = int.Parse(values[6]);
+            _brLicne = values[7];
             _zvanje = values[8];
             _godineStaza = int.Parse(values[9]);
-          
+            _katedraId = int.Parse(values[10]);
+
 
         }
+
+      
 
 
     }

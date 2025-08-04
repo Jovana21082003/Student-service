@@ -42,6 +42,14 @@
     <Compile Include="Console\OcenaConsoleView.cs" />
     <Compile Include="Console\ProfesorConsoleView.cs" />
     <Compile Include="Console\StudentConsoleView.cs" />
+    <Compile Include="Controller\AdresaController.cs" />
+    <Compile Include="Controller\IndeksController.cs" />
+    <Compile Include="Controller\KatedraController.cs" />
+    <Compile Include="Controller\OcenaController.cs" />
+    <Compile Include="Controller\PredmetController.cs" />
+    <Compile Include="Controller\ProfesorController.cs" />
+    <Compile Include="Controller\StudentController.cs" />
+    <Compile Include="Controller\StudentPredmetController.cs" />
     <Compile Include="DAO\IndeksDAO.cs" />
     <Compile Include="DAO\KatedraDAO.cs" />
     <Compile Include="DAO\OcenaDAO.cs" />
@@ -49,6 +57,7 @@
     <Compile Include="DAO\ProfesorDAO.cs" />
     <Compile Include="DAO\StudentDao.cs" />
     <Compile Include="DAO\AdresaDAO.cs" />
+    <Compile Include="DAO\StudentPredmetDAO.cs" />
     <Compile Include="Model\Adresa.cs" />
     <Compile Include="Model\Indeks.cs" />
     <Compile Include="Model\Katedra.cs" />
@@ -57,6 +66,9 @@
     <Compile Include="Model\Predmet.cs" />
     <Compile Include="Model\Profesor.cs" />
     <Compile Include="Model\Student.cs" />
+    <Compile Include="Model\StudentPredmet.cs" />
+    <Compile Include="Observer\IObserver.cs" />
+    <Compile Include="Observer\Subject.cs" />
     <Compile Include="Program\Program.cs" />
     <Compile Include="Storage\Serialization\Serializable.cs" />
     <Compile Include="Storage\Serialization\Serializer.cs" />
@@ -66,6 +78,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Data\predmet.txt" />
+    <Content Include="Data\Profesori.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

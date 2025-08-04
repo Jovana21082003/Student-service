@@ -84,7 +84,7 @@ namespace osisisi_projekat.Console
             string ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos broja");
-            int broj = ClonsoleViewUtils.SafeInputInt();
+            string broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos grada");
             string grad = System.Console.ReadLine() ?? string.Empty;

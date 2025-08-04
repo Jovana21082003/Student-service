@@ -18,9 +18,9 @@ namespace osisisi_projekat.Model
             set { _ulica = value; }
         }
 
-        protected int _broj;
+        protected string _broj;
 
-        public int Broj
+        public string Broj
         {
             get { return _broj; }
             set { _broj = value; }
@@ -44,7 +44,7 @@ namespace osisisi_projekat.Model
         {
 
         }
-        public Adresa(string u, int b, string g, string d)
+        public Adresa(string u, string b, string g, string d)
         {
             _ulica = u;
             _broj = b;
@@ -52,7 +52,7 @@ namespace osisisi_projekat.Model
             _drzava = d;
         }
 
-        public Adresa(int id,string u, int b, string g, string d)
+        public Adresa(int id,string u, string b, string g, string d)
         {
             Id = id;
             _ulica = u;
@@ -62,9 +62,10 @@ namespace osisisi_projekat.Model
         }
         public override string ToString()
         {
-            String poruka = "Adresa je: \n" + " id je: " + Id + " ulica je: "+ _ulica + "\n " +"broj je: "+ _broj.ToString() + "\n" + " grad je: "+ _grad + "\n drzava je: " + _drzava;
+            String poruka = "Adresa je: \n" + " id je: " + Id + " ulica je: "+ _ulica + "\n " +"broj je: "+ _broj + "\n" + " grad je: "+ _grad + "\n drzava je: " + _drzava;
             return poruka;
         }
+
 
         public string[] ToCSV()
         {
@@ -72,7 +73,7 @@ namespace osisisi_projekat.Model
             {
                  Id.ToString(),
                  _ulica,
-                 _broj.ToString(),
+                 _broj,
                  _grad,
                  _drzava
              };
@@ -83,12 +84,14 @@ namespace osisisi_projekat.Model
         {
             Id = int.Parse(values[0]);
             _ulica = values[1];
-            _broj = int.Parse(values[2]);
+            _broj = values[2];
             _grad = values[3];
             _drzava = values[4];
 
 
         }
+
+       
 
     }
 }

@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D1F40AC2-43A7-4B98-8668-0B8157BAFAE8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GUI</RootNamespace>
+    <AssemblyName>GUI</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="DTO\AdresaDTO.cs" />
+    <Compile Include="DTO\IndeksDTO.cs" />
+    <Compile Include="DTO\KatedraDTO.cs" />
+    <Compile Include="DTO\OcenaDTO.cs" />
+    <Compile Include="DTO\StudentPredmetDTO.cs" />
+    <Compile Include="Localization\TranslationSource.cs" />
+    <Compile Include="Properties\Resources.en-US.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.en-US.resx</DependentUpon>
+    </Compile>
+    <Compile Include="View\AboutWindow.xaml.cs">
+      <DependentUpon>AboutWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddKatedra.xaml.cs">
+      <DependentUpon>AddKatedra.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddPredmet.xaml.cs">
+      <DependentUpon>AddPredmet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddProfesor.xaml.cs">
+      <DependentUpon>AddProfesor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddStudentNaPredmet.xaml.cs">
+      <DependentUpon>AddStudentNaPredmet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBox.xaml.cs">
+      <DependentUpon>CustomMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxIzmenaProfesora.xaml.cs">
+      <DependentUpon>CustomMessageBoxIzmenaProfesora.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxIzmenaSefaKatedre.xaml.cs">
+      <DependentUpon>CustomMessageBoxIzmenaSefaKatedre.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxKatedra.xaml.cs">
+      <DependentUpon>CustomMessageBoxKatedra.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxProf.xaml.cs">
+      <DependentUpon>CustomMessageBoxProf.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddStudent.xaml.cs">
+      <DependentUpon>AddStudent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxStudent.xaml.cs">
+      <DependentUpon>CustomMessageBoxStudent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomMessageBoxUkloniPredmet.xaml.cs">
+      <DependentUpon>CustomMessageBoxUkloniPredmet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DodavanjePredmetaProfesoru.xaml.cs">
+      <DependentUpon>DodavanjePredmetaProfesoru.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DodavanjeProfesoraNaPredmet.xaml.cs">
+      <DependentUpon>DodavanjeProfesoraNaPredmet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DodeljivanjeKatedreProfesoru.xaml.cs">
+      <DependentUpon>DodeljivanjeKatedreProfesoru.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditKatedra.xaml.cs">
+      <DependentUpon>EditKatedra.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditPredmet.xaml.cs">
+      <DependentUpon>EditPredmet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditProfesor.xaml.cs">
+      <DependentUpon>EditProfesor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditStudent.xaml.cs">
+      <DependentUpon>EditStudent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PolaganjePredmetaStudenta.xaml.cs">
+      <DependentUpon>PolaganjePredmetaStudenta.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PredmetiNaKatedri.xaml.cs">
+      <DependentUpon>PredmetiNaKatedri.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PrikazPolozeni.xaml.cs">
+      <DependentUpon>PrikazPolozeni.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfesoriNaKatedri.xaml.cs">
+      <DependentUpon>ProfesoriNaKatedri.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfesoriZaStudenta.xaml.cs">
+      <DependentUpon>ProfesoriZaStudenta.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfesorStudentWindow.xaml.cs">
+      <DependentUpon>ProfesorStudentWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\StudentUslov.xaml.cs">
+      <DependentUpon>StudentUslov.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UklanjanjeStudentaSaPredmeta.xaml.cs">
+      <DependentUpon>UklanjanjeStudentaSaPredmeta.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DTO\PredmetDTO.cs" />
+    <Compile Include="DTO\ProfesorDTO.cs" />
+    <Compile Include="DTO\StudentDTO.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="View\AboutWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddKatedra.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddProfesor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddStudentNaPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxIzmenaProfesora.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxIzmenaSefaKatedre.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxKatedra.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxProf.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AddStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustomMessageBoxUkloniPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DodavanjePredmetaProfesoru.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DodavanjeProfesoraNaPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DodeljivanjeKatedreProfesoru.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditKatedra.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditPredmet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditProfesor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditStudent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PolaganjePredmetaStudenta.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PredmetiNaKatedri.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PrikazPolozeni.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfesoriNaKatedri.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfesoriZaStudenta.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfesorStudentWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\StudentUslov.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UklanjanjeStudentaSaPredmeta.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.en-US.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.en-US.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\osisisi_projekat\osisisi_projekat.csproj">
+      <Project>{7ba1ba9e-1aae-4d3f-84ce-9de639bef59e}</Project>
+      <Name>osisisi_projekat</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\teodora_app.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\jovana.jpeg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-add-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-edit-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\icons8-delete-50.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\close.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\up-arrow.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\arrow.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\open-folder.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\question.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\search_4398568.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Ikone\save.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -4,20 +4,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 
 namespace osisisi_projekat.DAO
 {
     public class KatedraDAO
     {
-        private readonly List<Katedra> _katedre;
+        private  List<Katedra> _katedre;
         private readonly Storage<Katedra> _storage;
+
+
+        public Subject KatedraSubject;
 
         public KatedraDAO()
         {
 
             _storage = new Storage<Katedra>("Katedra.txt");
             _katedre = _storage.Load();
+            KatedraSubject = new Subject();
         }
 
         private int GenerateId()
@@ -31,10 +36,11 @@ namespace osisisi_projekat.DAO
             k.Id = GenerateId();
             _katedre.Add(k);
             _storage.Save(_katedre);
+            _katedre = _storage.Load();
             return k;
         }
 
-        private Katedra GetKatedraById(int id)
+        public Katedra GetKatedraById(int id)
         {
             return _katedre.Find(k => k.Id == id);
         }
@@ -56,15 +62,30 @@ namespace osisisi_projekat.DAO
             oldKatedra.Id = k.Id;
             oldKatedra.SifraKatedre = k.SifraKatedre;
             oldKatedra.NazivKatedre = k.NazivKatedre;
-            oldKatedra.SefKatedre = k.SefKatedre;
+            oldKatedra.ProfesorId = k.ProfesorId;
+            oldKatedra.setNastavnik(k.getNastavnik());
             oldKatedra.setSpisakProfesora(k.getSpisakProfesora());
             _storage.Save(_katedre);
+            KatedraSubject.NotifyObservers();
             return oldKatedra;
         }
 
         public List<Katedra> GetAllKatedre()
         {
+            _katedre = _storage.Load();
             return _katedre;
+        }
+
+        //Postavljanje sefa katedre
+        public void PostaviSefa(Katedra k, Profesor p)
+        {
+            Katedra oldKatedra = GetKatedraById(k.Id);
+            if (oldKatedra is null) return;
+            oldKatedra.ProfesorId = p.Id;
+            oldKatedra.setNastavnik(p);
+            UpdateKatedra(k);
+            KatedraSubject.NotifyObservers();
+            _storage.Save(_katedre);
         }
 
     }

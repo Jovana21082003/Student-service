@@ -1,1 +1,3 @@
-0|12345|ACS|Rapaja
+0|k1|Katedra za informatiku|-1
+1|k2|Katedra za matematiku|5
+2|1221|RTRKK|2

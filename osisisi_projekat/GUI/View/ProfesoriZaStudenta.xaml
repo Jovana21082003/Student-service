@@ -1,0 +1,54 @@
+﻿<Window x:Class="GUI.View.ProfesoriZaStudenta"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI"
+        mc:Ignorable="d"
+        Title="{ns:Loc Student-Professors}" Height="400" Width="600">
+    <Grid>
+        <!-- DataGrid sa profesorima-->
+        <DataGrid Height="400" Width="600" VerticalAlignment="Top"
+               AutoGenerateColumns="False"
+               x:Name="PresoriDataGrid"
+               ItemsSource="{Binding SviProfesori, UpdateSourceTrigger=PropertyChanged}"
+           SelectionMode="Single" IsReadOnly="True"
+               Grid.Row="1"   
+          GridLinesVisibility="All"
+          HorizontalGridLinesBrush="DeepPink"
+          VerticalGridLinesBrush="DeepPink">
+
+
+            <!-- Stilovi zaglavlja -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Black" Offset="1" />
+                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="Black" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="2" />
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc First Name}" Binding="{Binding Ime}" Width=" 150" MinWidth="80"/>
+
+                <DataGridTextColumn Header="{ns:Loc Last Name}" Binding="{Binding Prezime}"  Width=" 150" MinWidth="80"/>
+
+
+                <DataGridTextColumn Header="{ns:Loc Email}" Binding="{Binding Email}"  Width=" 150" MinWidth="80"/>
+
+                <DataGridTextColumn Header="{ns:Loc Title}" Binding="{Binding Zvanje}"  Width=" 150" MinWidth="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -32,6 +32,12 @@ namespace osisisi_projekat.Model
             set { _godUpisa = value; }
         }
 
+
+
+
+
+
+
         public Indeks() { }
 
         public Indeks (string smer, string brojUpisa, string godUpisa)
@@ -41,12 +47,20 @@ namespace osisisi_projekat.Model
             _godUpisa = godUpisa;
            
         }
+        public Indeks(int id, string smer, string brojUpisa, string godUpisa)
+        {
+            Id = id;
+            _smer = smer;
+            _brojUpisa = brojUpisa;
+            _godUpisa = godUpisa;
+
+        }
         public override string ToString()
         {
             String poruka = "Indeks: " + "\n ID:"+ Id + "\n"+ _smer  + _brojUpisa + "/"  + _godUpisa;
             return poruka;
         }
-
+        
         public string[] ToCSV()
         {
             string[] csvValues =

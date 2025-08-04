@@ -98,8 +98,17 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unesite datum rodjenja");
             DateTime dat = ClonsoleViewUtils.SafeDateTime();
 
-            System.Console.WriteLine("Unesite adresu");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite ulicu");
+            string ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj");
+            string broj = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite grad");
+            string grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite drzavu");
+            string drzava = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite kontakt telefona");
             string telefon = ClonsoleViewUtils.SafeIntString();
@@ -109,8 +118,14 @@ namespace osisisi_projekat.Console
             string email = System.Console.ReadLine() ?? string.Empty;
 
 
-            System.Console.WriteLine("Unesite broj indeksa");
-            string index = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite smer studiranja");
+            string smer = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj upisa");
+            string brojUpisa = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite godina upisa");
+            string godinaUpisa = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite status finansiranja");
             Status status = ClonsoleViewUtils.SafeStatus();
@@ -122,14 +137,9 @@ namespace osisisi_projekat.Console
             else _statusStudiranja = (Status)1;
 
             System.Console.WriteLine("Unos godine studiranja");
-            int godina = ClonsoleViewUtils.SafeInputInt();
-
-
-
-            System.Console.WriteLine("Unesite prosek ");
-            double prosek = ClonsoleViewUtils.SafeInputDouble();
-
-            return new Student(ime, prezime, dat, telefon, email, adresa, index, godina, _statusStudiranja, prosek);
+            GodinaStudiranja godina = ClonsoleViewUtils.SafeGodina();
+          
+            return new Student(ime, prezime, dat, telefon, email, ulica, broj, grad, drzava, smer, brojUpisa, godinaUpisa, godina, _statusStudiranja);
 
         }
 

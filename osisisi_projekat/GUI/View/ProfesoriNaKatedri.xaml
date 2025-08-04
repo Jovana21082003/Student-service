@@ -1,0 +1,101 @@
+﻿<Window x:Class="GUI.View.ProfesoriNaKatedri"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI.View"
+
+        mc:Ignorable="d"
+        Title="{ns:Loc Professors at the Department}" Height="450" Width="800">
+    <Grid Margin="10">
+        <DataGrid 
+            ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}" 
+            SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+            AutoGenerateColumns="False" 
+            IsReadOnly="True" 
+            SelectionMode="Single"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            HeadersVisibility="Column"
+            CanUserSortColumns="False">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSef}" Value="True">
+                            <Setter Property="Background" Value="#FFDB7093"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="DeepPink"/>
+                            
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Black" Offset="1" />
+                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="Black" />
+                    <!-- Tekst u zaglavljima -->
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="1.5" />
+                    <!-- Podebljan font -->
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Black" Offset="1" />
+                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </DataGrid.CellStyle>
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc First Name}" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Last Name}"  Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Title}"  Binding="{Binding Zvanje}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Years of Experience}"  Binding="{Binding GodineStaza}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+
+
+        <Button Content="{ns:Loc Set Department Head}"  Width="150" Height="40" Margin="0,300,0,40" Click="Sef_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Black" Offset="1" />
+                                <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                                <GradientStop Color="#FFF7FAFF" Offset="0.2" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="Black" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="BorderBrush" Value="DeepPink" />
+                    <Setter Property="BorderThickness" Value="2" />
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</Window>

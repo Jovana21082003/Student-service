@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Serialization;
 
 namespace osisisi_projekat.Model
@@ -13,17 +14,18 @@ namespace osisisi_projekat.Model
 
         public int Id { get; set; }
 
-        private string _studentId;
-        public string StudentId
+        private int _studentId;
+        public int StudentId
         {
-            get { return _studentId; }
+            get { return _studentId ; }
             set { _studentId = value; }
         }
 
-        private string _predmetId;
-        public string PredmetId
+
+        private int _predmetId;
+        public int PredmetId
         {
-            get { return _predmetId; }
+            get { return _predmetId; ; }
             set { _predmetId = value; }
         }
 
@@ -46,28 +48,28 @@ namespace osisisi_projekat.Model
             set { _datumIspita = value; }
         }
 
-        public OcenaNaIspitu(string student ,string predmet, int ocena, DateTime datum )
+        public OcenaNaIspitu(int student ,int predmet, int ocena, DateTime datum )
         {
-            _studentId = student;
-            _predmetId = predmet;
-            _ocena = ocena;
-            _datumIspita = datum;
+            StudentId = student;
+            PredmetId = predmet;
+            Ocena = ocena;
+            DatumIspita = datum;
         }
 
-        public OcenaNaIspitu(int id,string student, string predmet, int ocena, DateTime datum)
+        public OcenaNaIspitu(int id,int student, int predmet, int ocena, DateTime datum)
         {
             Id = id;
-            _studentId = student;
-            _predmetId = predmet;
-            _ocena = ocena;
-            _datumIspita = datum;
+            StudentId = student;
+            PredmetId = predmet;
+            Ocena = ocena;
+            DatumIspita = datum;
         }
 
         public OcenaNaIspitu() { }
 
         public override string ToString()
         {
-            String poruka = "Ocene: " + "\n ID:" + Id + "\nStudent:" + _studentId + "\n Predmet: "+  _predmetId + "\n Ocena:"+ _ocena + "\nDatum: "+ _datumIspita;
+            String poruka = "Ocene: " + "\n ID:" + Id + "\nStudent:" + StudentId + "\n Predmet: "+  PredmetId + "\n Ocena:"+ _ocena + "\nDatum: "+ _datumIspita;
             return poruka;
         }
 
@@ -78,8 +80,8 @@ namespace osisisi_projekat.Model
             {
 
                 Id.ToString(),
-                _studentId,
-                _predmetId,
+                StudentId.ToString(),
+                PredmetId.ToString(),
                 _ocena.ToString(),
                 _datumIspita.ToString()
 
@@ -91,8 +93,8 @@ namespace osisisi_projekat.Model
         {
 
             Id = int.Parse(values[0]);
-            StudentId = values[1];
-            PredmetId = values[2];
+            StudentId = int.Parse(values[1]);
+            PredmetId = int.Parse(values[2]);
             Ocena = int.Parse(values[3]);
             DatumIspita = DateTime.Parse(values[4]);
 

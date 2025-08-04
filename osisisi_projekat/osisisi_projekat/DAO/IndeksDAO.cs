@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using osisisi_projekat.Model;
+using osisisi_projekat.Observer;
 using osisisi_projekat.Storage;
 
 namespace osisisi_projekat.DAO
@@ -12,7 +13,7 @@ namespace osisisi_projekat.DAO
     {
         private readonly List<Indeks> _indexi;
         private readonly Storage<Indeks> _storage;
-
+        public Subject IndeksSubject;
         public IndeksDAO()
         {
 
@@ -20,7 +21,7 @@ namespace osisisi_projekat.DAO
             _indexi = _storage.Load();
         }
 
-        private int GenerateId()
+        public int GenerateId()
         {
             if (_indexi.Count == 0) return 0;
             return _indexi[_indexi.Count - 1].Id + 1;
@@ -34,7 +35,7 @@ namespace osisisi_projekat.DAO
             return i;
         }
 
-        private Indeks GetIndeksById(int id)
+        public Indeks GetIndeksById(int id)
         {
             return _indexi.Find(i => i.Id == id);
         }
@@ -66,5 +67,15 @@ namespace osisisi_projekat.DAO
         {
             return _indexi;
         }
+        //ovo je dodato
+        public void Reload()
+        {
+            _indexi.Clear();
+            _indexi.AddRange(_storage.Load());
+        }
+
+
+
+
     }
 }

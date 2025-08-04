@@ -96,8 +96,17 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos email-a profesora");
             string email = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Unesite adresu");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite ulicu");
+            string ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj");
+            string broj = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite grad");
+            string grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite drzavu");
+            string drzava = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unos Licne karte profesora");
             string licna = ClonsoleViewUtils.SafeIntString();
@@ -108,10 +117,10 @@ namespace osisisi_projekat.Console
             System.Console.WriteLine("Unos godina staza profesora");
             int godine = ClonsoleViewUtils.SafeInputInt();
 
+            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
 
-
-
-          return new Profesor(ime, prezime, datumR, telefon, email, adresa, licna, zvanje, godine);
+            int i = ClonsoleViewUtils.SafeInputInt();
+            return new Profesor(ime, prezime, datumR, telefon, email,  ulica, broj, grad, drzava,licna, zvanje, godine, i);
         }
 
         private void IzmenitiProfesora()

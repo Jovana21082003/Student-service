@@ -1,0 +1,143 @@
+﻿<Window x:Class="GUI.View.StudentUslov"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="{ns:Loc StudentPrerequisite}" Height="450" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="1" />
+                        <GradientStop Color="#FFFFBDBD" Offset="0.889" />
+                        <GradientStop Color="#FFFFF7F7" Offset="0.2" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Prvi predmet -->
+            <RowDefinition Height="Auto"/>
+            <!-- Drugi predmet -->
+            <RowDefinition Height="Auto"/>
+            <!-- Radio dugmad -->
+            <RowDefinition Height="*"/>
+            <!-- ListBox -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Prvi predmet -->
+        <TextBlock Text="{ns:Loc First Course}" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="1"
+          ItemsSource="{Binding Predmeti}"
+          DisplayMemberPath="NazivPredmeta"
+          SelectedItem="{Binding SelectedPredmet1, Mode=TwoWay}"
+          Margin="0,5"
+          Background="#FFFFF0F5"
+          BorderBrush="Pink"
+          Foreground="Black">
+            <ComboBox.ItemContainerStyle>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Background" Value="#FFFFF0F5"/>
+                    <!-- svetlo roze -->
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                    <Setter Property="Padding" Value="5"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFFFB6C1"/>
+                            <!-- jača roze kada je selektovano -->
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#FFFFDDEE"/>
+                            <!-- još malo tamnija kad miš pređe -->
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ComboBox.ItemContainerStyle>
+        </ComboBox>
+
+
+        <!-- Drugi predmet -->
+        <TextBlock Grid.Row="1" Text="{ns:Loc Second Course}" VerticalAlignment="Center"/>
+
+        <ComboBox Grid.Row="1" Grid.Column="1"
+          ItemsSource="{Binding Predmeti}"
+          DisplayMemberPath="NazivPredmeta"
+          SelectedItem="{Binding SelectedPredmet2, Mode=TwoWay}"
+          Margin="0,5"
+          Background="#FFFFF0F5"
+          BorderBrush="Pink"
+          Foreground="Black">
+            <ComboBox.ItemContainerStyle>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Background" Value="#FFFFF0F5"/>
+                    <!-- svetlo roze -->
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                    <Setter Property="Padding" Value="5"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFFFB6C1"/>
+                            <!-- jača roze kada je selektovano -->
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#FFFFDDEE"/>
+                            <!-- roze kad miš pređe -->
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ComboBox.ItemContainerStyle>
+        </ComboBox>
+
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,40,0,0" HorizontalAlignment="Center" >
+            <RadioButton Content="{ns:Loc BothCourses}"
+                 GroupName="Opcije"
+                 FontWeight="Bold"
+                 Foreground="DeepPink"
+                 Click="BtnSlusajuOba_Click"/>
+
+            <RadioButton Content="{ns:Loc Pass First}"
+                 GroupName="Opcije"
+                 FontWeight="Bold"
+                 Foreground="DeepPink"
+                 Margin="130,0,0,0"
+                 Click="BtnPoloziliJedanNisuDrugi_Click"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="3" Grid.ColumnSpan="2" ItemsSource="{Binding Studenti}" Margin="0,20,0,0"  BorderBrush="DeepPink">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock FontSize="14" Padding="5">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Path="Ime"/>
+                                <Binding Path="Prezime"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+
+
+    </Grid>
+</Window>
